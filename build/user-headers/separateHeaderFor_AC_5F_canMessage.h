@@ -16,6 +16,7 @@ class cPtr_AC_5F_canMessage : public AbstractStrongPtrClass {
   public: void AC_5F_canMessage_init (Compiler * inCompiler) ;
 
 
+
 //--- START OF USER ZONE 2
 
   public : virtual bool messageDependsOnTask (void) const = 0 ;
@@ -40,4 +41,5 @@ class cPtr_AC_5F_canMessage : public AbstractStrongPtrClass {
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
 
 } ;
+
 

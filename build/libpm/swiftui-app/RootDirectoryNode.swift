@@ -11,19 +11,19 @@ import SwiftUI
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   var mProjectURL : URL
-  private(set) var mChildren : [SourceFileNode]
+  var mChildren : [SourceFileNode]
   var mSelectedFileNodeID : SourceFileNodeID? = nil
   private var mStream : FSEventStreamRef? = nil
 
-  private var mIssuesBinding : [CompilationIssue]
+  private var mIssues : [CompilationIssue]
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   init (url inURL : URL,
-        issuesBinding inIssuesBinding : [CompilationIssue]) {
+        issues inIssues : [CompilationIssue]) {
     self.mProjectURL = inURL
     self.mChildren = []
-    self._mIssuesBinding = inIssuesBinding
+    self.mIssues = inIssues
     noteObjectAllocation (self)
     self.loadChildren ()
     self.startMonitoring ()
@@ -173,7 +173,7 @@ import SwiftUI
         scanner: scannerFor (extension: fileURL.pathExtension),
         initialString: str,
         fileURL: fileURL,
-        issuesBinding: self.mIssuesBinding
+        issues: self.mIssues
       )
       stm.setWriteFileCallback { str in self.scheduleSave (forNodeID: inID, contents: str) }
       self.mSourceTextDictionary [inID] = stm
@@ -208,8 +208,8 @@ import SwiftUI
       self.mSelectedFileNodeID = self.mSelectedFileNodeID
       self.mScheduledSaveDictionary [inID] = inString
       let keySet = Set (self.mScheduledSaveDictionary.keys)
-      for child in self.mChildren {
-        child.propagateFileEditionState (keySet)
+      for i in 0 ..< self.mChildren.count {
+        self.mChildren [i].propagateFileEditionState (keySet)
       }
     }else{
       self.mScheduledSaveDictionary [inID] = inString
@@ -226,8 +226,8 @@ import SwiftUI
     }
     self.mScheduledSaveDictionary [inID] = nil
     let keySet = Set (self.mScheduledSaveDictionary.keys)
-    for child in self.mChildren {
-      child.propagateFileEditionState (keySet)
+    for i in 0 ..< self.mChildren.count {
+      self.mChildren [i].propagateFileEditionState (keySet)
     }
   }
 
@@ -251,8 +251,8 @@ import SwiftUI
       }
     }
     self.mScheduledSaveDictionary.removeAll ()
-    for child in self.mChildren {
-      child.propagateFileEditionState (Set ())
+    for i in 0 ..< self.mChildren.count {
+      self.mChildren [i].propagateFileEditionState (Set ())
     }
   }
 

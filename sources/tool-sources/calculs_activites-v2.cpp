@@ -55,7 +55,7 @@ bool cPtr_C_5F_canMessageFromMessage::messageDependsOnTask (void) const {
 //--------------------------------------------------------------------------*
 
 uint32_t cPtr_C_5F_canMessageFromMessage::getMessageDependanceValue (void) const {
-  return mProperty_mMessageIndex.uintValue () ;
+  return mProperty_mMessageIndex.u32 () ;
 }
 
 //--------------------------------------------------------------------------*
@@ -77,7 +77,7 @@ bool cPtr_C_5F_canMessageFromTask::messageDependsOnTask (void) const {
 //--------------------------------------------------------------------------*
 
 uint32_t cPtr_C_5F_canMessageFromTask::getMessageDependanceValue (void) const {
-  return mProperty_mTaskIndex.uintValue () ;
+  return mProperty_mTaskIndex.u32 () ;
 }
 
 //--------------------------------------------------------------------------*
@@ -127,13 +127,13 @@ bool cPtr_C_5F_taskDependsFromTask::taskDependsOnMessage (void) const {
 //--------------------------------------------------------------------------*
 
 uint32_t cPtr_C_5F_taskDependsFromTask::getTaskDependanceValue (void) const {
-  return mProperty_mTask.uintValue () ;
+  return mProperty_mTask.u32 () ;
 }
 
 //--------------------------------------------------------------------------*
 
 uint32_t cPtr_C_5F_taskDependsFromTask::getTaskEveryParameter (void) const {
-  return mProperty_mEvery.mProperty_uint.uintValue () ;
+  return mProperty_mEvery.mProperty_u_33__32_.u32 () ;
 }
 
 //--------------------------------------------------------------------------*
@@ -155,13 +155,13 @@ bool cPtr_C_5F_taskDependsFromMessage::taskDependsOnMessage (void) const {
 //--------------------------------------------------------------------------*
 
 uint32_t cPtr_C_5F_taskDependsFromMessage::getTaskDependanceValue (void) const {
-  return mProperty_mMessage.uintValue () ;
+  return mProperty_mMessage.u32 () ;
 }
 
 //--------------------------------------------------------------------------*
 
 uint32_t cPtr_C_5F_taskDependsFromMessage::getTaskEveryParameter (void) const {
-  return mProperty_mEvery.mProperty_uint.uintValue () ;
+  return mProperty_mEvery.mProperty_u_33__32_.u32 () ;
 }
 
 //--------------------------------------------------------------------------*
@@ -271,8 +271,8 @@ routine_performComputations_26__26__26__26_ (GGS_M_5F_processor & inProcessorMap
   GenericUniqueArray <cResource> Resource ;
   GenericUniqueArray <cElement> Element ;
 
-  const bool CreateIntermediateFiles = gOption_oa_5F_cli_5F_options_createIntermediateFiles.mValue ;
-  const bool useCANmaxLengthOnly = gOption_oa_5F_cli_5F_options_useCANmaxLegth.mValue ;
+  const bool CreateIntermediateFiles = gBuildOption_createIntermediateFiles.mValue ;
+  const bool useCANmaxLengthOnly = gBuildOption_useCANmaxLegth.mValue ;
   bool forceBalgorithm = false ;
   const String sourceFile = inCompiler->sourceFilePath () ;
 
@@ -314,7 +314,7 @@ routine_performComputations_26__26__26__26_ (GGS_M_5F_processor & inProcessorMap
 	  htmlFile.appendRawData ("</td><td>") ;
 	  htmlFile.appendString (processor.current_lkey (HERE).mProperty_string.stringValue()) ;
 	  htmlFile.appendRawData ("</td><td>") ;
-	  htmlFile.appendUnsigned (processor.current_mStep (HERE).mProperty_uint.uintValue ()) ;
+	  htmlFile.appendUnsigned (processor.current_mStep (HERE).mProperty_u_33__32_.u32 ()) ;
 	  htmlFile.appendRawData ("</td></tr>") ;
 	  processor.gotoNextObject () ;
 	  index ++ ;
@@ -328,7 +328,7 @@ routine_performComputations_26__26__26__26_ (GGS_M_5F_processor & inProcessorMap
     cResource resource ;
     strcpy (resource.mResourceName, processor.current_lkey (HERE).mProperty_string.stringValue ().cString ());
   	resource.mResourceType= 2; // Processor = 2
-   	resource.mStep = (int32_t) processor.current_mStep (HERE).mProperty_uint.uintValue () ;
+   	resource.mStep = (int32_t) processor.current_mStep (HERE).mProperty_u_33__32_.u32 () ;
 
     Resource.appendObject (resource) ;
     processor.gotoNextObject () ;
@@ -351,7 +351,7 @@ routine_performComputations_26__26__26__26_ (GGS_M_5F_processor & inProcessorMap
     htmlFile.appendRawData ("</td><td>") ;
     htmlFile.appendString (kNetworkTypes [network.current_mCANnetwork (HERE).boolValue ()]) ;
     htmlFile.appendRawData ("</td><td>") ;
-    htmlFile.appendUnsigned (network.current_mScalingFactor (HERE).mProperty_uint.uintValue ()) ;
+    htmlFile.appendUnsigned (network.current_mScalingFactor (HERE).mProperty_u_33__32_.u32 ()) ;
     htmlFile.appendRawData ("</td></tr>") ;
     network.gotoNextObject () ;
     index ++ ;
@@ -366,7 +366,7 @@ routine_performComputations_26__26__26__26_ (GGS_M_5F_processor & inProcessorMap
     cResource resource ;
     strcpy(resource.mResourceName,network.current_lkey (HERE).mProperty_string.stringValue ().cString ());
   	resource.mResourceType= network.current_mCANnetwork (HERE).boolValue ();
-    resource.mStep = (int32_t) network.current_mScalingFactor (HERE).mProperty_uint.uintValue () ;
+    resource.mStep = (int32_t) network.current_mScalingFactor (HERE).mProperty_u_33__32_.u32 () ;
  		min_NetworkStep = std::min (min_NetworkStep, resource.mStep);
 
  	 	Resource.appendObject (resource) ;
@@ -382,19 +382,19 @@ routine_performComputations_26__26__26__26_ (GGS_M_5F_processor & inProcessorMap
     strcpy(element.mElementName,task.current_lkey (HERE).mProperty_string.stringValue ().cString ());
     element.mElementType = 'T';
     element.mId_inList =index;
-  	element.mResourceId = (int32_t) task.current_mProcessor (HERE).uintValue ();
-    element.mPriority = (int32_t) task.current_mPriority (HERE).mProperty_uint.uintValue ();
+  	element.mResourceId = (int32_t) task.current_mProcessor (HERE).u32 ();
+    element.mPriority = (int32_t) task.current_mPriority (HERE).mProperty_u_33__32_.u32 ();
 // §    element.mEvery = 1 ;
     int32_t Sca = Resource (element.mResourceId COMMA_HERE).mStep ;
 //    printf (" Sca : %ld \n",Sca);
     auto p = (const cPtr_AC_5F_task *) task.current_mTaskKind (HERE).ptr () ;
     element.mEvery = (int32_t) p->getTaskEveryParameter () ;
-  	element.mOffset = Sca*(int32_t) task.current_mOffset (HERE).mProperty_uint.uintValue ();
-    element.mMaxDuration = Sca*(int32_t) task.current_mDurationMax (HERE).mProperty_uint.uintValue ();
+  	element.mOffset = Sca*(int32_t) task.current_mOffset (HERE).mProperty_u_33__32_.u32 ();
+    element.mMaxDuration = Sca*(int32_t) task.current_mDurationMax (HERE).mProperty_u_33__32_.u32 ();
     element.mMinDuration = useCANmaxLengthOnly
-                          ? element.mMaxDuration :(Sca*(int32_t)  task.current_mDurationMin (HERE).mProperty_uint.uintValue ());
+                          ? element.mMaxDuration :(Sca*(int32_t)  task.current_mDurationMin (HERE).mProperty_u_33__32_.u32 ());
 
-    element.mDeadline = (int32_t) task.current_mDeadline (HERE).mProperty_uint.uintValue ();
+    element.mDeadline = (int32_t) task.current_mDeadline (HERE).mProperty_u_33__32_.u32 ();
     if ( element.mDeadline !=  INT32_MAX){ // PMUINT32_MAX -> INT32_MAX by PM, 17/1/2005
     	 element.mDeadline = Sca*element.mDeadline;
     }
@@ -405,13 +405,13 @@ routine_performComputations_26__26__26__26_ (GGS_M_5F_processor & inProcessorMap
       auto q = (const cPtr_AC_5F_task *) task.current_mTaskKind (HERE).ptr () ;
     	element.mEveryMultiple =
     		 (int32_t) q->getTaskEveryParameter () * Element (elementIndex COMMA_HERE).mEveryMultiple;
-   		element.mPeriod = Sca*(int32_t) task.current_mPeriod (HERE).mProperty_uint.uintValue ();
+   		element.mPeriod = Sca*(int32_t) task.current_mPeriod (HERE).mProperty_u_33__32_.u32 ();
     } else if (ptr->taskDependsOnMessage ()){
 
     }else{
       auto q = (const cPtr_AC_5F_task *) task.current_mTaskKind (HERE).ptr () ;
     	element.mEveryMultiple = (int32_t) q->getTaskEveryParameter () ;
-    	element.mPeriod = Sca*(int32_t) task.current_mPeriod (HERE).mProperty_uint.uintValue ();
+    	element.mPeriod = Sca*(int32_t) task.current_mPeriod (HERE).mProperty_u_33__32_.u32 ();
     }
  //................................................
   	if (ptr->taskDependsOnTask ()) {
@@ -448,17 +448,17 @@ routine_performComputations_26__26__26__26_ (GGS_M_5F_processor & inProcessorMap
   	element.mElementType = 'M';
     element.mId_inList = index;
   	element.mResourceId = NumberOfProcessors +
-  		(int32_t) message.current_mNetworkIndex (HERE).uintValue ();
-  	element.mPriority = (int32_t) message.current_mPriority (HERE).mProperty_uint.uintValue ();
+  		(int32_t) message.current_mNetworkIndex (HERE).u32 ();
+  	element.mPriority = (int32_t) message.current_mPriority (HERE).mProperty_u_33__32_.u32 ();
   	element.mEvery = 1 ;
   	int32_t ScalingFactor =
 					 Resource (element.mResourceId COMMA_HERE).mStep;
 	//  printf (" Sca : %ld \n",ScalingFactor);
-	  element.mOffset = ScalingFactor*(int32_t) message.current_mOffset (HERE).mProperty_uint.uintValue ();
+	  element.mOffset = ScalingFactor*(int32_t) message.current_mOffset (HERE).mProperty_u_33__32_.u32 ();
   	if ( Resource (element.mResourceId COMMA_HERE).mResourceType == 1 ){ //CAN = 1
-    	if (strstr(kMessageClasses [message.current_mClass (HERE).mProperty_uint.uintValue ()],"standard") != NULL){
+    	if (strstr(kMessageClasses [message.current_mClass (HERE).mProperty_u_33__32_.u32 ()],"standard") != NULL){
     		MessageType = 'S';
-    	}else if (strstr(kMessageClasses [message.current_mClass (HERE).mProperty_uint.uintValue ()],
+    	}else if (strstr(kMessageClasses [message.current_mClass (HERE).mProperty_u_33__32_.u32 ()],
       					"extended") != NULL){
       	MessageType = 'X' ;
       }else{
@@ -469,17 +469,17 @@ routine_performComputations_26__26__26__26_ (GGS_M_5F_processor & inProcessorMap
 
       element.mMaxDuration = ScalingFactor* maxCANMessageTime(MessageType,
       											 (uint32_t) element.mMinDuration,
-      											 message.current_mBytesCount (HERE).mProperty_uint.uintValue ());
+      											 message.current_mBytesCount (HERE).mProperty_u_33__32_.u32 ());
 
       element.mMinDuration = useCANmaxLengthOnly
         ? element.mMaxDuration
         : (ScalingFactor * minCANMessageTime(MessageType,
-                            message.current_mPriority (HERE).mProperty_uint.uintValue (),
-                            message.current_mBytesCount (HERE).mProperty_uint.uintValue ()));
+                            message.current_mPriority (HERE).mProperty_u_33__32_.u32 (),
+                            message.current_mBytesCount (HERE).mProperty_u_33__32_.u32 ()));
 
   	}else if (Resource (element.mResourceId COMMA_HERE).mResourceType == 0 ){ //VAN = 0
 
-    	element.mMinDuration= ScalingFactor *(64+10* (int32_t) message.current_mBytesCount (HERE).mProperty_uint.uintValue ()) ;
+    	element.mMinDuration= ScalingFactor *(64+10* (int32_t) message.current_mBytesCount (HERE).mProperty_u_33__32_.u32 ()) ;
 
     	element.mMaxDuration= ScalingFactor* element.mMinDuration;
   	}else{
@@ -487,7 +487,7 @@ routine_performComputations_26__26__26__26_ (GGS_M_5F_processor & inProcessorMap
       fflush (stdout);
 		}
 
-    element.mDeadline =  (int32_t) message.current_mDeadline (HERE).mProperty_uint.uintValue ();
+    element.mDeadline =  (int32_t) message.current_mDeadline (HERE).mProperty_u_33__32_.u32 ();
     if ( element.mDeadline !=  INT32_MAX){ // PMUINT32_MAX -> INT32_MAX by PM, 17/1/2005
     	 element.mDeadline = ScalingFactor *element.mDeadline;
     }
@@ -504,7 +504,7 @@ routine_performComputations_26__26__26__26_ (GGS_M_5F_processor & inProcessorMap
      element.mPeriod = Element (elementIndex COMMA_HERE).mPeriod ;
    }else{
    	 element.mEveryMultiple = 1;
-     element.mPeriod = ScalingFactor * (int32_t) message.current_mPeriod (HERE).mProperty_uint.uintValue ();
+     element.mPeriod = ScalingFactor * (int32_t) message.current_mPeriod (HERE).mProperty_u_33__32_.u32 ();
    }
  //.................................................................................
   	if (ptr->messageDependsOnTask ()) {
@@ -542,19 +542,19 @@ routine_performComputations_26__26__26__26_ (GGS_M_5F_processor & inProcessorMap
     htmlFile.appendRawData ("</td><td>") ;
     htmlFile.appendString (task.current_lkey (HERE).mProperty_string.stringValue ()) ;
     htmlFile.appendRawData ("</td><td>") ;
-    htmlFile.appendUnsigned (task.current_mProcessor (HERE).uintValue ()+1) ;
+    htmlFile.appendUnsigned (task.current_mProcessor (HERE).u32 ()+1) ;
     htmlFile.appendRawData ("</td><td>") ;
-    htmlFile.appendUnsigned (task.current_mPriority (HERE).mProperty_uint.uintValue ()) ;
+    htmlFile.appendUnsigned (task.current_mPriority (HERE).mProperty_u_33__32_.u32 ()) ;
     htmlFile.appendRawData ("</td><td>") ;
-    htmlFile.appendUnsigned (task.current_mOffset (HERE).mProperty_uint.uintValue ());
+    htmlFile.appendUnsigned (task.current_mOffset (HERE).mProperty_u_33__32_.u32 ());
     htmlFile.appendRawData ("</td><td>") ;
     if (useCANmaxLengthOnly){
-      htmlFile.appendUnsigned (task.current_mDurationMax (HERE).mProperty_uint.uintValue ()) ;
+      htmlFile.appendUnsigned (task.current_mDurationMax (HERE).mProperty_u_33__32_.u32 ()) ;
     }else {
-      htmlFile.appendUnsigned (task.current_mDurationMin (HERE).mProperty_uint.uintValue ()) ;
+      htmlFile.appendUnsigned (task.current_mDurationMin (HERE).mProperty_u_33__32_.u32 ()) ;
     }
     htmlFile.appendRawData ("</td><td>") ;
-    htmlFile.appendUnsigned (task.current_mDurationMax (HERE).mProperty_uint.uintValue ()) ;
+    htmlFile.appendUnsigned (task.current_mDurationMax (HERE).mProperty_u_33__32_.u32 ()) ;
     htmlFile.appendRawData ("</td><td>") ;
 //....................................................................
     auto ptr = (const cPtr_AC_5F_task *) task.current_mTaskKind (HERE).ptr () ;
@@ -566,15 +566,15 @@ routine_performComputations_26__26__26__26_ (GGS_M_5F_processor & inProcessorMap
     	Element (index-1 COMMA_HERE).mPeriod = Element (elementIndex COMMA_HERE).mPeriod  ;
     }
  //...................................................................
-    int32_t resourceId = (int32_t) task.current_mProcessor (HERE).uintValue ();
+    int32_t resourceId = (int32_t) task.current_mProcessor (HERE).u32 ();
     int32_t Scal = Resource (resourceId COMMA_HERE).mStep ;
 
     htmlFile.appendSigned (Element (index-1 COMMA_HERE).mEveryMultiple * Element (index-1 COMMA_HERE).mPeriod /Scal) ;
     htmlFile.appendRawData ("</td><td>") ;
-    if (task.current_mDeadline (HERE).mProperty_uint.uintValue () == UINT32_MAX){
+    if (task.current_mDeadline (HERE).mProperty_u_33__32_.u32 () == UINT32_MAX){
     	htmlFile.appendRawData ("Unknown</td><td>") ;
     }else{
-     	htmlFile.appendUnsigned (task.current_mDeadline (HERE).mProperty_uint.uintValue ()) ;
+     	htmlFile.appendUnsigned (task.current_mDeadline (HERE).mProperty_u_33__32_.u32 ()) ;
     	htmlFile.appendRawData ("</td><td>") ;
     }
     ptr = (const cPtr_AC_5F_task *) task.current_mTaskKind (HERE).ptr () ;
@@ -611,21 +611,21 @@ routine_performComputations_26__26__26__26_ (GGS_M_5F_processor & inProcessorMap
     htmlFile.appendRawData ("</td><td>") ;
     htmlFile.appendString (message.current_lkey (HERE).mProperty_string.stringValue ()) ;
     htmlFile.appendRawData ("</td><td>") ;
-    htmlFile.appendUnsigned (message.current_mNetworkIndex (HERE).uintValue () +1) ;
+    htmlFile.appendUnsigned (message.current_mNetworkIndex (HERE).u32 () +1) ;
     htmlFile.appendRawData ("</td><td>") ;
-    htmlFile.appendString (kMessageClasses [message.current_mClass (HERE).mProperty_uint.uintValue ()]) ;
+    htmlFile.appendString (kMessageClasses [message.current_mClass (HERE).mProperty_u_33__32_.u32 ()]) ;
     htmlFile.appendRawData ("</td><td>") ;
-    htmlFile.appendUnsigned (message.current_mPriority (HERE).mProperty_uint.uintValue ()) ;
+    htmlFile.appendUnsigned (message.current_mPriority (HERE).mProperty_u_33__32_.u32 ()) ;
     htmlFile.appendRawData ("</td><td>") ;
-    htmlFile.appendUnsigned (message.current_mBytesCount (HERE).mProperty_uint.uintValue ()) ;
+    htmlFile.appendUnsigned (message.current_mBytesCount (HERE).mProperty_u_33__32_.u32 ()) ;
     htmlFile.appendRawData ("</td><td>") ;
 
-    int32_t resourceId =  NumberOfProcessors + (int32_t) message.current_mNetworkIndex (HERE).uintValue ();
+    int32_t resourceId =  NumberOfProcessors + (int32_t) message.current_mNetworkIndex (HERE).u32 ();
     int32_t Scal = Resource (resourceId COMMA_HERE).mStep ;
 
-    if ( (strstr(kMessageClasses [message.current_mClass (HERE).mProperty_uint.uintValue ()],"standard") != NULL)
+    if ( (strstr(kMessageClasses [message.current_mClass (HERE).mProperty_u_33__32_.u32 ()],"standard") != NULL)
     		||
-    		(strstr(kMessageClasses [message.current_mClass (HERE).mProperty_uint.uintValue ()],"extended") != NULL)
+    		(strstr(kMessageClasses [message.current_mClass (HERE).mProperty_u_33__32_.u32 ()],"extended") != NULL)
     		){
       		if (useCANmaxLengthOnly){
       		  htmlFile.appendSigned (Element((index-1+NumberOfTasks) COMMA_HERE).mMaxDuration / Scal) ;
@@ -638,15 +638,15 @@ routine_performComputations_26__26__26__26_ (GGS_M_5F_processor & inProcessorMap
       htmlFile.appendSigned (Element((index-1+NumberOfTasks) COMMA_HERE).mMaxDuration /Scal) ;
     }
     htmlFile.appendRawData ("</td><td>");
-    htmlFile.appendUnsigned (message.current_mOffset (HERE).mProperty_uint.uintValue ()) ;
+    htmlFile.appendUnsigned (message.current_mOffset (HERE).mProperty_u_33__32_.u32 ()) ;
     htmlFile.appendRawData ("</td><td>") ;
     htmlFile.appendSigned (Element (index-1 + NumberOfTasks  COMMA_HERE).mEveryMultiple *
                                    Element (index-1 + NumberOfTasks  COMMA_HERE).mPeriod /Scal);
     htmlFile.appendRawData ("</td><td>") ;
-    if (message.current_mDeadline (HERE).mProperty_uint.uintValue () == UINT32_MAX){
+    if (message.current_mDeadline (HERE).mProperty_u_33__32_.u32 () == UINT32_MAX) {
     	htmlFile.appendRawData ("Unknown</td><td>") ;
     }else{
-     	htmlFile.appendUnsigned (message.current_mDeadline (HERE).mProperty_uint.uintValue ()) ;
+     	htmlFile.appendUnsigned (message.current_mDeadline (HERE).mProperty_u_33__32_.u32 ()) ;
     	htmlFile.appendRawData ("</td><td>") ;
     }
     auto ptr = (const cPtr_AC_5F_canMessage *) message.current_mMessageKind (HERE).ptr () ;

@@ -5,15 +5,13 @@
 //--------------------------------------------------------------------------------------------------
 
 #include "all-predefined-types.h"
-#include "C_galgas_CLI_Options.h"
-#include "Compiler.h"
+#include "execution-mode.h"
 #include "F_mainForLIBPM.h"
 #include "analyzeCommandLineOptions.h"
 #include "utf32.h"
 #include "galgas-input-output.h"
 #include "FileManager.h"
 #include "BinaryFileWrite.h"
-#include "F_verbose_output.h"
 
 //--------------------------------------------------------------------------------------------------
 
@@ -136,20 +134,10 @@ GGS_bool GGS_string::getter_directoryExists (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_uint GGS_string::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_uint result ;
+GGS_u_33__32_ GGS_string::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ;
   if (isValid ()) {
-    result = GGS_uint ((uint32_t) mString.length ()) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_range GGS_string::getter_range (UNUSED_LOCATION_ARGS) const {
-  GGS_range result ;
-  if (isValid ()) {
-    result = GGS_range (GGS_uint (0), GGS_uint ((uint32_t) mString.length ())) ;
+    result = GGS_u_33__32_ (uint32_t (mString.length ())) ;
   }
   return result ;
 }
@@ -225,7 +213,8 @@ GGS_string GGS_string::getter_cStringRepresentation (UNUSED_LOCATION_ARGS) const
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::getter_utf_38_RepresentationEnclosedWithin (const GGS_char & inCharacter COMMA_UNUSED_LOCATION_ARGS) const {
+GGS_string GGS_string::getter_utf_38_RepresentationEnclosedWithin (const GGS_char & inCharacter
+                                                                   COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   if (isValid () && inCharacter.isValid ()) {
     const bool escapeQuestionMark = true ;
@@ -237,12 +226,12 @@ GGS_string GGS_string::getter_utf_38_RepresentationEnclosedWithin (const GGS_cha
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_uint GGS_string::getter_utf_38_Length (UNUSED_LOCATION_ARGS) const {
-  GGS_uint result ;
+GGS_u_33__32_ GGS_string::getter_utf_38_Length (UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ;
   if (isValid ()) {
     U8Data data ;
     data.appendString (mString) ;
-    result = GGS_uint (uint32_t (data.count ())) ;
+    result = GGS_u_33__32_ (uint32_t (data.count ())) ;
   }
   return result ;
 }
@@ -332,46 +321,46 @@ GGS_string GGS_string::getter_decodedStringFromRepresentation (Compiler * inComp
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::getter_subStringFromIndex (const GGS_uint & inStartIndex
+GGS_string GGS_string::getter_subStringFromIndex (const GGS_u_33__32_ & inStartIndex
                                                   COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   if (inStartIndex.isValid ()) {
-    result = GGS_string (mString.subStringFromIndex ((int32_t) inStartIndex.uintValue ())) ;
+    result = GGS_string (mString.subStringFromIndex ((int32_t) inStartIndex.u32 ())) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::getter_rightSubString (const GGS_uint & inLength
+GGS_string GGS_string::getter_rightSubString (const GGS_u_33__32_ & inLength
                                               COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   if (inLength.isValid ()) {
-    result = GGS_string (mString.rightSubString ((int32_t) inLength.uintValue ())) ;
+    result = GGS_string (mString.rightSubString ((int32_t) inLength.u32 ())) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::getter_leftSubString (const GGS_uint & inLength
+GGS_string GGS_string::getter_leftSubString (const GGS_u_33__32_ & inLength
                                              COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   if (inLength.isValid ()) {
-    result = GGS_string (mString.leftSubString ((int32_t) inLength.uintValue ())) ;
+    result = GGS_string (mString.leftSubString ((int32_t) inLength.u32 ())) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::getter_subString (const GGS_uint & inStart,
-                                         const GGS_uint & inLength
+GGS_string GGS_string::getter_subString (const GGS_u_33__32_ & inStart,
+                                         const GGS_u_33__32_ & inLength
                                          COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   if ((inStart.isValid ()) && (inLength.isValid ())) {
-    const int32_t start = (int32_t) inStart.uintValue () ;
-    const int32_t aLength = (int32_t) inLength.uintValue () ;
+    const int32_t start = (int32_t) inStart.u32 () ;
+    const int32_t aLength = (int32_t) inLength.u32 () ;
     result = GGS_string (mString.subString (start, aLength)) ;
   }
   return result ;
@@ -429,17 +418,25 @@ GGS_char GGS_string::getter_lastCharacter (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::getter_removingFirst (Compiler * inCompiler
+GGS_string GGS_string::getter_removingFirst (const GGS_u_33__32_ & inCount,
+                                             Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const {
   GGS_string result ;
-  if (isValid ()) {
-    if (mString.length () == 0) {
-      inCompiler->onTheFlyRunTimeError (
-        "@string.removingFirst getter called on empty string"
-        COMMA_THERE
-      ) ;
+  if (isValid () && inCount.isValid ()) {
+    const int32_t stringLength = mString.length () ;
+    const int32_t n = int32_t (inCount.u32 ()) ;
+    if (n == 0) {
+      result = *this ;
+    }else if (n < stringLength) {
+      result = GGS_string (mString.subString (n, stringLength - 1)) ;
+    }else if (n == stringLength) {
+      result = GGS_string ("") ;
     }else{
-      result = GGS_string (mString.subString (1, mString.length () - 1)) ;
+      String s = "@string.removingFirst (" ;
+      s.appendSigned (n) ;
+      s.appendString (") called on string of length ") ;
+      s.appendSigned (stringLength) ;
+      inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;
     }
   }
   return result ;
@@ -507,23 +504,23 @@ GGS_string GGS_string::getter_trimmingSpaces (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_uint GGS_string::getter_currentColumn (UNUSED_LOCATION_ARGS) const {
-  GGS_uint result ;
+GGS_u_33__32_ GGS_string::getter_currentColumn (UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ;
   if (isValid ()) {
-    result = GGS_uint (mString.currentColumn ()) ;
+    result = GGS_u_33__32_ (mString.currentColumn ()) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::getter_leftPadding (const GGS_uint & inPaddedStringLength,
+GGS_string GGS_string::getter_leftPadding (const GGS_u_33__32_ & inPaddedStringLength,
                                            const GGS_char & inPaddingChar
                                            COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   if ((inPaddedStringLength.isValid ()) && (inPaddingChar.isValid ())) {
     const utf32 paddingChar = inPaddingChar.charValue () ;
-    const int32_t paddedStringLength = (int32_t) inPaddedStringLength.uintValue () ;
+    const int32_t paddedStringLength = (int32_t) inPaddedStringLength.u32 () ;
     const int32_t paddingLength = paddedStringLength - mString.length () ;
     String s ; s.setCapacity (paddedStringLength) ;
     for (int32_t i=0 ; i<paddingLength ; i++) {
@@ -537,13 +534,13 @@ GGS_string GGS_string::getter_leftPadding (const GGS_uint & inPaddedStringLength
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::getter_rightPadding (const GGS_uint & inPaddedStringLength,
+GGS_string GGS_string::getter_rightPadding (const GGS_u_33__32_ & inPaddedStringLength,
                                             const GGS_char & inPaddingChar
                                             COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   if ((inPaddedStringLength.isValid ()) && (inPaddingChar.isValid ())) {
     const utf32 paddingChar = inPaddingChar.charValue () ;
-    const int32_t paddedStringLength = (int32_t) inPaddedStringLength.uintValue () ;
+    const int32_t paddedStringLength = (int32_t) inPaddedStringLength.u32 () ;
     const int32_t paddingLength = paddedStringLength - mString.length () ;
     String s ; s.setCapacity (paddedStringLength) ;
     s.appendString (mString) ;
@@ -557,13 +554,13 @@ GGS_string GGS_string::getter_rightPadding (const GGS_uint & inPaddedStringLengt
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::getter_leftAndRightPadding (const GGS_uint & inPaddedStringLength,
+GGS_string GGS_string::getter_leftAndRightPadding (const GGS_u_33__32_ & inPaddedStringLength,
                                                    const GGS_char & inPaddingChar
                                                    COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   if ((inPaddedStringLength.isValid ()) && (inPaddingChar.isValid ())) {
     const utf32 paddingChar = inPaddingChar.charValue () ;
-    const int32_t paddedStringLength = (int32_t) inPaddedStringLength.uintValue () ;
+    const int32_t paddedStringLength = (int32_t) inPaddedStringLength.u32 () ;
     const int32_t paddingLength = paddedStringLength - mString.length () ;
     String s ; s.setCapacity (paddedStringLength) ;
     for (int32_t i=0 ; i<(paddingLength / 2) ; i++) {
@@ -608,14 +605,14 @@ GGS_string GGS_string::getter_replacing (const GGS_string & inSearchedString,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::getter_removingCharacterAtIndex (const GGS_uint & inIndex,
+GGS_string GGS_string::getter_removingCharacterAtIndex (const GGS_u_33__32_ & inIndex,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) const {
   GGS_string result ;
   if (inIndex.isValid ()) {
-    if (inIndex.uintValue () < (uint32_t) mString.length ()) {
+    if (inIndex.u32 () < (uint32_t) mString.length ()) {
       String s = mString ;
-      s.removeCountFromIndex (1, int32_t (inIndex.uintValue ()) COMMA_THERE) ;
+      s.removeCountFromIndex (1, int32_t (inIndex.u32 ()) COMMA_THERE) ;
       result = GGS_string (s) ;
     }else{
       inCompiler->onTheFlyRunTimeError (
@@ -629,12 +626,12 @@ GGS_string GGS_string::getter_removingCharacterAtIndex (const GGS_uint & inIndex
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_char GGS_string::getter_characterAtIndex (const GGS_uint & inIndex,
+GGS_char GGS_string::getter_characterAtIndex (const GGS_u_33__32_ & inIndex,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) const {
   GGS_char result ;
   if (isValid () && inIndex.isValid ()) {
-    const int32_t idx = (int32_t) inIndex.uintValue () ;
+    const int32_t idx = (int32_t) inIndex.u32 () ;
     const int32_t stringLength = mString.length () ;
     if (idx >= stringLength) {
       String message = "string index (" ;
@@ -703,28 +700,28 @@ GGS__5B_string_5D_ GGS_string::getter_componentsSeparatedByString (const GGS_str
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_sint GGS_string::getter_system (UNUSED_LOCATION_ARGS) const {
-  GGS_sint result ;
+GGS_s_33__32_ GGS_string::getter_system (UNUSED_LOCATION_ARGS) const {
+  GGS_s_33__32_ result ;
   if (isValid ()) {
-    result = GGS_sint (::system (mString.cString ())) ;
+    result = GGS_s_33__32_ (::system (mString.cString ())) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_sint GGS_string::getter_commandWithArguments (const GGS__5B_string_5D_ & inArguments,
+GGS_s_33__32_ GGS_string::getter_commandWithArguments (const GGS__5B_string_5D_ & inArguments,
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) const {
-  GGS_sint result ;
+  GGS_s_33__32_ result ;
   if (isValid () && inArguments.isValid ()) {
     String command = String ("'") + mString + "'" ;
     for (uint32_t i=0 ; i<inArguments.count () ; i++) {
       command.appendCString (" '") ;
-      command.appendString (inArguments.readSubscript__3F_ (GGS_uint (i), inCompiler COMMA_THERE).stringValue ()) ;
+      command.appendString (inArguments.readSubscript__3F_ (GGS_u_33__32_ (i), inCompiler COMMA_THERE).stringValue ()) ;
       command.appendCString ("'") ;
     }
-    result = GGS_sint (::system (command.cString ())) ;
+    result = GGS_s_33__32_ (::system (command.cString ())) ;
   }
   return result ;
 }
@@ -739,7 +736,7 @@ GGS_string GGS_string::getter_hiddenCommandWithArguments (const GGS__5B_string_5
     String command = String ("'") + mString + "'" ;
     for (uint32_t i=0 ; i<inArguments.count () ; i++) {
       command.appendCString (" '") ;
-      command.appendString (inArguments.readSubscript__3F_ (GGS_uint (i), inCompiler COMMA_THERE).stringValue ()) ;
+      command.appendString (inArguments.readSubscript__3F_ (GGS_u_33__32_ (i), inCompiler COMMA_THERE).stringValue ()) ;
       command.appendCString ("'") ;
     }
     result = GGS_string (command).getter_popen (inCompiler COMMA_THERE) ;
@@ -1051,10 +1048,10 @@ GGS_bool GGS_string::getter_doesEnvironmentVariableExist (UNUSED_LOCATION_ARGS) 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_uint GGS_string::getter_capacity (UNUSED_LOCATION_ARGS) const {
-  GGS_uint result ;
+GGS_u_33__32_ GGS_string::getter_capacity (UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ;
   if (isValid ()) {
-    result = GGS_uint ((uint32_t) mString.capacity ())  ;
+    result = GGS_u_33__32_ ((uint32_t) mString.capacity ())  ;
   }
   return result ;
 }
@@ -1074,17 +1071,17 @@ GGS_bool GGS_string::getter_isDecimalUnsignedNumber (UNUSED_LOCATION_ARGS) const
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_uint GGS_string::getter_decimalUnsignedNumber (Compiler * inCompiler
+GGS_u_33__32_ GGS_string::getter_decimalUnsignedNumber (Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) const {
-  GGS_uint result ;
+  GGS_u_33__32_ result ;
   if (isValid ()) {
     uint32_t r = 0 ;
     bool ok = false ;
     mString.convertToUInt32 (r, ok) ;
     if (ok) {
-      result = GGS_uint (r) ;
+      result = GGS_u_33__32_ (r) ;
     }else{
-      inCompiler->onTheFlyRunTimeError ("cannot convert a string to a decimal @uint number" COMMA_THERE) ;
+      inCompiler->onTheFlyRunTimeError ("cannot convert a string to a decimal @u32 number" COMMA_THERE) ;
     }
   }
   return result ;
@@ -1105,15 +1102,15 @@ GGS_bool GGS_string::getter_isDecimalUnsigned_36__34_Number (UNUSED_LOCATION_ARG
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_uint_36__34_ GGS_string::getter_decimalUnsigned_36__34_Number (Compiler * inCompiler
+GGS_u_36__34_ GGS_string::getter_decimalUnsigned_36__34_Number (Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) const {
-  GGS_uint_36__34_ result ;
+  GGS_u_36__34_ result ;
   if (isValid ()) {
     uint64_t r = 0 ;
     bool ok = false ;
     mString.convertToUInt64 (r, ok) ;
     if (ok) {
-      result = GGS_uint_36__34_ (r) ;
+      result = GGS_u_36__34_ (r) ;
     }else{
       inCompiler->onTheFlyRunTimeError ("cannot convert a string to a decimal @uint64 number" COMMA_THERE) ;
     }
@@ -1136,15 +1133,15 @@ GGS_bool GGS_string::getter_isDecimalSignedNumber (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_sint GGS_string::getter_decimalSignedNumber (Compiler * inCompiler
+GGS_s_33__32_ GGS_string::getter_decimalSignedNumber (Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) const {
-  GGS_sint result ;
+  GGS_s_33__32_ result ;
   if (isValid ()) {
     int32_t r = 0 ;
     bool ok = false ;
     mString.convertToSInt32 (r, ok) ;
     if (ok) {
-      result = GGS_sint (r) ;
+      result = GGS_s_33__32_ (r) ;
     }else{
       inCompiler->onTheFlyRunTimeError ("cannot convert a string to a decimal @sint number" COMMA_THERE) ;
     }
@@ -1167,15 +1164,15 @@ GGS_bool GGS_string::getter_isDecimalSigned_36__34_Number (UNUSED_LOCATION_ARGS)
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_sint_36__34_ GGS_string::getter_decimalSigned_36__34_Number (Compiler * inCompiler
+GGS_s_36__34_ GGS_string::getter_decimalSigned_36__34_Number (Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) const {
-  GGS_sint_36__34_ result ;
+  GGS_s_36__34_ result ;
   if (isValid ()) {
     int64_t r = 0 ;
     bool ok = false ;
     mString.convertToSInt64 (r, ok) ;
     if (ok) {
-      result = GGS_sint_36__34_ (r) ;
+      result = GGS_s_36__34_ (r) ;
     }else{
       inCompiler->onTheFlyRunTimeError ("cannot convert a string to a decimal @sint64 number" COMMA_THERE) ;
     }
@@ -1226,15 +1223,15 @@ GGS_bigint GGS_string::getter_decimalSignedBigInt (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_double GGS_string::getter_doubleNumber (Compiler * inCompiler
+GGS_f_36__34_ GGS_string::getter_doubleNumber (Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) const {
-  GGS_double result ;
+  GGS_f_36__34_ result ;
   if (isValid ()) {
     double doubleValue = 0.0 ;
     bool ok = true ;
     mString.convertToDouble (doubleValue, ok) ;
     if (ok) {
-      result = GGS_double (doubleValue) ;
+      result = GGS_f_36__34_ (doubleValue) ;
     }else{
       inCompiler->onTheFlyRunTimeError ("cannot convert a string to a double number: it contains invalid character" COMMA_THERE) ;
     }

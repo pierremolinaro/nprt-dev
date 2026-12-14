@@ -6,13 +6,11 @@
 
 #include "galgas-input-output.h"
 #include "ConsoleOut.h"
-#include "builtin-command-line-options.h"
 #include "analyzeCommandLineOptions.h"
-#include "C_galgas_CLI_Options.h"
+#include "execution-mode.h"
 #include "C_galgas_class_inspector.h"
-#include "F_verbose_output.h"
 #include "IssueDescriptor.h"
-#include "Compiler.h"
+#include "all-predefined-types.h"
 
 //--------------------------------------------------------------------------------------------------
 
@@ -69,32 +67,32 @@ const char * max_warning_count_reached_exception::what (void) const throw () {
 
 //--------------------------------------------------------------------------------------------------
 
-int32_t maxErrorCount (void) {
-  int32_t result = (int32_t) gOption_galgas_5F_builtin_5F_options_max_5F_errors.mValue ;
+uint32_t maxErrorCount (void) {
+  uint32_t result = gBuildOption_max_5F_errors.mValue ;
   return (result == 0) ? INT32_MAX : result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-static int32_t mErrorTotalCount ;
+static uint32_t gErrorTotalCount ;
 
-int32_t totalErrorCount (void) {
-  return mErrorTotalCount ;
+uint32_t totalErrorCount (void) {
+  return gErrorTotalCount ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-int32_t maxWarningCount (void) {
-  int32_t result = (int32_t) gOption_galgas_5F_builtin_5F_options_max_5F_warnings.mValue ;
+uint32_t maxWarningCount (void) {
+  uint32_t result = gBuildOption_max_5F_warnings.mValue ;
   return (result == 0) ? INT32_MAX : result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-static int32_t mTotalWarningCount ;
+static uint32_t gTotalWarningCount ;
 
-int32_t totalWarningCount (void) {
-  return mTotalWarningCount ;
+uint32_t totalWarningCount (void) {
+  return gTotalWarningCount ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -130,45 +128,43 @@ static String constructErrorOrWarningLocationMessage (const String & inMessage,
   //--- Construct message
     result.appendString (errorOrWarningLocationString (inIssue, inSourceText)) ;
     result.appendString (inMessage) ;
-    if (verboseOutput ()) {
-      const String textLine = inSourceText.getLineForLocation (inIssue.mStartLocation) ;
-      result.appendString (textLine) ;
-      result.appendCString ("\n") ;
-    //--- Underline issue
-      for (int32_t i=1 ; i<inIssue.mStartLocation.columnNumber () ; i++) {
-        result.appendCString ("-") ;
-      }
-      for (int32_t i=inIssue.mStartLocation.columnNumber () ; i <= inIssue.mEndLocation.columnNumber () ; i++) {
-        result.appendCString ("^") ;
-      }
-      result.appendCString ("\n") ;
-    //--- Add fix it suggestions
-      const String ZeroWidthSpace = stringWithUnicodeCharacter (utf32 (0x200B)) ;
-      for (int32_t i=0 ; i<inIssue.mFixItArray.count () ; i++) {
-        const FixItDescription d = inIssue.mFixItArray (i COMMA_HERE) ;
-        switch (d.kind()) {
-        case EnumFixItKind::fixItRemove :
-          result.appendCString ("Fix-it, remove\n") ;
-          break ;
-        case EnumFixItKind::fixItReplace :
-          result.appendCString ("Fix-it, replace with ") ;
-          result.appendString (ZeroWidthSpace) ;
-          result.appendString (d.actionString()) ;
-          result.appendCString ("\n") ;
-          break ;
-        case EnumFixItKind::fixItInsertBefore :
-          result.appendCString ("Fix-it, insert before: ") ;
-          result.appendString (ZeroWidthSpace) ;
-          result.appendString (d.actionString()) ;
-          result.appendCString ("\n") ;
-          break ;
-        case EnumFixItKind::fixItInsertAfter :
-          result.appendCString ("Fix-it, insert after: ") ;
-          result.appendString (ZeroWidthSpace) ;
-          result.appendString (d.actionString()) ;
-          result.appendCString ("\n") ;
-          break ;
-        }
+    const String textLine = inSourceText.getLineForLocation (inIssue.mStartLocation) ;
+    result.appendString (textLine) ;
+    result.appendCString ("\n") ;
+  //--- Underline issue
+    for (int32_t i=1 ; i<inIssue.mStartLocation.columnNumber () ; i++) {
+      result.appendCString ("-") ;
+    }
+    for (int32_t i=inIssue.mStartLocation.columnNumber () ; i <= inIssue.mEndLocation.columnNumber () ; i++) {
+      result.appendCString ("^") ;
+    }
+    result.appendCString ("\n") ;
+  //--- Add fix it suggestions
+    const String ZeroWidthSpace = stringWithUnicodeCharacter (utf32 (0x200B)) ;
+    for (int32_t i=0 ; i<inIssue.mFixItArray.count () ; i++) {
+      const FixItDescription d = inIssue.mFixItArray (i COMMA_HERE) ;
+      switch (d.kind()) {
+      case EnumFixItKind::fixItRemove :
+        result.appendCString ("Fix-it, remove\n") ;
+        break ;
+      case EnumFixItKind::fixItReplace :
+        result.appendCString ("Fix-it, replace with ") ;
+        result.appendString (ZeroWidthSpace) ;
+        result.appendString (d.actionString()) ;
+        result.appendCString ("\n") ;
+        break ;
+      case EnumFixItKind::fixItInsertBefore :
+        result.appendCString ("Fix-it, insert before: ") ;
+        result.appendString (ZeroWidthSpace) ;
+        result.appendString (d.actionString()) ;
+        result.appendCString ("\n") ;
+        break ;
+      case EnumFixItKind::fixItInsertAfter :
+        result.appendCString ("Fix-it, insert after: ") ;
+        result.appendString (ZeroWidthSpace) ;
+        result.appendString (d.actionString()) ;
+        result.appendCString ("\n") ;
+        break ;
       }
     }
   }
@@ -185,13 +181,12 @@ void signalLexicalWarning (Compiler * inCompiler,
                            const String & inLexicalWarningMessage
                            COMMA_LOCATION_ARGS) {
 //--- Increment warning count
-  mTotalWarningCount += 1 ;
+  gTotalWarningCount += 1 ;
 //--- Construct location warning message
   String warningMessage ;
 //--- Add warning
-  warningMessage.appendString (verboseOutput () ? "lexical " : "") ;
-  warningMessage.appendCString ("warning #") ;
-  warningMessage.appendSigned (mTotalWarningCount) ;
+  warningMessage.appendCString ("lexical warning #") ;
+  warningMessage.appendUnsigned (gTotalWarningCount) ;
   warningMessage.appendCString (": ") ;
   warningMessage.appendString (inLexicalWarningMessage) ;
   warningMessage.appendCString ("\n") ;
@@ -213,12 +208,11 @@ void signalLexicalError (Compiler * inCompiler,
                          const String & inLexicalErrorMessage
                          COMMA_LOCATION_ARGS) {
 //--- Increment error count
-  mErrorTotalCount += 1 ;
+  gErrorTotalCount += 1 ;
 //--- Construct parsing error message
   String errorMessage ;
-  errorMessage.appendString (verboseOutput () ? "lexical " : "") ;
-  errorMessage.appendCString ("error #") ;
-  errorMessage.appendSigned (mErrorTotalCount) ;
+  errorMessage.appendCString ("lexical error #") ;
+  errorMessage.appendUnsigned (gErrorTotalCount) ;
   errorMessage.appendCString (": ") ;
   errorMessage.appendString (inLexicalErrorMessage) ;
   errorMessage.appendCString ("\n") ;
@@ -242,13 +236,12 @@ void signalParsingError (Compiler * inCompiler,
                          const GenericUniqueArray <String> & inAcceptedTokenNames
                          COMMA_LOCATION_ARGS) {
 //--- Increment error count
-  mErrorTotalCount += 1 ;
+  gErrorTotalCount += 1 ;
 //--- Construct location error message
   String errorMessage ;
 //--- Construct parsing error message
-  errorMessage.appendString (verboseOutput () ? "syntax " : "") ;
-  errorMessage.appendCString ("error #") ;
-  errorMessage.appendSigned (mErrorTotalCount) ;
+  errorMessage.appendCString ("syntax error #") ;
+  errorMessage.appendUnsigned (gErrorTotalCount) ;
   errorMessage.appendCString (": found ") ;
   errorMessage.appendString (inFoundTokenMessage) ;
   errorMessage.appendCString (", expected:\n") ;
@@ -282,36 +275,35 @@ void signalExtractError (Compiler * inCompiler,
                          const String & inActualFoundClassErrorString
                          COMMA_LOCATION_ARGS) {
 //--- Increment error count
-  mErrorTotalCount += 1 ;
+  gErrorTotalCount += 1 ;
 //--- Construct location error message
   String errorMessage ;
 //--- Print extract error
-  errorMessage.appendString (verboseOutput () ? "semantic " : "") ;
-  errorMessage.appendCString ("error: I have found:\n") ;
-  if (! verboseOutput ()) {
-    errorMessage.appendString (errorOrWarningLocationString (inIssue, inSourceText)) ;
-    errorMessage.appendCString ("error: ") ;
-  }
+  errorMessage.appendCString ("semantic error: I have found:\n") ;
+//  if (! verboseOutput ()) {
+//    errorMessage.appendString (errorOrWarningLocationString (inIssue, inSourceText)) ;
+//    errorMessage.appendCString ("error: ") ;
+//  }
   errorMessage.appendCString ("  - ") ;
   errorMessage.appendString (inActualFoundClassErrorString) ;
   errorMessage.appendCString (";\n") ;
-  if (! verboseOutput ()) {
-    errorMessage.appendString (errorOrWarningLocationString (inIssue, inSourceText)) ;
-    errorMessage.appendCString ("error: ") ;
-  }
+//  if (! verboseOutput ()) {
+//    errorMessage.appendString (errorOrWarningLocationString (inIssue, inSourceText)) ;
+//    errorMessage.appendCString ("error: ") ;
+//  }
   errorMessage.appendCString ("I was expected:\n") ;
-  if (! verboseOutput ()) {
-    errorMessage.appendString (errorOrWarningLocationString (inIssue, inSourceText)) ;
-    errorMessage.appendCString ("error: ") ;
-  }
+//  if (! verboseOutput ()) {
+//    errorMessage.appendString (errorOrWarningLocationString (inIssue, inSourceText)) ;
+//    errorMessage.appendCString ("error: ") ;
+//  }
   errorMessage.appendCString ("  - ") ;
   errorMessage.appendString (inExpectedClassesErrorStringsArray (0 COMMA_HERE)) ;
   for (int32_t i=1 ; i<inExpectedClassesErrorStringsArray.count () ; i++) {
     errorMessage.appendCString (";\n") ;
-    if (! verboseOutput ()) {
-      errorMessage.appendString (errorOrWarningLocationString (inIssue, inSourceText)) ;
-      errorMessage.appendCString ("error: ") ;
-    }
+//    if (! verboseOutput ()) {
+//      errorMessage.appendString (errorOrWarningLocationString (inIssue, inSourceText)) ;
+//      errorMessage.appendCString ("error: ") ;
+//    }
     errorMessage.appendCString ("  - ") ;
     errorMessage.appendString (inExpectedClassesErrorStringsArray (i COMMA_HERE)) ;
   }
@@ -332,13 +324,12 @@ void signalSemanticWarning (Compiler * inCompiler,
                             const String & inWarningMessage
                             COMMA_LOCATION_ARGS) {
 //--- Increment warning count
-  mTotalWarningCount += 1 ;
+  gTotalWarningCount += 1 ;
 //--- Construct location error message
   String warningMessage ;
 //--- Add warning
-  warningMessage.appendString (verboseOutput () ? "semantic " : "") ;
-  warningMessage.appendCString ("warning #") ;
-  warningMessage.appendSigned (mTotalWarningCount) ;
+  warningMessage.appendCString ("semantic warning #") ;
+  warningMessage.appendUnsigned (gTotalWarningCount) ;
   warningMessage.appendCString (": ") ;
   warningMessage.appendString (inWarningMessage) ;
   warningMessage.appendCString ("\n") ;
@@ -359,12 +350,12 @@ void signalSemanticError (Compiler * inCompiler,
                           COMMA_LOCATION_ARGS) {
   const LocationInSource inEndErrorLocation = inIssue.mStartLocation ;
 //--- Increment error count
-  mErrorTotalCount += 1 ;
+  gErrorTotalCount += 1 ;
 //--- Construct location error message
   String errorMessage ;
 //--- Print error
   errorMessage.appendCString ("semantic error #") ;
-  errorMessage.appendSigned (mErrorTotalCount) ;
+  errorMessage.appendUnsigned (gErrorTotalCount) ;
   errorMessage.appendCString (": ") ;
   String s = inErrorMessage.replacingStringByString (String ("\n"), String ("\\n")) ;
   errorMessage.appendString (inErrorMessage) ;
@@ -383,10 +374,10 @@ void signalRunTimeError (Compiler * inCompiler,
                          const String & inRunTimeErrorMessage
                          COMMA_LOCATION_ARGS) {
 //--- Increment error count
-  mErrorTotalCount += 1 ;
+  gErrorTotalCount += 1 ;
 //--- Construct location error message
   String errorMessage = "Run Time Error #" ;
-  errorMessage.appendSigned (mErrorTotalCount) ;
+  errorMessage.appendUnsigned (gErrorTotalCount) ;
   errorMessage.appendCString (": ") ;
   errorMessage.appendString (inRunTimeErrorMessage) ;
   errorMessage.appendCString ("\n") ;
@@ -404,10 +395,10 @@ void signalRunTimeWarning (Compiler * inCompiler,
                            const String & inWarningMessage
                            COMMA_LOCATION_ARGS) {
 //--- Increment warning count
-  mTotalWarningCount += 1 ;
+  gTotalWarningCount += 1 ;
 //--- Construct location error message
   String warningMessage = "Run Time Warning #" ;
-  warningMessage.appendSigned (mTotalWarningCount) ;
+  warningMessage.appendUnsigned (gTotalWarningCount) ;
   warningMessage.appendCString (": ") ;
   warningMessage.appendString (inWarningMessage) ;
   warningMessage.appendCString ("\n") ;
@@ -480,13 +471,13 @@ void ggs_printError (Compiler * inCompiler,
       break ;
     }
   #ifndef DO_NOT_GENERATE_CHECKINGS
-    if (verboseOutput ()) {
+//    if (verboseOutput ()) {
       gCout.appendCString ("[Error raised from file '") ;
       gCout.appendString (String (IN_SOURCE_FILE).lastPathComponent ()) ;
       gCout.appendCString ("' at line ") ;
       gCout.appendSigned (IN_SOURCE_LINE) ;
       gCout.appendCString ("]\n") ;
-    }
+//    }
   #endif
   }
 }
@@ -497,7 +488,7 @@ void ggs_fatalError (const String & inErrorMessage,
                      const char * inSourceFile,
                      const int inSourceLine) {
 //--- Increment error count
-  mErrorTotalCount += 1 ;
+  gErrorTotalCount += 1 ;
 //--- Error message
   String errorMessage = inErrorMessage ;
   errorMessage.appendCString (" in file '") ;
@@ -536,13 +527,13 @@ void ggs_fatalError (const String & inErrorMessage,
     }
   }
   #ifndef DO_NOT_GENERATE_CHECKINGS
-    if (verboseOutput ()) {
+//    if (verboseOutput ()) {
       gCout.appendCString ("[Error raised from file '") ;
       gCout.appendString (String (inSourceFile).lastPathComponent ()) ;
       gCout.appendCString ("' at line ") ;
       gCout.appendSigned (inSourceLine) ;
       gCout.appendCString ("]\n") ;
-    }
+//    }
   #endif
   exit (1) ;
 }
@@ -597,14 +588,14 @@ void ggs_printWarning (Compiler * inCompiler,
     }
   }
   #ifndef DO_NOT_GENERATE_CHECKINGS
-    if (verboseOutput ()) {
+//    if (verboseOutput ()) {
       gCout.appendCString ("[Warning raised from file '") ;
       gCout.appendString (String (IN_SOURCE_FILE).lastPathComponent ()) ;
       gCout.appendCString ("' at line ") ;
       gCout.appendSigned (IN_SOURCE_LINE) ;
       gCout.appendCString ("]\n") ;
       gCout.flush () ;
-    }
+//    }
   #endif
 }
 
@@ -709,8 +700,8 @@ void ggs_printFileCreationSuccess (const String & inMessage) {
 //    Methods called for printing a message
 //--------------------------------------------------------------------------------------------------
 
-void ggs_printMessage (const String & inMessage
-                       COMMA_LOCATION_ARGS) {
+void ggs_printMessageLn (const String & inMessage
+                         COMMA_LOCATION_ARGS) {
   if (inMessage.length () > 0) {
     if (!executionModeIsIndexing ()) {
       String message = inMessage ;
@@ -721,14 +712,35 @@ void ggs_printMessage (const String & inMessage
       gCout.flush () ;
     }
     #ifndef DO_NOT_GENERATE_CHECKINGS
-      if (verboseOutput ()) {
+//      if (verboseOutput ()) {
         gCout.appendCString ("[Displayed from file '") ;
         gCout.appendString (String (IN_SOURCE_FILE).lastPathComponent ()) ;
         gCout.appendCString ("' at line ") ;
         gCout.appendSigned (IN_SOURCE_LINE) ;
         gCout.appendCString ("]\n") ;
         gCout.flush () ;
-      }
+//      }
+    #endif
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void ggs_printMessageNoLn (const String & inMessage
+                           COMMA_LOCATION_ARGS) {
+  if (inMessage.length () > 0) {
+    if (!executionModeIsIndexing ()) {
+      gCout.appendString (inMessage) ;
+    }
+    #ifndef DO_NOT_GENERATE_CHECKINGS
+//      if (verboseOutput ()) {
+        gCout.appendCString ("[Displayed from file '") ;
+        gCout.appendString (String (IN_SOURCE_FILE).lastPathComponent ()) ;
+        gCout.appendCString ("' at line ") ;
+        gCout.appendSigned (IN_SOURCE_LINE) ;
+        gCout.appendCString ("]\n") ;
+        gCout.flush () ;
+//      }
     #endif
   }
 }

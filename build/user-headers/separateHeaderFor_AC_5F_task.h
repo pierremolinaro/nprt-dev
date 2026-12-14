@@ -16,6 +16,7 @@ class cPtr_AC_5F_task : public AbstractStrongPtrClass {
   public: void AC_5F_task_init (Compiler * inCompiler) ;
 
 
+
 //--- START OF USER ZONE 2
 
   public : virtual bool taskDependsOnTask (void) const = 0 ;
@@ -41,4 +42,5 @@ class cPtr_AC_5F_task : public AbstractStrongPtrClass {
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
 
 } ;
+
 

@@ -9,10 +9,9 @@
 #include "FileManager.h"
 #include "Compiler.h"
 #include "galgas-input-output.h"
-#include "C_galgas_CLI_Options.h"
+#include "execution-mode.h"
 #include "all-predefined-types.h"
 #include "MF_MemoryControl.h"
-#include "F_verbose_output.h"
 
 //--------------------------------------------------------------------------------------------------
 //
@@ -25,14 +24,14 @@ const char * Compiler::kEndOfSourceLexicalErrorMessage = "end of source" ;
 //--------------------------------------------------------------------------------------------------
 
 bool Compiler::performGeneration (void) {
-  return (! gOption_galgas_5F_builtin_5F_options_do_5F_not_5F_generate_5F_any_5F_file.mValue)
+  return (!gBuildOption_do_5F_not_5F_generate_5F_any_5F_file.mValue)
       && (executionMode () == kExecutionModeNormal) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 bool Compiler::performLogFileRead (void) {
-  return gOption_galgas_5F_builtin_5F_options_log_5F_file_5F_read.mValue ;
+  return gBuildOption_log_5F_file_5F_read.readProperty_value () ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -205,18 +204,34 @@ void Compiler::onTheFlySemanticWarning (const String & inWarningMessage
 
 //--------------------------------------------------------------------------------------------------
 
-void Compiler::printMessage (const GGS_string & inMessage
-                             COMMA_LOCATION_ARGS) {
+void Compiler::printMessageNoLn (const GGS_string & inMessage
+                                 COMMA_LOCATION_ARGS) {
   if (inMessage.isValid ()) {
-    ggs_printMessage (inMessage.stringValue () COMMA_THERE) ;
+    ggs_printMessageNoLn (inMessage.stringValue () COMMA_THERE) ;
   }
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void Compiler::printMessage (const String & inMessage
+void Compiler::printMessageNoLn (const String & inMessage
+                                 COMMA_LOCATION_ARGS) {
+  ggs_printMessageNoLn (inMessage COMMA_THERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Compiler::printMessageLn (const GGS_string & inMessage
                              COMMA_LOCATION_ARGS) {
-  ggs_printMessage (inMessage COMMA_THERE) ;
+  if (inMessage.isValid ()) {
+    ggs_printMessageLn (inMessage.stringValue () COMMA_THERE) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Compiler::printMessageLn (const String & inMessage
+                             COMMA_LOCATION_ARGS) {
+  ggs_printMessageLn (inMessage COMMA_THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -541,7 +556,7 @@ void Compiler::generateFileFromPathes (const String & inStartPath,
                                        const String & inFileName,
                                        const String & inContents) {
 //--- Verbose option ?
-  const bool verboseOptionOn = verboseOutput () ;
+  const bool verboseOptionOn = !gBuildOption_quiet.mValue ;
 //--- Start path : by default, use source file directory
   const String startPath = (inStartPath.length () == 0)
    ? sourceFilePath ().deletingLastPathComponent ()
@@ -610,7 +625,7 @@ void Compiler::generateFileWithPatternFromPathes (
   const bool inMakeExecutable
 ) {
 //--- Verbose option ?
-  const bool verboseOptionOn = verboseOutput () ;
+  const bool verboseOptionOn = true ;
 //--- User zones
   const String kSTART_OF_USER_ZONE_1 = String (inLineCommentPrefix) + START_OF_USER_ZONE_1 ;
   const String kEND_OF_USER_ZONE_1   = String (inLineCommentPrefix) + END_OF_USER_ZONE_1 ;

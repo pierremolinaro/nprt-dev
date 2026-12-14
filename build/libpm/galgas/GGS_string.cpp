@@ -5,11 +5,9 @@
 //--------------------------------------------------------------------------------------------------
 
 #include "all-predefined-types.h"
-#include "Compiler.h"
 #include "galgas-input-output.h"
 #include "FileManager.h"
 #include "BinaryFileWrite.h"
-#include "F_verbose_output.h"
 
 //--------------------------------------------------------------------------------------------------
 
@@ -111,28 +109,69 @@ void GGS_string::description (String & ioString,
 }
 
 //--------------------------------------------------------------------------------------------------
-//     Constructors
+//     Template String Methods
 //--------------------------------------------------------------------------------------------------
 
 #ifdef PRAGMA_MARK_ALLOWED
-  #pragma mark Constructors
+  #pragma mark Template String Methods
 #endif
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::class_func_stringByRepeatingString (const GGS_string & inString,
-                                                                 const GGS_uint & inCount
-                                                                 COMMA_UNUSED_LOCATION_ARGS) {
+void GGS_string::appendCString (const char * inCString) {
+  mString.appendCString (inCString) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+uint32_t GGS_string::currentColumn (void) const {
+  return mString.currentColumn () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_string::appendSpacesUntilColumn (const uint32_t inColumn) {
+  mString.appendSpacesUntilColumn (inColumn) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_string::incIndentation (const int32_t inIndendation) {
+  mString.incIndentation (inIndendation) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//     Initializers
+//--------------------------------------------------------------------------------------------------
+
+#ifdef PRAGMA_MARK_ALLOWED
+  #pragma mark Initializers
+#endif
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_string::init_21_repeating_21_count (const GGS_string & inString,
+                                                   const GGS_u_33__32_ & inCount,
+                                                   Compiler * /* inCompiler */
+                                                   COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ;
   if (inString.isValid () && inCount.isValid ()) {
     String s ;
-    for (uint32_t i=0 ; i<inCount.uintValue () ; i++) {
+    for (uint32_t i=0 ; i<inCount.u32 () ; i++) {
       s.appendString (inString.stringValue ()) ;
     }
     result = GGS_string (s) ;
   }
   return result ;
 }
+
+//--------------------------------------------------------------------------------------------------
+//     Constructors
+//--------------------------------------------------------------------------------------------------
+
+#ifdef PRAGMA_MARK_ALLOWED
+  #pragma mark Constructors
+#endif
 
 //--------------------------------------------------------------------------------------------------
 
@@ -212,13 +251,13 @@ GGS_string GGS_string::class_func_CppString (const GGS_string & inString
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_string::class_func_stringWithSequenceOfCharacters (const GGS_char & inCharacter,
-                                                                        const GGS_uint & inCount
+                                                                        const GGS_u_33__32_ & inCount
                                                                         COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ;
   if ((inCount.isValid ()) && (inCharacter.isValid ())) {
     const utf32 character = inCharacter.charValue () ;
     String s ;
-    for (uint32_t i=0 ; i<inCount.uintValue () ; i++) {
+    for (uint32_t i=0 ; i<inCount.u32 () ; i++) {
       s.appendChar (character) ;
     }
     result = GGS_string (s) ;
@@ -469,7 +508,7 @@ void GGS_string::method_writeToFile (GGS_string inFilePath,
   if (isValid () && inFilePath.isValid ()) {
     if (Compiler::performGeneration ()) {
       const bool fileAlreadyExists = FileManager::fileExistsAtPath (inFilePath.mString) ;
-      const bool verboseOptionOn = verboseOutput () ;
+      const bool verboseOptionOn = !gBuildOption_quiet.mValue ;
       const bool ok = FileManager::writeStringToFile (mString, inFilePath.mString) ;
       if (ok && verboseOptionOn && fileAlreadyExists) {
         ggs_printFileOperationSuccess (String ("Replaced '") + inFilePath.mString + "'.\n") ;
@@ -504,7 +543,7 @@ void GGS_string::method_writeToFileWhenDifferentContents (GGS_string inFilePath,
     outFileWritten = GGS_bool (needToWrite) ;
     if (needToWrite) {
       if (Compiler::performGeneration ()) {
-        const bool verboseOptionOn = verboseOutput () ;
+        const bool verboseOptionOn = true ;
         bool ok = FileManager::makeDirectoryIfDoesNotExist (inFilePath.mString.deletingLastPathComponent ()) ;
         if (! ok) {
           String message = "cannot create '" ;
@@ -541,7 +580,7 @@ void GGS_string::method_writeToExecutableFile (GGS_string inFilePath,
   if (isValid () && inFilePath.isValid ()) {
     const bool fileAlreadyExists = FileManager::fileExistsAtPath (inFilePath.mString) ;
     if (Compiler::performGeneration ()) {
-      const bool verboseOptionOn = verboseOutput () ;
+      const bool verboseOptionOn = true ;
       const bool ok = FileManager::writeStringToExecutableFile (mString, inFilePath.mString) ;
       if (ok && verboseOptionOn && fileAlreadyExists) {
         ggs_printFileOperationSuccess (String ("Replaced '") + inFilePath.mString + "'.\n") ;
@@ -576,7 +615,7 @@ void GGS_string::method_writeToExecutableFileWhenDifferentContents (GGS_string i
     outFileWritten = GGS_bool (needToWrite) ;
     if (needToWrite) {
       if (Compiler::performGeneration ()) {
-        const bool verboseOptionOn = verboseOutput () ;
+        const bool verboseOptionOn = true ;
         bool ok = FileManager::makeDirectoryIfDoesNotExist (inFilePath.mString.deletingLastPathComponent ()) ;
         if (! ok) {
           String message = "cannot create '" ;
@@ -633,25 +672,25 @@ void GGS_string::method_makeSymbolicLinkWithPath (GGS_string inPath,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_string::setter_appendSpacesUntilColumn (GGS_uint inColumnIndex,
+void GGS_string::setter_appendSpacesUntilColumn (GGS_u_33__32_ inColumnIndex,
                                                     Compiler * /* inCompiler */
                                                     COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid () && inColumnIndex.isValid ()) {
-    mString.appendSpacesUntilColumn (inColumnIndex.uintValue ()) ;
+    mString.appendSpacesUntilColumn (inColumnIndex.u32 ()) ;
   }
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_string::setter_setCapacity (GGS_uint inNewCapacity,
+void GGS_string::setter_setCapacity (GGS_u_33__32_ inNewCapacity,
                                         Compiler * inCompiler
                                         COMMA_LOCATION_ARGS) {
   if (isValid () && inNewCapacity.isValid ()) {
-    if (inNewCapacity.uintValue () <= ((uint32_t) INT32_MAX)) {
-      mString.setCapacity (int32_t (inNewCapacity.uintValue ())) ;
+    if (inNewCapacity.u32 () <= ((uint32_t) INT32_MAX)) {
+      mString.setCapacity (int32_t (inNewCapacity.u32 ())) ;
     }else{
       String message = "setCapacity argument value (" ;
-      message.appendUnsigned (inNewCapacity.uintValue ()) ;
+      message.appendUnsigned (inNewCapacity.u32 ()) ;
       message.appendCString (") too large (should be <= 2**31-1)") ;
       inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;
     }
@@ -660,32 +699,32 @@ void GGS_string::setter_setCapacity (GGS_uint inNewCapacity,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_string::setter_incIndentation (GGS_uint inIndentation,
+void GGS_string::setter_incIndentation (GGS_u_33__32_ inIndentation,
                                            Compiler * /* inCompiler */
                                            COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid () && inIndentation.isValid ()) {
-    mString.incIndentation ((int32_t) inIndentation.uintValue ()) ;
+    mString.incIndentation ((int32_t) inIndentation.u32 ()) ;
   }
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_string::setter_decIndentation (GGS_uint inIndentation,
+void GGS_string::setter_decIndentation (GGS_u_33__32_ inIndentation,
                                            Compiler * /* inCompiler */
                                            COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid () && inIndentation.isValid ()) {
-    mString.incIndentation (- ((int32_t) inIndentation.uintValue ())) ;
+    mString.incIndentation (- ((int32_t) inIndentation.u32 ())) ;
   }
 }
 
 //--------------------------------------------------------------------------------------------------
 
 void GGS_string::setter_setCharacterAtIndex (GGS_char inCharacter,
-                                                GGS_uint inIndex,
+                                                GGS_u_33__32_ inIndex,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) {
   if (isValid () && (inCharacter.isValid ()) && (inIndex.isValid ())) {
-    const int32_t idx = (int32_t) inIndex.uintValue () ;
+    const int32_t idx = (int32_t) inIndex.u32 () ;
     const int32_t stringLength = mString.length () ;
     if (idx >= stringLength) {
       String message = "string index (" ;
@@ -703,11 +742,11 @@ void GGS_string::setter_setCharacterAtIndex (GGS_char inCharacter,
 //--------------------------------------------------------------------------------------------------
 
 void GGS_string::setter_insertCharacterAtIndex (GGS_char inCharacter,
-                                                   GGS_uint inIndex,
+                                                   GGS_u_33__32_ inIndex,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) {
   if (isValid () && (inCharacter.isValid ()) && (inIndex.isValid ())) {
-    const int32_t idx = int32_t (inIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inIndex.u32 ()) ;
     const int32_t stringLength = mString.length () ;
     if (idx > stringLength) {
       String message = "string index (" ;
@@ -725,12 +764,12 @@ void GGS_string::setter_insertCharacterAtIndex (GGS_char inCharacter,
 //--------------------------------------------------------------------------------------------------
 
 void GGS_string::setter_removeCharacterAtIndex (GGS_char & outChar,
-                                                   GGS_uint inIndex,
+                                                   GGS_u_33__32_ inIndex,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) {
   outChar.drop () ;
   if (isValid () && (inIndex.isValid ())) {
-    const int32_t idx = int32_t (inIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inIndex.u32 ()) ;
     const int32_t stringLength = mString.length () ;
     if (idx >= stringLength) {
       String message = "string index (" ;
@@ -869,7 +908,7 @@ static bool writeFile (const String & inMessage,
                        Compiler * inCompiler) {
   bool ok = true ;
   if (inCompiler->performGeneration ()) {
-    const bool verboseOptionOn = verboseOutput () ;
+    const bool verboseOptionOn = true ;
     const String directory = inFullPathName.deletingLastPathComponent () ;
     FileManager::makeDirectoryIfDoesNotExist (directory) ;
     BinaryFileWrite binaryFile (inFullPathName) ;

@@ -1,9 +1,17 @@
-project (1:2:0) -> "nprt" {
-  #makefile-unix
-  #makefile-x86linux32-on-macosx
-  #makefile-x86linux64-on-macosx
-  #makefile-win32-on-macosx
-  #MacSwiftApp
-  #applicationBundleBase : "fr.irccyn"
-}
+#version : 1.2.0
+#productName : "nprt"
+#makefile-unix
+#macSwiftApp
+#macAppBundleBaseName : "fr.irccyn"
 
+#makefile-x86linux32-on-macosx
+#makefile-x86linux64-on-macosx
+#makefile-win32-on-macosx
+
+#lexical-style identifier : "Identifiers"
+#lexical-style keyWords : "Key words"
+#lexical-style delimitors : "Delimitors"
+#lexical-style integerStyle : "Integer constants"
+
+#bool-build-option createIntermediateFiles : 'C' "create-intermediate-files" -> "Create the intermediate files"
+#bool-build-option useCANmaxLegth : 'M' "use-can-max-length" -> "Use only CAN messages max length"

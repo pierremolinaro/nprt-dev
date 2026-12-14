@@ -16,6 +16,7 @@ class cPtr_C_5F_canIndependantMessage : public cPtr_AC_5F_canMessage {
   public: void C_5F_canIndependantMessage_init (Compiler * inCompiler) ;
 
 
+
 //--- START OF USER ZONE 2
 
   public : virtual bool messageDependsOnTask (void) const override ;
@@ -43,4 +44,5 @@ class cPtr_C_5F_canIndependantMessage : public cPtr_AC_5F_canMessage {
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
 

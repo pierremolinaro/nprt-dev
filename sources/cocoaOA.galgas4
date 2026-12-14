@@ -5,7 +5,6 @@
 //---------------------------------------------------------------------------*
 
 gui cocoa {
-with option oa_cli_options
 
 with lexique oa_scanner {
   fileExtension: "nprt"

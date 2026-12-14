@@ -16,6 +16,7 @@ class cPtr_C_5F_independantTask : public cPtr_AC_5F_task {
   public: void C_5F_independantTask_init (Compiler * inCompiler) ;
 
 
+
 //--- START OF USER ZONE 2
 
   public : virtual bool taskDependsOnTask (void) const override ;
@@ -44,4 +45,5 @@ class cPtr_C_5F_independantTask : public cPtr_AC_5F_task {
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
 

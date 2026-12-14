@@ -5,40 +5,55 @@
 //--------------------------------------------------------------------------------------------------
 
 #include "all-predefined-types.h"
-#include "CollectionElementPtr.h"
-#include "Compiler.h"
 
 //--------------------------------------------------------------------------------------------------
-//     @uint64 generic code implementation
+// Lexical styles
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_uint_36__34_ ("uint64",
-                                                                 nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_uint_36__34_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_uint_36__34_ ;
+String styleNameForIndex (const uint32_t inStyleIndex) {
+  const char * array [7] = {
+    "", // 0 (default style is denoted by an empty string)
+    "identifier", // 1
+    "keyWords", // 2
+    "delimitors", // 3
+    "integerStyle", // 4
+    "LexicalError", // 5
+    "Template" // 6
+  } ;
+  return (inStyleIndex < 7) ? array [inStyleIndex] : "" ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//     @[uint64] generic code implementation
+// @" + u64 generic code implementation
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_uint_36__34__5D_ ("[uint64]",
-                                                                         nullptr) ;
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_u_36__34_ ("u64",
+                                                              nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * GGS__5B_uint_36__34__5D_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS__5B_uint_36__34__5D_ ;
+const GALGAS_TypeDescriptor * GGS_u_36__34_::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_u_36__34_ ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_uint_36__34__5D_' array
+// @" + [u64] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_uint_36__34__5D_::GGS__5B_uint_36__34__5D_ (void) :
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_u_36__34__5D_ ("[u64]",
+                                                                      nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS__5B_u_36__34__5D_::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS__5B_u_36__34__5D_ ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//Class for element of '@_5B_u_36__34__5D_' array
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_u_36__34__5D_::GGS__5B_u_36__34__5D_ (void) :
 AC_GALGAS_root (),
 mSharedArray (),
 mIsValid (false) {
@@ -46,7 +61,7 @@ mIsValid (false) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_uint_36__34__5D_::GGS__5B_uint_36__34__5D_ (const GGS__5B_uint_36__34__5D_ & inSource) :
+GGS__5B_u_36__34__5D_::GGS__5B_u_36__34__5D_ (const GGS__5B_u_36__34__5D_ & inSource) :
 AC_GALGAS_root (),
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
@@ -54,7 +69,7 @@ mIsValid (inSource.mIsValid) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_uint_36__34__5D_ & GGS__5B_uint_36__34__5D_::operator = (const GGS__5B_uint_36__34__5D_ & inSource)  {
+GGS__5B_u_36__34__5D_ & GGS__5B_u_36__34__5D_::operator = (const GGS__5B_u_36__34__5D_ & inSource)  {
   mSharedArray = inSource.mSharedArray ;
   mIsValid = inSource.mIsValid ;
   return *this ;
@@ -62,49 +77,51 @@ GGS__5B_uint_36__34__5D_ & GGS__5B_uint_36__34__5D_::operator = (const GGS__5B_u
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_uint_36__34__5D_ GGS__5B_uint_36__34__5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
-  GGS__5B_uint_36__34__5D_ result ;
+GGS__5B_u_36__34__5D_ GGS__5B_u_36__34__5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+  GGS__5B_u_36__34__5D_ result ;
   result.mIsValid = true ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_uint_36__34__5D_::drop (void) {
+void GGS__5B_u_36__34__5D_::drop (void) {
   mSharedArray.removeAll () ;
   mIsValid = false ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_uint_36__34__5D_::removeAll (void) {
+void GGS__5B_u_36__34__5D_::removeAll (void) {
   mSharedArray.removeAll () ;
   mIsValid = true ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_uint_36__34__5D_::plusPlusAssignOperation (const GGS_uint_36__34_ & inValue
-                                                        COMMA_UNUSED_LOCATION_ARGS) {
-  mSharedArray.appendObject (inValue) ;
+void GGS__5B_u_36__34__5D_::plusPlusAssignOperation (const GGS_u_36__34_ & inValue
+                                                     COMMA_UNUSED_LOCATION_ARGS) {
+  if (isValid ()) {
+    mSharedArray.appendObject (inValue) ;
+  }
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_uint GGS__5B_uint_36__34__5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_uint result ;
+GGS_u_33__32_ GGS__5B_u_36__34__5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ;
   if (isValid ()) {
-    result = GGS_uint (uint32_t (mSharedArray.count ())) ;
+    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_uint_36__34__5D_ GGS__5B_uint_36__34__5D_::add_operation (const GGS__5B_uint_36__34__5D_ & inOperand,
-                                                                  Compiler * /* inCompiler */
-                                                                  COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS__5B_uint_36__34__5D_ result ;
+GGS__5B_u_36__34__5D_ GGS__5B_u_36__34__5D_::add_operation (const GGS__5B_u_36__34__5D_ & inOperand,
+                                                            Compiler * /* inCompiler */
+                                                            COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS__5B_u_36__34__5D_ result ;
   if (isValid () && inOperand.isValid ()) {
     result = *this ;
     result.mSharedArray.appendDataFromPointer (
@@ -117,9 +134,9 @@ GGS__5B_uint_36__34__5D_ GGS__5B_uint_36__34__5D_::add_operation (const GGS__5B_
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_uint_36__34__5D_::description (String & ioString,
-                                            const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<array [@uint_36__34_], ") ;
+void GGS__5B_u_36__34__5D_::description (String & ioString,
+                                         const int32_t /* inIndentation */) const {
+  ioString.appendCString ("<array [@u_36__34_], ") ;
   ioString.appendSigned (mSharedArray.count ()) ;
   ioString.appendCString (" object") ;
   ioString.appendString ((mSharedArray.count () > 1) ? "s" : "") ;
@@ -128,9 +145,9 @@ void GGS__5B_uint_36__34__5D_::description (String & ioString,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_uint_36__34__5D_::plusAssignOperation (const GGS__5B_uint_36__34__5D_ inOperand,
-                                                    Compiler * /* inCompiler */
-                                                    COMMA_UNUSED_LOCATION_ARGS) {
+void GGS__5B_u_36__34__5D_::plusAssignOperation (const GGS__5B_u_36__34__5D_ inOperand,
+                                                 Compiler * /* inCompiler */
+                                                 COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid () && inOperand.isValid ()) {
     mSharedArray.appendDataFromPointer (
       inOperand.mSharedArray.unsafeArrayPointer (),
@@ -141,9 +158,9 @@ void GGS__5B_uint_36__34__5D_::plusAssignOperation (const GGS__5B_uint_36__34__5
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_uint_36__34__5D_::setter_append (const GGS_uint_36__34_ inValue,
-                                              Compiler * /* inCompiler */
-                                              COMMA_UNUSED_LOCATION_ARGS) {
+void GGS__5B_u_36__34__5D_::setter_append (const GGS_u_36__34_ inValue,
+                                           Compiler * /* inCompiler */
+                                           COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid ()) {
     mSharedArray.appendObject (inValue) ;
   }
@@ -151,43 +168,60 @@ void GGS__5B_uint_36__34__5D_::setter_append (const GGS_uint_36__34_ inValue,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_uint_36__34__5D_::setter_removeAll (Compiler * /* inCompiler */
-                                                 COMMA_UNUSED_LOCATION_ARGS) {
+void GGS__5B_u_36__34__5D_::setter_removeAll (Compiler * /* inCompiler */
+                                               COMMA_UNUSED_LOCATION_ARGS) {
   removeAll () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_uint_36__34__5D_::setter_insert (const GGS_uint_36__34_ inValue,
-                                              const GGS_uint inInsertionIndex,
-                                              Compiler * /* inCompiler */
-                                              COMMA_LOCATION_ARGS) {
+void GGS__5B_u_36__34__5D_::setter_insert (const GGS_u_36__34_ inValue,
+                                           const GGS_u_33__32_ inInsertionIndex,
+                                           Compiler * inCompiler
+                                           COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
-    const int32_t idx = int32_t (inInsertionIndex.uintValue ()) ;
-    mSharedArray.insertObjectAtIndex (inValue, idx COMMA_THERE) ;
+    const int32_t idx = int32_t (inInsertionIndex.u32 ()) ;
+    if (idx > mSharedArray.count ()) {
+      String errorMessage = "'insert' setter call with index " ;
+      errorMessage.appendSigned (idx) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }else{
+      mSharedArray.insertObjectAtIndex (inValue, idx COMMA_THERE) ;
+    }
   }
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_uint_36__34__5D_::setter_remove (GGS_uint_36__34_ & outValue,
-                                              const GGS_uint inRemoveIndex,
-                                              Compiler * /* inCompiler */
-                                              COMMA_LOCATION_ARGS) {
+void GGS__5B_u_36__34__5D_::setter_remove (GGS_u_36__34_ & outValue,
+                                           const GGS_u_33__32_ inRemoveIndex,
+                                           Compiler * inCompiler
+                                           COMMA_LOCATION_ARGS) {
+  outValue.drop () ;
   if (isValid () && inRemoveIndex.isValid ()) {
-    const int32_t idx = int32_t (inRemoveIndex.uintValue ()) ;
-    outValue = mSharedArray (idx COMMA_THERE) ;
-    mSharedArray.removeObjectAtIndex (idx COMMA_THERE) ;
-  }else{
-    outValue.drop () ;
+    const int32_t idx = int32_t (inRemoveIndex.u32 ()) ;
+    if (idx >= mSharedArray.count ()) {
+      String errorMessage = "'remove' setter call with index " ;
+      errorMessage.appendSigned (idx) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }else{
+      outValue = mSharedArray (idx COMMA_THERE) ;
+      mSharedArray.removeObjectAtIndex (idx COMMA_THERE) ;
+    }
   }
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_uint_36__34__5D_::setter_removeFirst (GGS_uint_36__34_ & outValue,
-                                                   Compiler * inCompiler
-                                                   COMMA_LOCATION_ARGS) {
+void GGS__5B_u_36__34__5D_::setter_removeFirst (GGS_u_36__34_ & outValue,
+                                                Compiler * inCompiler
+                                                COMMA_LOCATION_ARGS) {
   if (!isValid ()) {
     outValue.drop () ;
   }else if (count () == 0) {
@@ -202,9 +236,9 @@ void GGS__5B_uint_36__34__5D_::setter_removeFirst (GGS_uint_36__34_ & outValue,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_uint_36__34__5D_::setter_removeLast (GGS_uint_36__34_ & outValue,
-                                                  Compiler * inCompiler
-                                                  COMMA_LOCATION_ARGS) {
+void GGS__5B_u_36__34__5D_::setter_removeLast (GGS_u_36__34_ & outValue,
+                                               Compiler * inCompiler
+                                               COMMA_LOCATION_ARGS) {
   if (!isValid ()) {
     outValue.drop () ;
   }else if (count () == 0) {
@@ -219,24 +253,28 @@ void GGS__5B_uint_36__34__5D_::setter_removeLast (GGS_uint_36__34_ & outValue,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_uint_36__34__5D_ GGS__5B_uint_36__34__5D_::getter_removingFirst (const GGS_uint & inIndex,
-                                                                         Compiler * inCompiler
-                                                                         COMMA_LOCATION_ARGS) const {
-  GGS__5B_uint_36__34__5D_ result ;
-  if (isValid () && inIndex.isValid ()) {
-    const int32_t startIndex = int32_t (inIndex.uintValue ()) ;
-    if (startIndex >= int32_t (count ())) {
+GGS__5B_u_36__34__5D_ GGS__5B_u_36__34__5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+                                                                   Compiler * inCompiler
+                                                                   COMMA_LOCATION_ARGS) const {
+  GGS__5B_u_36__34__5D_ result ;
+  if (isValid () && inCount.isValid ()) {
+    const int32_t n = int32_t (inCount.u32 ()) ;
+    const int32_t arrayLength = int32_t (count ()) ;
+    if (n == 0) {
+      result = *this ;
+    }else if (n < arrayLength) {
+      result = GGS__5B_u_36__34__5D_::init (inCompiler COMMA_THERE) ;
+      result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
+    }else if (n == int32_t (count ())) {
+      result = GGS__5B_u_36__34__5D_::init (inCompiler COMMA_THERE) ;
+    }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
-      errorMessage.appendSigned (startIndex) ;
+      errorMessage.appendSigned (n) ;
       errorMessage.appendCString (" too large (array size is") ;
-      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendSigned (arrayLength) ;
       errorMessage.appendCString (")") ;
       inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
-    }else{
-      const int32_t lastIndex = int32_t (count ()) - 1 ;
-      result = GGS__5B_uint_36__34__5D_::init (inCompiler COMMA_THERE) ;
-      result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
     }
   }
   return result ;
@@ -244,16 +282,45 @@ GGS__5B_uint_36__34__5D_ GGS__5B_uint_36__34__5D_::getter_removingFirst (const G
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_uint_36__34__5D_ GGS__5B_uint_36__34__5D_::getter_sublist (const GGS_uint & inStartIndex,
-                                                                   const GGS_uint & inLength,
-                                                                   Compiler * inCompiler
-                                                                   COMMA_LOCATION_ARGS) const {
-  GGS__5B_uint_36__34__5D_ result ;
+GGS__5B_u_36__34__5D_ GGS__5B_u_36__34__5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+                                                                  Compiler * inCompiler
+                                                                  COMMA_LOCATION_ARGS) const {
+  GGS__5B_u_36__34__5D_ result ;
+  if (isValid () && inCount.isValid ()) {
+    const int32_t n = int32_t (inCount.u32 ()) ;
+    const int32_t arrayLength = int32_t (count ()) ;
+    if (n == 0) {
+      result = *this ;
+    }else if (n < arrayLength) {
+      result = GGS__5B_u_36__34__5D_::init (inCompiler COMMA_THERE) ;
+      result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
+    }else if (n == arrayLength) {
+      result = GGS__5B_u_36__34__5D_::init (inCompiler COMMA_THERE) ;
+    }else{
+      String errorMessage ;
+      errorMessage.appendCString ("'removingLast' getter call with argument ") ;
+      errorMessage.appendSigned (n) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_u_36__34__5D_ GGS__5B_u_36__34__5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
+                                                             const GGS_u_33__32_ & inLength,
+                                                             Compiler * inCompiler
+                                                             COMMA_LOCATION_ARGS) const {
+  GGS__5B_u_36__34__5D_ result ;
   if (isValid () && inStartIndex.isValid () && inLength.isValid ()) {
-    const int32_t startIndex = int32_t (inStartIndex.uintValue ()) ;
-    const int32_t length = int32_t (inLength.uintValue ()) ;
+    const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
+    const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS__5B_uint_36__34__5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_u_36__34__5D_::init (inCompiler COMMA_THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -273,7 +340,7 @@ GGS__5B_uint_36__34__5D_ GGS__5B_uint_36__34__5D_::getter_sublist (const GGS_uin
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS__5B_uint_36__34__5D_::init (inCompiler COMMA_THERE) ;
+        result = GGS__5B_u_36__34__5D_::init (inCompiler COMMA_THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }
@@ -283,9 +350,9 @@ GGS__5B_uint_36__34__5D_ GGS__5B_uint_36__34__5D_::getter_sublist (const GGS_uin
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_uint_36__34_ GGS__5B_uint_36__34__5D_::getter_first (Compiler * inCompiler
-                                                         COMMA_LOCATION_ARGS) const {
-  GGS_uint_36__34_ result ;
+GGS_u_36__34_ GGS__5B_u_36__34__5D_::getter_first (Compiler * inCompiler
+                                                   COMMA_LOCATION_ARGS) const {
+  GGS_u_36__34_ result ;
   if (!isValid ()) {
   }else if (mSharedArray.count () == 0) {
     const String errorMessage = "'first' getter call on an empty array'" ;
@@ -298,9 +365,9 @@ GGS_uint_36__34_ GGS__5B_uint_36__34__5D_::getter_first (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_uint_36__34_ GGS__5B_uint_36__34__5D_::getter_last (Compiler * inCompiler
-                                                        COMMA_LOCATION_ARGS) const {
-  GGS_uint_36__34_ result ;
+GGS_u_36__34_ GGS__5B_u_36__34__5D_::getter_last (Compiler * inCompiler
+                                                  COMMA_LOCATION_ARGS) const {
+  GGS_u_36__34_ result ;
   if (!isValid ()) {
   }else if (mSharedArray.count () == 0) {
     const String errorMessage = "'last' getter call on an empty array'" ;
@@ -313,17 +380,16 @@ GGS_uint_36__34_ GGS__5B_uint_36__34__5D_::getter_last (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_uint_36__34_ GGS__5B_uint_36__34__5D_::readSubscript__3F_ (const GGS_uint & inIndex,
-                                                               Compiler * inCompiler
-                                                               COMMA_LOCATION_ARGS) const {
-  GGS_uint_36__34_ result ;
+GGS_u_36__34_ GGS__5B_u_36__34__5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+                                                         Compiler * inCompiler
+                                                         COMMA_LOCATION_ARGS) const {
+  GGS_u_36__34_ result ;
   if (isValid () && inIndex.isValid ()) {
-    const uint32_t idx = inIndex.uintValue () ;
+    const uint32_t idx = inIndex.u32 () ;
     if (idx < uint32_t (mSharedArray.count ())) {
       result = mSharedArray (int32_t (idx) COMMA_HERE) ;
     }else{
-      String errorMessage ;
-      errorMessage.appendCString ("subscript value (") ;
+      String errorMessage = "read subscript call with index " ;
       errorMessage.appendUnsigned (idx) ;
       errorMessage.appendCString (") too large (array size is") ;
       errorMessage.appendSigned (mSharedArray.count ()) ;
@@ -335,179 +401,71 @@ GGS_uint_36__34_ GGS__5B_uint_36__34__5D_::readSubscript__3F_ (const GGS_uint & 
 }
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_uint_36__34__5D_
+
+void GGS__5B_u_36__34__5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+                                                 const GGS_u_36__34_ inValue,
+                                                 Compiler * inCompiler
+                                                 COMMA_LOCATION_ARGS) {
+  if (isValid () && inIndex.isValid ()) {
+    const int32_t idx = int32_t (inIndex.u32 ()) ;
+    if (idx >= mSharedArray.count ()) {
+      String errorMessage = "write subscript call with index " ;
+      errorMessage.appendSigned (idx) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }else{
+      mSharedArray (idx COMMA_THERE) = inValue ;
+    }
+  }
+}
+
+
+//--------------------------------------------------------------------------------------------------
+// Down Enumerator for @_5B_u_36__34__5D_
 //--------------------------------------------------------------------------------------------------
 
-DownEnumerator__5B_uint_36__34__5D_::DownEnumerator__5B_uint_36__34__5D_ (const GGS__5B_uint_36__34__5D_ & inOperand) :
+DownEnumerator__5B_u_36__34__5D_::DownEnumerator__5B_u_36__34__5D_ (const GGS__5B_u_36__34__5D_ & inOperand) :
 mSharedArray (inOperand.mSharedArray),
 mCurrent (inOperand.mSharedArray.count () - 1) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_uint_36__34_ DownEnumerator__5B_uint_36__34__5D_::current (LOCATION_ARGS) const {
+GGS_u_36__34_ DownEnumerator__5B_u_36__34__5D_::current (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_uint_36__34_ DownEnumerator__5B_uint_36__34__5D_::current_entry (LOCATION_ARGS) const {
+GGS_u_36__34_ DownEnumerator__5B_u_36__34__5D_::current_entry (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_uint_36__34__5D_
+// Up Enumerator for @_5B_u_36__34__5D_
 //--------------------------------------------------------------------------------------------------
 
-UpEnumerator__5B_uint_36__34__5D_::UpEnumerator__5B_uint_36__34__5D_ (const GGS__5B_uint_36__34__5D_ & inOperand) :
+UpEnumerator__5B_u_36__34__5D_::UpEnumerator__5B_u_36__34__5D_ (const GGS__5B_u_36__34__5D_ & inOperand) :
 mSharedArray (inOperand.mSharedArray),
 mCurrent (0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_uint_36__34_ UpEnumerator__5B_uint_36__34__5D_::current (LOCATION_ARGS) const {
+GGS_u_36__34_ UpEnumerator__5B_u_36__34__5D_::current (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_uint_36__34_ UpEnumerator__5B_uint_36__34__5D_::current_entry (LOCATION_ARGS) const {
+GGS_u_36__34_ UpEnumerator__5B_u_36__34__5D_::current_entry (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//     @bigint generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_bigint ("bigint",
-                                                           nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_bigint::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_bigint ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//     @binaryset generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_binaryset ("binaryset",
-                                                              nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_binaryset::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_binaryset ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//     @bool generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_bool ("bool",
-                                                         nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_bool::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_bool ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//     @char generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_char ("char",
-                                                         nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_char::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_char ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//     @data generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_data ("data",
-                                                         nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_data::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_data ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//     @double generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_double ("double",
-                                                           nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_double::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_double ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//     @filewrapper generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_filewrapper ("filewrapper",
-                                                                nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_filewrapper::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_filewrapper ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//     @location generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_location ("location",
-                                                             nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_location::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_location ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//     @sint generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_sint ("sint",
-                                                         nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_sint::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_sint ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//     @sint64 generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_sint_36__34_ ("sint64",
-                                                                 nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_sint_36__34_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_sint_36__34_ ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//     @string generic code implementation
+// @" + string generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_string ("string",
@@ -520,7 +478,591 @@ const GALGAS_TypeDescriptor * GGS_string::staticTypeDescriptor (void) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-//     @[string] generic code implementation
+// @" + [stringString] generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_stringString_5D_ ("[stringString]",
+                                                                         nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS__5B_stringString_5D_::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS__5B_stringString_5D_ ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//Class for element of '@_5B_stringString_5D_' array
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_stringString_5D_::GGS__5B_stringString_5D_ (void) :
+AC_GALGAS_root (),
+mSharedArray (),
+mIsValid (false) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_stringString_5D_::GGS__5B_stringString_5D_ (const GGS__5B_stringString_5D_ & inSource) :
+AC_GALGAS_root (),
+mSharedArray (inSource.mSharedArray),
+mIsValid (inSource.mIsValid) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_stringString_5D_ & GGS__5B_stringString_5D_::operator = (const GGS__5B_stringString_5D_ & inSource)  {
+  mSharedArray = inSource.mSharedArray ;
+  mIsValid = inSource.mIsValid ;
+  return *this ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_stringString_5D_ GGS__5B_stringString_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+  GGS__5B_stringString_5D_ result ;
+  result.mIsValid = true ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_stringString_5D_::drop (void) {
+  mSharedArray.removeAll () ;
+  mIsValid = false ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_stringString_5D_::removeAll (void) {
+  mSharedArray.removeAll () ;
+  mIsValid = true ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_stringString_5D_::plusPlusAssignOperation (const GGS_stringString & inValue
+                                                        COMMA_UNUSED_LOCATION_ARGS) {
+  if (isValid ()) {
+    mSharedArray.appendObject (inValue) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ GGS__5B_stringString_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ;
+  if (isValid ()) {
+    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_stringString_5D_ GGS__5B_stringString_5D_::add_operation (const GGS__5B_stringString_5D_ & inOperand,
+                                                                  Compiler * /* inCompiler */
+                                                                  COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS__5B_stringString_5D_ result ;
+  if (isValid () && inOperand.isValid ()) {
+    result = *this ;
+    result.mSharedArray.appendDataFromPointer (
+      inOperand.mSharedArray.unsafeArrayPointer (),
+      inOperand.mSharedArray.count ()
+    ) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_stringString_5D_::description (String & ioString,
+                                            const int32_t /* inIndentation */) const {
+  ioString.appendCString ("<array [@stringString], ") ;
+  ioString.appendSigned (mSharedArray.count ()) ;
+  ioString.appendCString (" object") ;
+  ioString.appendString ((mSharedArray.count () > 1) ? "s" : "") ;
+  ioString.appendCString (">") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_stringString_5D_::plusAssignOperation (const GGS__5B_stringString_5D_ inOperand,
+                                                    Compiler * /* inCompiler */
+                                                    COMMA_UNUSED_LOCATION_ARGS) {
+  if (isValid () && inOperand.isValid ()) {
+    mSharedArray.appendDataFromPointer (
+      inOperand.mSharedArray.unsafeArrayPointer (),
+      inOperand.mSharedArray.count ()
+    ) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_stringString_5D_::setter_append (const GGS_stringString inValue,
+                                              Compiler * /* inCompiler */
+                                              COMMA_UNUSED_LOCATION_ARGS) {
+  if (isValid ()) {
+    mSharedArray.appendObject (inValue) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_stringString_5D_::setter_removeAll (Compiler * /* inCompiler */
+                                                 COMMA_UNUSED_LOCATION_ARGS) {
+  removeAll () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_stringString_5D_::setter_insert (const GGS_stringString inValue,
+                                              const GGS_u_33__32_ inInsertionIndex,
+                                              Compiler * inCompiler
+                                              COMMA_LOCATION_ARGS) {
+  if (isValid () && inInsertionIndex.isValid ()) {
+    const int32_t idx = int32_t (inInsertionIndex.u32 ()) ;
+    if (idx > mSharedArray.count ()) {
+      String errorMessage = "'insert' setter call with index " ;
+      errorMessage.appendSigned (idx) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }else{
+      mSharedArray.insertObjectAtIndex (inValue, idx COMMA_THERE) ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_stringString_5D_::setter_remove (GGS_stringString & outValue,
+                                              const GGS_u_33__32_ inRemoveIndex,
+                                              Compiler * inCompiler
+                                              COMMA_LOCATION_ARGS) {
+  outValue.drop () ;
+  if (isValid () && inRemoveIndex.isValid ()) {
+    const int32_t idx = int32_t (inRemoveIndex.u32 ()) ;
+    if (idx >= mSharedArray.count ()) {
+      String errorMessage = "'remove' setter call with index " ;
+      errorMessage.appendSigned (idx) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }else{
+      outValue = mSharedArray (idx COMMA_THERE) ;
+      mSharedArray.removeObjectAtIndex (idx COMMA_THERE) ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_stringString_5D_::setter_removeFirst (GGS_stringString & outValue,
+                                                   Compiler * inCompiler
+                                                   COMMA_LOCATION_ARGS) {
+  if (!isValid ()) {
+    outValue.drop () ;
+  }else if (count () == 0) {
+    const String errorMessage = "'removeFirst' setter call on an empty array" ;
+    inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    outValue.drop () ;
+  }else{
+    outValue = mSharedArray (0 COMMA_THERE) ;
+    mSharedArray.removeObjectAtIndex (0 COMMA_THERE) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_stringString_5D_::setter_removeLast (GGS_stringString & outValue,
+                                                  Compiler * inCompiler
+                                                  COMMA_LOCATION_ARGS) {
+  if (!isValid ()) {
+    outValue.drop () ;
+  }else if (count () == 0) {
+    const String errorMessage = "'removeLast' setter call on an empty array" ;
+    inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    outValue.drop () ;
+  }else{
+    outValue = mSharedArray (mSharedArray.count () - 1 COMMA_THERE) ;
+    mSharedArray.removeLastObject (THERE) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_stringString_5D_ GGS__5B_stringString_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+                                                                         Compiler * inCompiler
+                                                                         COMMA_LOCATION_ARGS) const {
+  GGS__5B_stringString_5D_ result ;
+  if (isValid () && inCount.isValid ()) {
+    const int32_t n = int32_t (inCount.u32 ()) ;
+    const int32_t arrayLength = int32_t (count ()) ;
+    if (n == 0) {
+      result = *this ;
+    }else if (n < arrayLength) {
+      result = GGS__5B_stringString_5D_::init (inCompiler COMMA_THERE) ;
+      result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
+    }else if (n == int32_t (count ())) {
+      result = GGS__5B_stringString_5D_::init (inCompiler COMMA_THERE) ;
+    }else{
+      String errorMessage ;
+      errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
+      errorMessage.appendSigned (n) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (arrayLength) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_stringString_5D_ GGS__5B_stringString_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+                                                                        Compiler * inCompiler
+                                                                        COMMA_LOCATION_ARGS) const {
+  GGS__5B_stringString_5D_ result ;
+  if (isValid () && inCount.isValid ()) {
+    const int32_t n = int32_t (inCount.u32 ()) ;
+    const int32_t arrayLength = int32_t (count ()) ;
+    if (n == 0) {
+      result = *this ;
+    }else if (n < arrayLength) {
+      result = GGS__5B_stringString_5D_::init (inCompiler COMMA_THERE) ;
+      result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
+    }else if (n == arrayLength) {
+      result = GGS__5B_stringString_5D_::init (inCompiler COMMA_THERE) ;
+    }else{
+      String errorMessage ;
+      errorMessage.appendCString ("'removingLast' getter call with argument ") ;
+      errorMessage.appendSigned (n) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_stringString_5D_ GGS__5B_stringString_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
+                                                                   const GGS_u_33__32_ & inLength,
+                                                                   Compiler * inCompiler
+                                                                   COMMA_LOCATION_ARGS) const {
+  GGS__5B_stringString_5D_ result ;
+  if (isValid () && inStartIndex.isValid () && inLength.isValid ()) {
+    const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
+    const int32_t length = int32_t (inLength.u32 ()) ;
+    if ((startIndex == 0) && (length == 0) && (count () == 0)) {
+      result = GGS__5B_stringString_5D_::init (inCompiler COMMA_THERE) ;
+    }else if (startIndex >= int32_t (count ())) {
+      String errorMessage ;
+      errorMessage.appendCString ("'sublist' getter call with start index ") ;
+      errorMessage.appendSigned (startIndex) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }else{
+      const int32_t lastIndex = startIndex + length - 1 ;
+      if (lastIndex >= int32_t (count ())) {
+        String errorMessage ;
+        errorMessage.appendCString ("'sublist' getter call with last index ") ;
+        errorMessage.appendSigned (lastIndex) ;
+        errorMessage.appendCString (" too large (array size is") ;
+        errorMessage.appendSigned (mSharedArray.count ()) ;
+        errorMessage.appendCString (")") ;
+        inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+      }else{
+        result = GGS__5B_stringString_5D_::init (inCompiler COMMA_THERE) ;
+        result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
+      }
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_stringString GGS__5B_stringString_5D_::getter_first (Compiler * inCompiler
+                                                         COMMA_LOCATION_ARGS) const {
+  GGS_stringString result ;
+  if (!isValid ()) {
+  }else if (mSharedArray.count () == 0) {
+    const String errorMessage = "'first' getter call on an empty array'" ;
+    inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+  }else{
+    result = mSharedArray (0 COMMA_THERE) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_stringString GGS__5B_stringString_5D_::getter_last (Compiler * inCompiler
+                                                        COMMA_LOCATION_ARGS) const {
+  GGS_stringString result ;
+  if (!isValid ()) {
+  }else if (mSharedArray.count () == 0) {
+    const String errorMessage = "'last' getter call on an empty array'" ;
+    inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+  }else{
+    result = mSharedArray.lastObject (THERE) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_stringString GGS__5B_stringString_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+                                                               Compiler * inCompiler
+                                                               COMMA_LOCATION_ARGS) const {
+  GGS_stringString result ;
+  if (isValid () && inIndex.isValid ()) {
+    const uint32_t idx = inIndex.u32 () ;
+    if (idx < uint32_t (mSharedArray.count ())) {
+      result = mSharedArray (int32_t (idx) COMMA_HERE) ;
+    }else{
+      String errorMessage = "read subscript call with index " ;
+      errorMessage.appendUnsigned (idx) ;
+      errorMessage.appendCString (") too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_stringString_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+                                                    const GGS_stringString inValue,
+                                                    Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) {
+  if (isValid () && inIndex.isValid ()) {
+    const int32_t idx = int32_t (inIndex.u32 ()) ;
+    if (idx >= mSharedArray.count ()) {
+      String errorMessage = "write subscript call with index " ;
+      errorMessage.appendSigned (idx) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }else{
+      mSharedArray (idx COMMA_THERE) = inValue ;
+    }
+  }
+}
+
+
+//--------------------------------------------------------------------------------------------------
+// Down Enumerator for @_5B_stringString_5D_
+//--------------------------------------------------------------------------------------------------
+
+DownEnumerator__5B_stringString_5D_::DownEnumerator__5B_stringString_5D_ (const GGS__5B_stringString_5D_ & inOperand) :
+mSharedArray (inOperand.mSharedArray),
+mCurrent (inOperand.mSharedArray.count () - 1) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_stringString DownEnumerator__5B_stringString_5D_::current (LOCATION_ARGS) const {
+  return mSharedArray (mCurrent COMMA_THERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_stringString DownEnumerator__5B_stringString_5D_::current_entry (LOCATION_ARGS) const {
+  return mSharedArray (mCurrent COMMA_THERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// Up Enumerator for @_5B_stringString_5D_
+//--------------------------------------------------------------------------------------------------
+
+UpEnumerator__5B_stringString_5D_::UpEnumerator__5B_stringString_5D_ (const GGS__5B_stringString_5D_ & inOperand) :
+mSharedArray (inOperand.mSharedArray),
+mCurrent (0) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_stringString UpEnumerator__5B_stringString_5D_::current (LOCATION_ARGS) const {
+  return mSharedArray (mCurrent COMMA_THERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_stringString UpEnumerator__5B_stringString_5D_::current_entry (LOCATION_ARGS) const {
+  return mSharedArray (mCurrent COMMA_THERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @" + u8 generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_u_38_ ("u8",
+                                                          nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_u_38_::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_u_38_ ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @" + u16 generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_u_31__36_ ("u16",
+                                                              nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_u_31__36_::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_u_31__36_ ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @" + bigint generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_bigint ("bigint",
+                                                           nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_bigint::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_bigint ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @" + binaryset generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_binaryset ("binaryset",
+                                                              nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_binaryset::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_binaryset ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @" + bool generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_bool ("bool",
+                                                         nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_bool::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_bool ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @" + char generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_char ("char",
+                                                         nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_char::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_char ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @" + data generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_data ("data",
+                                                         nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_data::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_data ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @" + f64 generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_f_36__34_ ("f64",
+                                                              nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_f_36__34_::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_f_36__34_ ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @" + filewrapper generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_filewrapper ("filewrapper",
+                                                                nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_filewrapper::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_filewrapper ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @" + location generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_location ("location",
+                                                             nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_location::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_location ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @" + s32 generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_s_33__32_ ("s32",
+                                                              nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_s_33__32_::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_s_33__32_ ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @" + s64 generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_s_36__34_ ("s64",
+                                                              nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_s_36__34_::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_s_36__34_ ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @" + [string] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_string_5D_ ("[string]",
@@ -584,15 +1126,17 @@ void GGS__5B_string_5D_::removeAll (void) {
 
 void GGS__5B_string_5D_::plusPlusAssignOperation (const GGS_string & inValue
                                                   COMMA_UNUSED_LOCATION_ARGS) {
-  mSharedArray.appendObject (inValue) ;
+  if (isValid ()) {
+    mSharedArray.appendObject (inValue) ;
+  }
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_uint GGS__5B_string_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_uint result ;
+GGS_u_33__32_ GGS__5B_string_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ;
   if (isValid ()) {
-    result = GGS_uint (uint32_t (mSharedArray.count ())) ;
+    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -657,27 +1201,44 @@ void GGS__5B_string_5D_::setter_removeAll (Compiler * /* inCompiler */
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_string_5D_::setter_insert (const GGS_string inValue,
-                                        const GGS_uint inInsertionIndex,
-                                        Compiler * /* inCompiler */
+                                        const GGS_u_33__32_ inInsertionIndex,
+                                        Compiler * inCompiler
                                         COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
-    const int32_t idx = int32_t (inInsertionIndex.uintValue ()) ;
-    mSharedArray.insertObjectAtIndex (inValue, idx COMMA_THERE) ;
+    const int32_t idx = int32_t (inInsertionIndex.u32 ()) ;
+    if (idx > mSharedArray.count ()) {
+      String errorMessage = "'insert' setter call with index " ;
+      errorMessage.appendSigned (idx) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }else{
+      mSharedArray.insertObjectAtIndex (inValue, idx COMMA_THERE) ;
+    }
   }
 }
 
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_string_5D_::setter_remove (GGS_string & outValue,
-                                        const GGS_uint inRemoveIndex,
-                                        Compiler * /* inCompiler */
+                                        const GGS_u_33__32_ inRemoveIndex,
+                                        Compiler * inCompiler
                                         COMMA_LOCATION_ARGS) {
+  outValue.drop () ;
   if (isValid () && inRemoveIndex.isValid ()) {
-    const int32_t idx = int32_t (inRemoveIndex.uintValue ()) ;
-    outValue = mSharedArray (idx COMMA_THERE) ;
-    mSharedArray.removeObjectAtIndex (idx COMMA_THERE) ;
-  }else{
-    outValue.drop () ;
+    const int32_t idx = int32_t (inRemoveIndex.u32 ()) ;
+    if (idx >= mSharedArray.count ()) {
+      String errorMessage = "'remove' setter call with index " ;
+      errorMessage.appendSigned (idx) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }else{
+      outValue = mSharedArray (idx COMMA_THERE) ;
+      mSharedArray.removeObjectAtIndex (idx COMMA_THERE) ;
+    }
   }
 }
 
@@ -717,24 +1278,28 @@ void GGS__5B_string_5D_::setter_removeLast (GGS_string & outValue,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_string_5D_ GGS__5B_string_5D_::getter_removingFirst (const GGS_uint & inIndex,
+GGS__5B_string_5D_ GGS__5B_string_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) const {
   GGS__5B_string_5D_ result ;
-  if (isValid () && inIndex.isValid ()) {
-    const int32_t startIndex = int32_t (inIndex.uintValue ()) ;
-    if (startIndex >= int32_t (count ())) {
+  if (isValid () && inCount.isValid ()) {
+    const int32_t n = int32_t (inCount.u32 ()) ;
+    const int32_t arrayLength = int32_t (count ()) ;
+    if (n == 0) {
+      result = *this ;
+    }else if (n < arrayLength) {
+      result = GGS__5B_string_5D_::init (inCompiler COMMA_THERE) ;
+      result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
+    }else if (n == int32_t (count ())) {
+      result = GGS__5B_string_5D_::init (inCompiler COMMA_THERE) ;
+    }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
-      errorMessage.appendSigned (startIndex) ;
+      errorMessage.appendSigned (n) ;
       errorMessage.appendCString (" too large (array size is") ;
-      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendSigned (arrayLength) ;
       errorMessage.appendCString (")") ;
       inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
-    }else{
-      const int32_t lastIndex = int32_t (count ()) - 1 ;
-      result = GGS__5B_string_5D_::init (inCompiler COMMA_THERE) ;
-      result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
     }
   }
   return result ;
@@ -742,14 +1307,43 @@ GGS__5B_string_5D_ GGS__5B_string_5D_::getter_removingFirst (const GGS_uint & in
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_string_5D_ GGS__5B_string_5D_::getter_sublist (const GGS_uint & inStartIndex,
-                                                       const GGS_uint & inLength,
+GGS__5B_string_5D_ GGS__5B_string_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+                                                            Compiler * inCompiler
+                                                            COMMA_LOCATION_ARGS) const {
+  GGS__5B_string_5D_ result ;
+  if (isValid () && inCount.isValid ()) {
+    const int32_t n = int32_t (inCount.u32 ()) ;
+    const int32_t arrayLength = int32_t (count ()) ;
+    if (n == 0) {
+      result = *this ;
+    }else if (n < arrayLength) {
+      result = GGS__5B_string_5D_::init (inCompiler COMMA_THERE) ;
+      result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
+    }else if (n == arrayLength) {
+      result = GGS__5B_string_5D_::init (inCompiler COMMA_THERE) ;
+    }else{
+      String errorMessage ;
+      errorMessage.appendCString ("'removingLast' getter call with argument ") ;
+      errorMessage.appendSigned (n) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_string_5D_ GGS__5B_string_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
+                                                       const GGS_u_33__32_ & inLength,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) const {
   GGS__5B_string_5D_ result ;
   if (isValid () && inStartIndex.isValid () && inLength.isValid ()) {
-    const int32_t startIndex = int32_t (inStartIndex.uintValue ()) ;
-    const int32_t length = int32_t (inLength.uintValue ()) ;
+    const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
+    const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
       result = GGS__5B_string_5D_::init (inCompiler COMMA_THERE) ;
     }else if (startIndex >= int32_t (count ())) {
@@ -811,17 +1405,16 @@ GGS_string GGS__5B_string_5D_::getter_last (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS__5B_string_5D_::readSubscript__3F_ (const GGS_uint & inIndex,
+GGS_string GGS__5B_string_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) const {
   GGS_string result ;
   if (isValid () && inIndex.isValid ()) {
-    const uint32_t idx = inIndex.uintValue () ;
+    const uint32_t idx = inIndex.u32 () ;
     if (idx < uint32_t (mSharedArray.count ())) {
       result = mSharedArray (int32_t (idx) COMMA_HERE) ;
     }else{
-      String errorMessage ;
-      errorMessage.appendCString ("subscript value (") ;
+      String errorMessage = "read subscript call with index " ;
       errorMessage.appendUnsigned (idx) ;
       errorMessage.appendCString (") too large (array size is") ;
       errorMessage.appendSigned (mSharedArray.count ()) ;
@@ -831,6 +1424,28 @@ GGS_string GGS__5B_string_5D_::readSubscript__3F_ (const GGS_uint & inIndex,
   }
   return result ;
 }
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_string_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+                                              const GGS_string inValue,
+                                              Compiler * inCompiler
+                                              COMMA_LOCATION_ARGS) {
+  if (isValid () && inIndex.isValid ()) {
+    const int32_t idx = int32_t (inIndex.u32 ()) ;
+    if (idx >= mSharedArray.count ()) {
+      String errorMessage = "write subscript call with index " ;
+      errorMessage.appendSigned (idx) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }else{
+      mSharedArray (idx COMMA_THERE) = inValue ;
+    }
+  }
+}
+
 
 //--------------------------------------------------------------------------------------------------
 // Down Enumerator for @_5B_string_5D_
@@ -875,7 +1490,7 @@ GGS_string UpEnumerator__5B_string_5D_::current_entry (LOCATION_ARGS) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-//     @lstring generic code implementation
+// @" + lstring generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lstring ("lstring",
@@ -977,7 +1592,7 @@ void GGS_lstring::description (String & ioString,
 }
 
 //--------------------------------------------------------------------------------------------------
-//     @[lstring] generic code implementation
+// @" + [lstring] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_lstring_5D_ ("[lstring]",
@@ -1041,15 +1656,17 @@ void GGS__5B_lstring_5D_::removeAll (void) {
 
 void GGS__5B_lstring_5D_::plusPlusAssignOperation (const GGS_lstring & inValue
                                                    COMMA_UNUSED_LOCATION_ARGS) {
-  mSharedArray.appendObject (inValue) ;
+  if (isValid ()) {
+    mSharedArray.appendObject (inValue) ;
+  }
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_uint GGS__5B_lstring_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_uint result ;
+GGS_u_33__32_ GGS__5B_lstring_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ;
   if (isValid ()) {
-    result = GGS_uint (uint32_t (mSharedArray.count ())) ;
+    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -1114,27 +1731,44 @@ void GGS__5B_lstring_5D_::setter_removeAll (Compiler * /* inCompiler */
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_lstring_5D_::setter_insert (const GGS_lstring inValue,
-                                         const GGS_uint inInsertionIndex,
-                                         Compiler * /* inCompiler */
+                                         const GGS_u_33__32_ inInsertionIndex,
+                                         Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
-    const int32_t idx = int32_t (inInsertionIndex.uintValue ()) ;
-    mSharedArray.insertObjectAtIndex (inValue, idx COMMA_THERE) ;
+    const int32_t idx = int32_t (inInsertionIndex.u32 ()) ;
+    if (idx > mSharedArray.count ()) {
+      String errorMessage = "'insert' setter call with index " ;
+      errorMessage.appendSigned (idx) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }else{
+      mSharedArray.insertObjectAtIndex (inValue, idx COMMA_THERE) ;
+    }
   }
 }
 
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_lstring_5D_::setter_remove (GGS_lstring & outValue,
-                                         const GGS_uint inRemoveIndex,
-                                         Compiler * /* inCompiler */
+                                         const GGS_u_33__32_ inRemoveIndex,
+                                         Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) {
+  outValue.drop () ;
   if (isValid () && inRemoveIndex.isValid ()) {
-    const int32_t idx = int32_t (inRemoveIndex.uintValue ()) ;
-    outValue = mSharedArray (idx COMMA_THERE) ;
-    mSharedArray.removeObjectAtIndex (idx COMMA_THERE) ;
-  }else{
-    outValue.drop () ;
+    const int32_t idx = int32_t (inRemoveIndex.u32 ()) ;
+    if (idx >= mSharedArray.count ()) {
+      String errorMessage = "'remove' setter call with index " ;
+      errorMessage.appendSigned (idx) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }else{
+      outValue = mSharedArray (idx COMMA_THERE) ;
+      mSharedArray.removeObjectAtIndex (idx COMMA_THERE) ;
+    }
   }
 }
 
@@ -1174,24 +1808,28 @@ void GGS__5B_lstring_5D_::setter_removeLast (GGS_lstring & outValue,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ GGS__5B_lstring_5D_::getter_removingFirst (const GGS_uint & inIndex,
+GGS__5B_lstring_5D_ GGS__5B_lstring_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
                                                                Compiler * inCompiler
                                                                COMMA_LOCATION_ARGS) const {
   GGS__5B_lstring_5D_ result ;
-  if (isValid () && inIndex.isValid ()) {
-    const int32_t startIndex = int32_t (inIndex.uintValue ()) ;
-    if (startIndex >= int32_t (count ())) {
+  if (isValid () && inCount.isValid ()) {
+    const int32_t n = int32_t (inCount.u32 ()) ;
+    const int32_t arrayLength = int32_t (count ()) ;
+    if (n == 0) {
+      result = *this ;
+    }else if (n < arrayLength) {
+      result = GGS__5B_lstring_5D_::init (inCompiler COMMA_THERE) ;
+      result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
+    }else if (n == int32_t (count ())) {
+      result = GGS__5B_lstring_5D_::init (inCompiler COMMA_THERE) ;
+    }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
-      errorMessage.appendSigned (startIndex) ;
+      errorMessage.appendSigned (n) ;
       errorMessage.appendCString (" too large (array size is") ;
-      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendSigned (arrayLength) ;
       errorMessage.appendCString (")") ;
       inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
-    }else{
-      const int32_t lastIndex = int32_t (count ()) - 1 ;
-      result = GGS__5B_lstring_5D_::init (inCompiler COMMA_THERE) ;
-      result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
     }
   }
   return result ;
@@ -1199,14 +1837,43 @@ GGS__5B_lstring_5D_ GGS__5B_lstring_5D_::getter_removingFirst (const GGS_uint & 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ GGS__5B_lstring_5D_::getter_sublist (const GGS_uint & inStartIndex,
-                                                         const GGS_uint & inLength,
+GGS__5B_lstring_5D_ GGS__5B_lstring_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+                                                              Compiler * inCompiler
+                                                              COMMA_LOCATION_ARGS) const {
+  GGS__5B_lstring_5D_ result ;
+  if (isValid () && inCount.isValid ()) {
+    const int32_t n = int32_t (inCount.u32 ()) ;
+    const int32_t arrayLength = int32_t (count ()) ;
+    if (n == 0) {
+      result = *this ;
+    }else if (n < arrayLength) {
+      result = GGS__5B_lstring_5D_::init (inCompiler COMMA_THERE) ;
+      result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
+    }else if (n == arrayLength) {
+      result = GGS__5B_lstring_5D_::init (inCompiler COMMA_THERE) ;
+    }else{
+      String errorMessage ;
+      errorMessage.appendCString ("'removingLast' getter call with argument ") ;
+      errorMessage.appendSigned (n) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_lstring_5D_ GGS__5B_lstring_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
+                                                         const GGS_u_33__32_ & inLength,
                                                          Compiler * inCompiler
                                                          COMMA_LOCATION_ARGS) const {
   GGS__5B_lstring_5D_ result ;
   if (isValid () && inStartIndex.isValid () && inLength.isValid ()) {
-    const int32_t startIndex = int32_t (inStartIndex.uintValue ()) ;
-    const int32_t length = int32_t (inLength.uintValue ()) ;
+    const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
+    const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
       result = GGS__5B_lstring_5D_::init (inCompiler COMMA_THERE) ;
     }else if (startIndex >= int32_t (count ())) {
@@ -1268,17 +1935,16 @@ GGS_lstring GGS__5B_lstring_5D_::getter_last (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS__5B_lstring_5D_::readSubscript__3F_ (const GGS_uint & inIndex,
+GGS_lstring GGS__5B_lstring_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) const {
   GGS_lstring result ;
   if (isValid () && inIndex.isValid ()) {
-    const uint32_t idx = inIndex.uintValue () ;
+    const uint32_t idx = inIndex.u32 () ;
     if (idx < uint32_t (mSharedArray.count ())) {
       result = mSharedArray (int32_t (idx) COMMA_HERE) ;
     }else{
-      String errorMessage ;
-      errorMessage.appendCString ("subscript value (") ;
+      String errorMessage = "read subscript call with index " ;
       errorMessage.appendUnsigned (idx) ;
       errorMessage.appendCString (") too large (array size is") ;
       errorMessage.appendSigned (mSharedArray.count ()) ;
@@ -1288,6 +1954,28 @@ GGS_lstring GGS__5B_lstring_5D_::readSubscript__3F_ (const GGS_uint & inIndex,
   }
   return result ;
 }
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_lstring_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+                                               const GGS_lstring inValue,
+                                               Compiler * inCompiler
+                                               COMMA_LOCATION_ARGS) {
+  if (isValid () && inIndex.isValid ()) {
+    const int32_t idx = int32_t (inIndex.u32 ()) ;
+    if (idx >= mSharedArray.count ()) {
+      String errorMessage = "write subscript call with index " ;
+      errorMessage.appendSigned (idx) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }else{
+      mSharedArray (idx COMMA_THERE) = inValue ;
+    }
+  }
+}
+
 
 //--------------------------------------------------------------------------------------------------
 // Down Enumerator for @_5B_lstring_5D_
@@ -1332,36 +2020,36 @@ GGS_lstring UpEnumerator__5B_lstring_5D_::current_entry (LOCATION_ARGS) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-//     @uint generic code implementation
+// @" + u32 generic code implementation
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_uint ("uint",
-                                                         nullptr) ;
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_u_33__32_ ("u32",
+                                                              nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * GGS_uint::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_uint ;
+const GALGAS_TypeDescriptor * GGS_u_33__32_::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_u_33__32_ ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//     @[uint] generic code implementation
+// @" + [u32] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_uint_5D_ ("[uint]",
-                                                                 nullptr) ;
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_u_33__32__5D_ ("[u32]",
+                                                                      nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * GGS__5B_uint_5D_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS__5B_uint_5D_ ;
+const GALGAS_TypeDescriptor * GGS__5B_u_33__32__5D_::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS__5B_u_33__32__5D_ ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_uint_5D_' array
+//Class for element of '@_5B_u_33__32__5D_' array
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_uint_5D_::GGS__5B_uint_5D_ (void) :
+GGS__5B_u_33__32__5D_::GGS__5B_u_33__32__5D_ (void) :
 AC_GALGAS_root (),
 mSharedArray (),
 mIsValid (false) {
@@ -1369,7 +2057,7 @@ mIsValid (false) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_uint_5D_::GGS__5B_uint_5D_ (const GGS__5B_uint_5D_ & inSource) :
+GGS__5B_u_33__32__5D_::GGS__5B_u_33__32__5D_ (const GGS__5B_u_33__32__5D_ & inSource) :
 AC_GALGAS_root (),
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
@@ -1377,7 +2065,7 @@ mIsValid (inSource.mIsValid) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_uint_5D_ & GGS__5B_uint_5D_::operator = (const GGS__5B_uint_5D_ & inSource)  {
+GGS__5B_u_33__32__5D_ & GGS__5B_u_33__32__5D_::operator = (const GGS__5B_u_33__32__5D_ & inSource)  {
   mSharedArray = inSource.mSharedArray ;
   mIsValid = inSource.mIsValid ;
   return *this ;
@@ -1385,49 +2073,51 @@ GGS__5B_uint_5D_ & GGS__5B_uint_5D_::operator = (const GGS__5B_uint_5D_ & inSour
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_uint_5D_ GGS__5B_uint_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
-  GGS__5B_uint_5D_ result ;
+GGS__5B_u_33__32__5D_ GGS__5B_u_33__32__5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+  GGS__5B_u_33__32__5D_ result ;
   result.mIsValid = true ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_uint_5D_::drop (void) {
+void GGS__5B_u_33__32__5D_::drop (void) {
   mSharedArray.removeAll () ;
   mIsValid = false ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_uint_5D_::removeAll (void) {
+void GGS__5B_u_33__32__5D_::removeAll (void) {
   mSharedArray.removeAll () ;
   mIsValid = true ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_uint_5D_::plusPlusAssignOperation (const GGS_uint & inValue
-                                                COMMA_UNUSED_LOCATION_ARGS) {
-  mSharedArray.appendObject (inValue) ;
+void GGS__5B_u_33__32__5D_::plusPlusAssignOperation (const GGS_u_33__32_ & inValue
+                                                     COMMA_UNUSED_LOCATION_ARGS) {
+  if (isValid ()) {
+    mSharedArray.appendObject (inValue) ;
+  }
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_uint GGS__5B_uint_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_uint result ;
+GGS_u_33__32_ GGS__5B_u_33__32__5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ;
   if (isValid ()) {
-    result = GGS_uint (uint32_t (mSharedArray.count ())) ;
+    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_uint_5D_ GGS__5B_uint_5D_::add_operation (const GGS__5B_uint_5D_ & inOperand,
-                                                  Compiler * /* inCompiler */
-                                                  COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS__5B_uint_5D_ result ;
+GGS__5B_u_33__32__5D_ GGS__5B_u_33__32__5D_::add_operation (const GGS__5B_u_33__32__5D_ & inOperand,
+                                                            Compiler * /* inCompiler */
+                                                            COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS__5B_u_33__32__5D_ result ;
   if (isValid () && inOperand.isValid ()) {
     result = *this ;
     result.mSharedArray.appendDataFromPointer (
@@ -1440,9 +2130,9 @@ GGS__5B_uint_5D_ GGS__5B_uint_5D_::add_operation (const GGS__5B_uint_5D_ & inOpe
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_uint_5D_::description (String & ioString,
-                                    const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<array [@uint], ") ;
+void GGS__5B_u_33__32__5D_::description (String & ioString,
+                                         const int32_t /* inIndentation */) const {
+  ioString.appendCString ("<array [@u_33__32_], ") ;
   ioString.appendSigned (mSharedArray.count ()) ;
   ioString.appendCString (" object") ;
   ioString.appendString ((mSharedArray.count () > 1) ? "s" : "") ;
@@ -1451,9 +2141,9 @@ void GGS__5B_uint_5D_::description (String & ioString,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_uint_5D_::plusAssignOperation (const GGS__5B_uint_5D_ inOperand,
-                                            Compiler * /* inCompiler */
-                                            COMMA_UNUSED_LOCATION_ARGS) {
+void GGS__5B_u_33__32__5D_::plusAssignOperation (const GGS__5B_u_33__32__5D_ inOperand,
+                                                 Compiler * /* inCompiler */
+                                                 COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid () && inOperand.isValid ()) {
     mSharedArray.appendDataFromPointer (
       inOperand.mSharedArray.unsafeArrayPointer (),
@@ -1464,9 +2154,9 @@ void GGS__5B_uint_5D_::plusAssignOperation (const GGS__5B_uint_5D_ inOperand,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_uint_5D_::setter_append (const GGS_uint inValue,
-                                      Compiler * /* inCompiler */
-                                      COMMA_UNUSED_LOCATION_ARGS) {
+void GGS__5B_u_33__32__5D_::setter_append (const GGS_u_33__32_ inValue,
+                                           Compiler * /* inCompiler */
+                                           COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid ()) {
     mSharedArray.appendObject (inValue) ;
   }
@@ -1474,43 +2164,60 @@ void GGS__5B_uint_5D_::setter_append (const GGS_uint inValue,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_uint_5D_::setter_removeAll (Compiler * /* inCompiler */
+void GGS__5B_u_33__32__5D_::setter_removeAll (Compiler * /* inCompiler */
                                                COMMA_UNUSED_LOCATION_ARGS) {
   removeAll () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_uint_5D_::setter_insert (const GGS_uint inValue,
-                                      const GGS_uint inInsertionIndex,
-                                      Compiler * /* inCompiler */
-                                      COMMA_LOCATION_ARGS) {
-  if (isValid () && inInsertionIndex.isValid ()) {
-    const int32_t idx = int32_t (inInsertionIndex.uintValue ()) ;
-    mSharedArray.insertObjectAtIndex (inValue, idx COMMA_THERE) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_uint_5D_::setter_remove (GGS_uint & outValue,
-                                      const GGS_uint inRemoveIndex,
-                                      Compiler * /* inCompiler */
-                                      COMMA_LOCATION_ARGS) {
-  if (isValid () && inRemoveIndex.isValid ()) {
-    const int32_t idx = int32_t (inRemoveIndex.uintValue ()) ;
-    outValue = mSharedArray (idx COMMA_THERE) ;
-    mSharedArray.removeObjectAtIndex (idx COMMA_THERE) ;
-  }else{
-    outValue.drop () ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_uint_5D_::setter_removeFirst (GGS_uint & outValue,
+void GGS__5B_u_33__32__5D_::setter_insert (const GGS_u_33__32_ inValue,
+                                           const GGS_u_33__32_ inInsertionIndex,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) {
+  if (isValid () && inInsertionIndex.isValid ()) {
+    const int32_t idx = int32_t (inInsertionIndex.u32 ()) ;
+    if (idx > mSharedArray.count ()) {
+      String errorMessage = "'insert' setter call with index " ;
+      errorMessage.appendSigned (idx) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }else{
+      mSharedArray.insertObjectAtIndex (inValue, idx COMMA_THERE) ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_u_33__32__5D_::setter_remove (GGS_u_33__32_ & outValue,
+                                           const GGS_u_33__32_ inRemoveIndex,
+                                           Compiler * inCompiler
+                                           COMMA_LOCATION_ARGS) {
+  outValue.drop () ;
+  if (isValid () && inRemoveIndex.isValid ()) {
+    const int32_t idx = int32_t (inRemoveIndex.u32 ()) ;
+    if (idx >= mSharedArray.count ()) {
+      String errorMessage = "'remove' setter call with index " ;
+      errorMessage.appendSigned (idx) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }else{
+      outValue = mSharedArray (idx COMMA_THERE) ;
+      mSharedArray.removeObjectAtIndex (idx COMMA_THERE) ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_u_33__32__5D_::setter_removeFirst (GGS_u_33__32_ & outValue,
+                                                Compiler * inCompiler
+                                                COMMA_LOCATION_ARGS) {
   if (!isValid ()) {
     outValue.drop () ;
   }else if (count () == 0) {
@@ -1525,9 +2232,9 @@ void GGS__5B_uint_5D_::setter_removeFirst (GGS_uint & outValue,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_uint_5D_::setter_removeLast (GGS_uint & outValue,
-                                          Compiler * inCompiler
-                                          COMMA_LOCATION_ARGS) {
+void GGS__5B_u_33__32__5D_::setter_removeLast (GGS_u_33__32_ & outValue,
+                                               Compiler * inCompiler
+                                               COMMA_LOCATION_ARGS) {
   if (!isValid ()) {
     outValue.drop () ;
   }else if (count () == 0) {
@@ -1542,24 +2249,28 @@ void GGS__5B_uint_5D_::setter_removeLast (GGS_uint & outValue,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_uint_5D_ GGS__5B_uint_5D_::getter_removingFirst (const GGS_uint & inIndex,
-                                                         Compiler * inCompiler
-                                                         COMMA_LOCATION_ARGS) const {
-  GGS__5B_uint_5D_ result ;
-  if (isValid () && inIndex.isValid ()) {
-    const int32_t startIndex = int32_t (inIndex.uintValue ()) ;
-    if (startIndex >= int32_t (count ())) {
+GGS__5B_u_33__32__5D_ GGS__5B_u_33__32__5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+                                                                   Compiler * inCompiler
+                                                                   COMMA_LOCATION_ARGS) const {
+  GGS__5B_u_33__32__5D_ result ;
+  if (isValid () && inCount.isValid ()) {
+    const int32_t n = int32_t (inCount.u32 ()) ;
+    const int32_t arrayLength = int32_t (count ()) ;
+    if (n == 0) {
+      result = *this ;
+    }else if (n < arrayLength) {
+      result = GGS__5B_u_33__32__5D_::init (inCompiler COMMA_THERE) ;
+      result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
+    }else if (n == int32_t (count ())) {
+      result = GGS__5B_u_33__32__5D_::init (inCompiler COMMA_THERE) ;
+    }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
-      errorMessage.appendSigned (startIndex) ;
+      errorMessage.appendSigned (n) ;
       errorMessage.appendCString (" too large (array size is") ;
-      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendSigned (arrayLength) ;
       errorMessage.appendCString (")") ;
       inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
-    }else{
-      const int32_t lastIndex = int32_t (count ()) - 1 ;
-      result = GGS__5B_uint_5D_::init (inCompiler COMMA_THERE) ;
-      result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
     }
   }
   return result ;
@@ -1567,16 +2278,45 @@ GGS__5B_uint_5D_ GGS__5B_uint_5D_::getter_removingFirst (const GGS_uint & inInde
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_uint_5D_ GGS__5B_uint_5D_::getter_sublist (const GGS_uint & inStartIndex,
-                                                   const GGS_uint & inLength,
-                                                   Compiler * inCompiler
-                                                   COMMA_LOCATION_ARGS) const {
-  GGS__5B_uint_5D_ result ;
+GGS__5B_u_33__32__5D_ GGS__5B_u_33__32__5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+                                                                  Compiler * inCompiler
+                                                                  COMMA_LOCATION_ARGS) const {
+  GGS__5B_u_33__32__5D_ result ;
+  if (isValid () && inCount.isValid ()) {
+    const int32_t n = int32_t (inCount.u32 ()) ;
+    const int32_t arrayLength = int32_t (count ()) ;
+    if (n == 0) {
+      result = *this ;
+    }else if (n < arrayLength) {
+      result = GGS__5B_u_33__32__5D_::init (inCompiler COMMA_THERE) ;
+      result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
+    }else if (n == arrayLength) {
+      result = GGS__5B_u_33__32__5D_::init (inCompiler COMMA_THERE) ;
+    }else{
+      String errorMessage ;
+      errorMessage.appendCString ("'removingLast' getter call with argument ") ;
+      errorMessage.appendSigned (n) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_u_33__32__5D_ GGS__5B_u_33__32__5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
+                                                             const GGS_u_33__32_ & inLength,
+                                                             Compiler * inCompiler
+                                                             COMMA_LOCATION_ARGS) const {
+  GGS__5B_u_33__32__5D_ result ;
   if (isValid () && inStartIndex.isValid () && inLength.isValid ()) {
-    const int32_t startIndex = int32_t (inStartIndex.uintValue ()) ;
-    const int32_t length = int32_t (inLength.uintValue ()) ;
+    const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
+    const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS__5B_uint_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_u_33__32__5D_::init (inCompiler COMMA_THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -1596,7 +2336,7 @@ GGS__5B_uint_5D_ GGS__5B_uint_5D_::getter_sublist (const GGS_uint & inStartIndex
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS__5B_uint_5D_::init (inCompiler COMMA_THERE) ;
+        result = GGS__5B_u_33__32__5D_::init (inCompiler COMMA_THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }
@@ -1606,9 +2346,9 @@ GGS__5B_uint_5D_ GGS__5B_uint_5D_::getter_sublist (const GGS_uint & inStartIndex
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_uint GGS__5B_uint_5D_::getter_first (Compiler * inCompiler
-                                               COMMA_LOCATION_ARGS) const {
-  GGS_uint result ;
+GGS_u_33__32_ GGS__5B_u_33__32__5D_::getter_first (Compiler * inCompiler
+                                                   COMMA_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ;
   if (!isValid ()) {
   }else if (mSharedArray.count () == 0) {
     const String errorMessage = "'first' getter call on an empty array'" ;
@@ -1621,9 +2361,9 @@ GGS_uint GGS__5B_uint_5D_::getter_first (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_uint GGS__5B_uint_5D_::getter_last (Compiler * inCompiler
-                                               COMMA_LOCATION_ARGS) const {
-  GGS_uint result ;
+GGS_u_33__32_ GGS__5B_u_33__32__5D_::getter_last (Compiler * inCompiler
+                                                  COMMA_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ;
   if (!isValid ()) {
   }else if (mSharedArray.count () == 0) {
     const String errorMessage = "'last' getter call on an empty array'" ;
@@ -1636,17 +2376,16 @@ GGS_uint GGS__5B_uint_5D_::getter_last (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_uint GGS__5B_uint_5D_::readSubscript__3F_ (const GGS_uint & inIndex,
-                                               Compiler * inCompiler
-                                               COMMA_LOCATION_ARGS) const {
-  GGS_uint result ;
+GGS_u_33__32_ GGS__5B_u_33__32__5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+                                                         Compiler * inCompiler
+                                                         COMMA_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ;
   if (isValid () && inIndex.isValid ()) {
-    const uint32_t idx = inIndex.uintValue () ;
+    const uint32_t idx = inIndex.u32 () ;
     if (idx < uint32_t (mSharedArray.count ())) {
       result = mSharedArray (int32_t (idx) COMMA_HERE) ;
     }else{
-      String errorMessage ;
-      errorMessage.appendCString ("subscript value (") ;
+      String errorMessage = "read subscript call with index " ;
       errorMessage.appendUnsigned (idx) ;
       errorMessage.appendCString (") too large (array size is") ;
       errorMessage.appendSigned (mSharedArray.count ()) ;
@@ -1658,49 +2397,71 @@ GGS_uint GGS__5B_uint_5D_::readSubscript__3F_ (const GGS_uint & inIndex,
 }
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_uint_5D_
+
+void GGS__5B_u_33__32__5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+                                                 const GGS_u_33__32_ inValue,
+                                                 Compiler * inCompiler
+                                                 COMMA_LOCATION_ARGS) {
+  if (isValid () && inIndex.isValid ()) {
+    const int32_t idx = int32_t (inIndex.u32 ()) ;
+    if (idx >= mSharedArray.count ()) {
+      String errorMessage = "write subscript call with index " ;
+      errorMessage.appendSigned (idx) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }else{
+      mSharedArray (idx COMMA_THERE) = inValue ;
+    }
+  }
+}
+
+
+//--------------------------------------------------------------------------------------------------
+// Down Enumerator for @_5B_u_33__32__5D_
 //--------------------------------------------------------------------------------------------------
 
-DownEnumerator__5B_uint_5D_::DownEnumerator__5B_uint_5D_ (const GGS__5B_uint_5D_ & inOperand) :
+DownEnumerator__5B_u_33__32__5D_::DownEnumerator__5B_u_33__32__5D_ (const GGS__5B_u_33__32__5D_ & inOperand) :
 mSharedArray (inOperand.mSharedArray),
 mCurrent (inOperand.mSharedArray.count () - 1) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_uint DownEnumerator__5B_uint_5D_::current (LOCATION_ARGS) const {
+GGS_u_33__32_ DownEnumerator__5B_u_33__32__5D_::current (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_uint DownEnumerator__5B_uint_5D_::current_entry (LOCATION_ARGS) const {
+GGS_u_33__32_ DownEnumerator__5B_u_33__32__5D_::current_entry (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_uint_5D_
+// Up Enumerator for @_5B_u_33__32__5D_
 //--------------------------------------------------------------------------------------------------
 
-UpEnumerator__5B_uint_5D_::UpEnumerator__5B_uint_5D_ (const GGS__5B_uint_5D_ & inOperand) :
+UpEnumerator__5B_u_33__32__5D_::UpEnumerator__5B_u_33__32__5D_ (const GGS__5B_u_33__32__5D_ & inOperand) :
 mSharedArray (inOperand.mSharedArray),
 mCurrent (0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_uint UpEnumerator__5B_uint_5D_::current (LOCATION_ARGS) const {
+GGS_u_33__32_ UpEnumerator__5B_u_33__32__5D_::current (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_uint UpEnumerator__5B_uint_5D_::current_entry (LOCATION_ARGS) const {
+GGS_u_33__32_ UpEnumerator__5B_u_33__32__5D_::current_entry (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//     @stringset generic code implementation
+// @" + stringset generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_stringset ("stringset",
@@ -1713,7 +2474,7 @@ const GALGAS_TypeDescriptor * GGS_stringset::staticTypeDescriptor (void) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-//     @timer generic code implementation
+// @" + timer generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_timer ("timer",
@@ -1726,7 +2487,7 @@ const GALGAS_TypeDescriptor * GGS_timer::staticTypeDescriptor (void) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-//     @lbool generic code implementation
+// @" + lbool generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lbool ("lbool",
@@ -1828,7 +2589,7 @@ void GGS_lbool::description (String & ioString,
 }
 
 //--------------------------------------------------------------------------------------------------
-//     @lbigint generic code implementation
+// @" + lbigint generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lbigint ("lbigint",
@@ -1930,7 +2691,7 @@ void GGS_lbigint::description (String & ioString,
 }
 
 //--------------------------------------------------------------------------------------------------
-//     @lchar generic code implementation
+// @" + lchar generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lchar ("lchar",
@@ -2032,72 +2793,72 @@ void GGS_lchar::description (String & ioString,
 }
 
 //--------------------------------------------------------------------------------------------------
-//     @ldouble generic code implementation
+// @" + lf64 generic code implementation
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ldouble ("ldouble",
-                                                            nullptr) ;
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lf_36__34_ ("lf64",
+                                                               nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * GGS_ldouble::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_ldouble ;
+const GALGAS_TypeDescriptor * GGS_lf_36__34_::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_lf_36__34_ ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ldouble::GGS_ldouble (void) :
-mProperty_double (),
+GGS_lf_36__34_::GGS_lf_36__34_ (void) :
+mProperty_f_36__34_ (),
 mProperty_location () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ldouble::GGS_ldouble (const GGS_ldouble & inSource) :
-mProperty_double (inSource.mProperty_double),
+GGS_lf_36__34_::GGS_lf_36__34_ (const GGS_lf_36__34_ & inSource) :
+mProperty_f_36__34_ (inSource.mProperty_f_36__34_),
 mProperty_location (inSource.mProperty_location) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ldouble & GGS_ldouble::operator = (const GGS_ldouble & inSource) {
-  mProperty_double = inSource.mProperty_double ;
+GGS_lf_36__34_ & GGS_lf_36__34_::operator = (const GGS_lf_36__34_ & inSource) {
+  mProperty_f_36__34_ = inSource.mProperty_f_36__34_ ;
   mProperty_location = inSource.mProperty_location ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_ldouble GGS_ldouble::init_21__21_ (const GGS_double & in_double,
-                                       const GGS_location & in_location,
-                                       Compiler * inCompiler
-                                       COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_ldouble result ;
+GGS_lf_36__34_ GGS_lf_36__34_::init_21__21_ (const GGS_f_36__34_ & in_f_36__34_,
+                                             const GGS_location & in_location,
+                                             Compiler * inCompiler
+                                             COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_lf_36__34_ result ;
   result.setInitializedProperties (inCompiler) ;
-  result.mProperty_double = in_double ;
+  result.mProperty_f_36__34_ = in_f_36__34_ ;
   result.mProperty_location = in_location ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ldouble::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_lf_36__34_::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ldouble::GGS_ldouble (const GGS_double & inOperand0,
-                          const GGS_location & inOperand1) :
-mProperty_double (inOperand0),
+GGS_lf_36__34_::GGS_lf_36__34_ (const GGS_f_36__34_ & inOperand0,
+                                const GGS_location & inOperand1) :
+mProperty_f_36__34_ (inOperand0),
 mProperty_location (inOperand1) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_ldouble::objectCompare (const GGS_ldouble & inOperand) const {
+ComparisonResult GGS_lf_36__34_::objectCompare (const GGS_lf_36__34_ & inOperand) const {
    ComparisonResult result = ComparisonResult::operandEqual ;
   if (result == ComparisonResult::operandEqual) {
-    result = mProperty_double.objectCompare (inOperand.mProperty_double) ;
+    result = mProperty_f_36__34_.objectCompare (inOperand.mProperty_f_36__34_) ;
   }
   if (result == ComparisonResult::operandEqual) {
     result = mProperty_location.objectCompare (inOperand.mProperty_location) ;
@@ -2107,26 +2868,26 @@ ComparisonResult GGS_ldouble::objectCompare (const GGS_ldouble & inOperand) cons
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ldouble::isValid (void) const {
-  return mProperty_double.isValid () && mProperty_location.isValid () ;
+bool GGS_lf_36__34_::isValid (void) const {
+  return mProperty_f_36__34_.isValid () && mProperty_location.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ldouble::drop (void) {
-  mProperty_double.drop () ;
+void GGS_lf_36__34_::drop (void) {
+  mProperty_f_36__34_.drop () ;
   mProperty_location.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ldouble::description (String & ioString,
-                               const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @ldouble:") ;
+void GGS_lf_36__34_::description (String & ioString,
+                                  const int32_t inIndentation) const {
+  ioString.appendCString ("<struct @lf64:") ;
   if (! isValid ()) {
     ioString.appendCString (" not built") ;
   }else{
-    mProperty_double.description (ioString, inIndentation+1) ;
+    mProperty_f_36__34_.description (ioString, inIndentation+1) ;
     ioString.appendCString (", ") ;
     mProperty_location.description (ioString, inIndentation+1) ;
   }
@@ -2134,72 +2895,72 @@ void GGS_ldouble::description (String & ioString,
 }
 
 //--------------------------------------------------------------------------------------------------
-//     @lsint generic code implementation
+// @" + ls32 generic code implementation
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lsint ("lsint",
-                                                          nullptr) ;
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ls_33__32_ ("ls32",
+                                                               nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * GGS_lsint::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_lsint ;
+const GALGAS_TypeDescriptor * GGS_ls_33__32_::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_ls_33__32_ ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lsint::GGS_lsint (void) :
-mProperty_sint (),
+GGS_ls_33__32_::GGS_ls_33__32_ (void) :
+mProperty_s_33__32_ (),
 mProperty_location () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lsint::GGS_lsint (const GGS_lsint & inSource) :
-mProperty_sint (inSource.mProperty_sint),
+GGS_ls_33__32_::GGS_ls_33__32_ (const GGS_ls_33__32_ & inSource) :
+mProperty_s_33__32_ (inSource.mProperty_s_33__32_),
 mProperty_location (inSource.mProperty_location) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lsint & GGS_lsint::operator = (const GGS_lsint & inSource) {
-  mProperty_sint = inSource.mProperty_sint ;
+GGS_ls_33__32_ & GGS_ls_33__32_::operator = (const GGS_ls_33__32_ & inSource) {
+  mProperty_s_33__32_ = inSource.mProperty_s_33__32_ ;
   mProperty_location = inSource.mProperty_location ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_lsint GGS_lsint::init_21__21_ (const GGS_sint & in_sint,
-                                   const GGS_location & in_location,
-                                   Compiler * inCompiler
-                                   COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_lsint result ;
+GGS_ls_33__32_ GGS_ls_33__32_::init_21__21_ (const GGS_s_33__32_ & in_s_33__32_,
+                                             const GGS_location & in_location,
+                                             Compiler * inCompiler
+                                             COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_ls_33__32_ result ;
   result.setInitializedProperties (inCompiler) ;
-  result.mProperty_sint = in_sint ;
+  result.mProperty_s_33__32_ = in_s_33__32_ ;
   result.mProperty_location = in_location ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_lsint::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_ls_33__32_::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lsint::GGS_lsint (const GGS_sint & inOperand0,
-                      const GGS_location & inOperand1) :
-mProperty_sint (inOperand0),
+GGS_ls_33__32_::GGS_ls_33__32_ (const GGS_s_33__32_ & inOperand0,
+                                const GGS_location & inOperand1) :
+mProperty_s_33__32_ (inOperand0),
 mProperty_location (inOperand1) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_lsint::objectCompare (const GGS_lsint & inOperand) const {
+ComparisonResult GGS_ls_33__32_::objectCompare (const GGS_ls_33__32_ & inOperand) const {
    ComparisonResult result = ComparisonResult::operandEqual ;
   if (result == ComparisonResult::operandEqual) {
-    result = mProperty_sint.objectCompare (inOperand.mProperty_sint) ;
+    result = mProperty_s_33__32_.objectCompare (inOperand.mProperty_s_33__32_) ;
   }
   if (result == ComparisonResult::operandEqual) {
     result = mProperty_location.objectCompare (inOperand.mProperty_location) ;
@@ -2209,26 +2970,26 @@ ComparisonResult GGS_lsint::objectCompare (const GGS_lsint & inOperand) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_lsint::isValid (void) const {
-  return mProperty_sint.isValid () && mProperty_location.isValid () ;
+bool GGS_ls_33__32_::isValid (void) const {
+  return mProperty_s_33__32_.isValid () && mProperty_location.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_lsint::drop (void) {
-  mProperty_sint.drop () ;
+void GGS_ls_33__32_::drop (void) {
+  mProperty_s_33__32_.drop () ;
   mProperty_location.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_lsint::description (String & ioString,
-                              const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @lsint:") ;
+void GGS_ls_33__32_::description (String & ioString,
+                                  const int32_t inIndentation) const {
+  ioString.appendCString ("<struct @ls32:") ;
   if (! isValid ()) {
     ioString.appendCString (" not built") ;
   }else{
-    mProperty_sint.description (ioString, inIndentation+1) ;
+    mProperty_s_33__32_.description (ioString, inIndentation+1) ;
     ioString.appendCString (", ") ;
     mProperty_location.description (ioString, inIndentation+1) ;
   }
@@ -2236,72 +2997,72 @@ void GGS_lsint::description (String & ioString,
 }
 
 //--------------------------------------------------------------------------------------------------
-//     @lsint64 generic code implementation
+// @" + ls64 generic code implementation
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lsint_36__34_ ("lsint64",
-                                                                  nullptr) ;
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ls_36__34_ ("ls64",
+                                                               nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * GGS_lsint_36__34_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_lsint_36__34_ ;
+const GALGAS_TypeDescriptor * GGS_ls_36__34_::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_ls_36__34_ ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lsint_36__34_::GGS_lsint_36__34_ (void) :
-mProperty_sint_36__34_ (),
+GGS_ls_36__34_::GGS_ls_36__34_ (void) :
+mProperty_s_36__34_ (),
 mProperty_location () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lsint_36__34_::GGS_lsint_36__34_ (const GGS_lsint_36__34_ & inSource) :
-mProperty_sint_36__34_ (inSource.mProperty_sint_36__34_),
+GGS_ls_36__34_::GGS_ls_36__34_ (const GGS_ls_36__34_ & inSource) :
+mProperty_s_36__34_ (inSource.mProperty_s_36__34_),
 mProperty_location (inSource.mProperty_location) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lsint_36__34_ & GGS_lsint_36__34_::operator = (const GGS_lsint_36__34_ & inSource) {
-  mProperty_sint_36__34_ = inSource.mProperty_sint_36__34_ ;
+GGS_ls_36__34_ & GGS_ls_36__34_::operator = (const GGS_ls_36__34_ & inSource) {
+  mProperty_s_36__34_ = inSource.mProperty_s_36__34_ ;
   mProperty_location = inSource.mProperty_location ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_lsint_36__34_ GGS_lsint_36__34_::init_21__21_ (const GGS_sint_36__34_ & in_sint_36__34_,
-                                                   const GGS_location & in_location,
-                                                   Compiler * inCompiler
-                                                   COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_lsint_36__34_ result ;
+GGS_ls_36__34_ GGS_ls_36__34_::init_21__21_ (const GGS_s_36__34_ & in_s_36__34_,
+                                             const GGS_location & in_location,
+                                             Compiler * inCompiler
+                                             COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_ls_36__34_ result ;
   result.setInitializedProperties (inCompiler) ;
-  result.mProperty_sint_36__34_ = in_sint_36__34_ ;
+  result.mProperty_s_36__34_ = in_s_36__34_ ;
   result.mProperty_location = in_location ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_lsint_36__34_::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_ls_36__34_::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lsint_36__34_::GGS_lsint_36__34_ (const GGS_sint_36__34_ & inOperand0,
-                                      const GGS_location & inOperand1) :
-mProperty_sint_36__34_ (inOperand0),
+GGS_ls_36__34_::GGS_ls_36__34_ (const GGS_s_36__34_ & inOperand0,
+                                const GGS_location & inOperand1) :
+mProperty_s_36__34_ (inOperand0),
 mProperty_location (inOperand1) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_lsint_36__34_::objectCompare (const GGS_lsint_36__34_ & inOperand) const {
+ComparisonResult GGS_ls_36__34_::objectCompare (const GGS_ls_36__34_ & inOperand) const {
    ComparisonResult result = ComparisonResult::operandEqual ;
   if (result == ComparisonResult::operandEqual) {
-    result = mProperty_sint_36__34_.objectCompare (inOperand.mProperty_sint_36__34_) ;
+    result = mProperty_s_36__34_.objectCompare (inOperand.mProperty_s_36__34_) ;
   }
   if (result == ComparisonResult::operandEqual) {
     result = mProperty_location.objectCompare (inOperand.mProperty_location) ;
@@ -2311,26 +3072,26 @@ ComparisonResult GGS_lsint_36__34_::objectCompare (const GGS_lsint_36__34_ & inO
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_lsint_36__34_::isValid (void) const {
-  return mProperty_sint_36__34_.isValid () && mProperty_location.isValid () ;
+bool GGS_ls_36__34_::isValid (void) const {
+  return mProperty_s_36__34_.isValid () && mProperty_location.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_lsint_36__34_::drop (void) {
-  mProperty_sint_36__34_.drop () ;
+void GGS_ls_36__34_::drop (void) {
+  mProperty_s_36__34_.drop () ;
   mProperty_location.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_lsint_36__34_::description (String & ioString,
-                                     const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @lsint64:") ;
+void GGS_ls_36__34_::description (String & ioString,
+                                  const int32_t inIndentation) const {
+  ioString.appendCString ("<struct @ls64:") ;
   if (! isValid ()) {
     ioString.appendCString (" not built") ;
   }else{
-    mProperty_sint_36__34_.description (ioString, inIndentation+1) ;
+    mProperty_s_36__34_.description (ioString, inIndentation+1) ;
     ioString.appendCString (", ") ;
     mProperty_location.description (ioString, inIndentation+1) ;
   }
@@ -2338,72 +3099,72 @@ void GGS_lsint_36__34_::description (String & ioString,
 }
 
 //--------------------------------------------------------------------------------------------------
-//     @luint generic code implementation
+// @" + lu32 generic code implementation
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_luint ("luint",
-                                                          nullptr) ;
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lu_33__32_ ("lu32",
+                                                               nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * GGS_luint::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_luint ;
+const GALGAS_TypeDescriptor * GGS_lu_33__32_::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_lu_33__32_ ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_luint::GGS_luint (void) :
-mProperty_uint (),
+GGS_lu_33__32_::GGS_lu_33__32_ (void) :
+mProperty_u_33__32_ (),
 mProperty_location () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_luint::GGS_luint (const GGS_luint & inSource) :
-mProperty_uint (inSource.mProperty_uint),
+GGS_lu_33__32_::GGS_lu_33__32_ (const GGS_lu_33__32_ & inSource) :
+mProperty_u_33__32_ (inSource.mProperty_u_33__32_),
 mProperty_location (inSource.mProperty_location) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_luint & GGS_luint::operator = (const GGS_luint & inSource) {
-  mProperty_uint = inSource.mProperty_uint ;
+GGS_lu_33__32_ & GGS_lu_33__32_::operator = (const GGS_lu_33__32_ & inSource) {
+  mProperty_u_33__32_ = inSource.mProperty_u_33__32_ ;
   mProperty_location = inSource.mProperty_location ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_luint GGS_luint::init_21__21_ (const GGS_uint & in_uint,
-                                   const GGS_location & in_location,
-                                   Compiler * inCompiler
-                                   COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_luint result ;
+GGS_lu_33__32_ GGS_lu_33__32_::init_21__21_ (const GGS_u_33__32_ & in_u_33__32_,
+                                             const GGS_location & in_location,
+                                             Compiler * inCompiler
+                                             COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_lu_33__32_ result ;
   result.setInitializedProperties (inCompiler) ;
-  result.mProperty_uint = in_uint ;
+  result.mProperty_u_33__32_ = in_u_33__32_ ;
   result.mProperty_location = in_location ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_luint::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_lu_33__32_::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_luint::GGS_luint (const GGS_uint & inOperand0,
-                      const GGS_location & inOperand1) :
-mProperty_uint (inOperand0),
+GGS_lu_33__32_::GGS_lu_33__32_ (const GGS_u_33__32_ & inOperand0,
+                                const GGS_location & inOperand1) :
+mProperty_u_33__32_ (inOperand0),
 mProperty_location (inOperand1) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_luint::objectCompare (const GGS_luint & inOperand) const {
+ComparisonResult GGS_lu_33__32_::objectCompare (const GGS_lu_33__32_ & inOperand) const {
    ComparisonResult result = ComparisonResult::operandEqual ;
   if (result == ComparisonResult::operandEqual) {
-    result = mProperty_uint.objectCompare (inOperand.mProperty_uint) ;
+    result = mProperty_u_33__32_.objectCompare (inOperand.mProperty_u_33__32_) ;
   }
   if (result == ComparisonResult::operandEqual) {
     result = mProperty_location.objectCompare (inOperand.mProperty_location) ;
@@ -2413,26 +3174,26 @@ ComparisonResult GGS_luint::objectCompare (const GGS_luint & inOperand) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_luint::isValid (void) const {
-  return mProperty_uint.isValid () && mProperty_location.isValid () ;
+bool GGS_lu_33__32_::isValid (void) const {
+  return mProperty_u_33__32_.isValid () && mProperty_location.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_luint::drop (void) {
-  mProperty_uint.drop () ;
+void GGS_lu_33__32_::drop (void) {
+  mProperty_u_33__32_.drop () ;
   mProperty_location.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_luint::description (String & ioString,
-                              const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @luint:") ;
+void GGS_lu_33__32_::description (String & ioString,
+                                  const int32_t inIndentation) const {
+  ioString.appendCString ("<struct @lu32:") ;
   if (! isValid ()) {
     ioString.appendCString (" not built") ;
   }else{
-    mProperty_uint.description (ioString, inIndentation+1) ;
+    mProperty_u_33__32_.description (ioString, inIndentation+1) ;
     ioString.appendCString (", ") ;
     mProperty_location.description (ioString, inIndentation+1) ;
   }
@@ -2440,72 +3201,72 @@ void GGS_luint::description (String & ioString,
 }
 
 //--------------------------------------------------------------------------------------------------
-//     @luint64 generic code implementation
+// @" + lu64 generic code implementation
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_luint_36__34_ ("luint64",
-                                                                  nullptr) ;
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lu_36__34_ ("lu64",
+                                                               nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * GGS_luint_36__34_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_luint_36__34_ ;
+const GALGAS_TypeDescriptor * GGS_lu_36__34_::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_lu_36__34_ ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_luint_36__34_::GGS_luint_36__34_ (void) :
-mProperty_uint_36__34_ (),
+GGS_lu_36__34_::GGS_lu_36__34_ (void) :
+mProperty_u_36__34_ (),
 mProperty_location () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_luint_36__34_::GGS_luint_36__34_ (const GGS_luint_36__34_ & inSource) :
-mProperty_uint_36__34_ (inSource.mProperty_uint_36__34_),
+GGS_lu_36__34_::GGS_lu_36__34_ (const GGS_lu_36__34_ & inSource) :
+mProperty_u_36__34_ (inSource.mProperty_u_36__34_),
 mProperty_location (inSource.mProperty_location) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_luint_36__34_ & GGS_luint_36__34_::operator = (const GGS_luint_36__34_ & inSource) {
-  mProperty_uint_36__34_ = inSource.mProperty_uint_36__34_ ;
+GGS_lu_36__34_ & GGS_lu_36__34_::operator = (const GGS_lu_36__34_ & inSource) {
+  mProperty_u_36__34_ = inSource.mProperty_u_36__34_ ;
   mProperty_location = inSource.mProperty_location ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_luint_36__34_ GGS_luint_36__34_::init_21__21_ (const GGS_uint_36__34_ & in_uint_36__34_,
-                                                   const GGS_location & in_location,
-                                                   Compiler * inCompiler
-                                                   COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_luint_36__34_ result ;
+GGS_lu_36__34_ GGS_lu_36__34_::init_21__21_ (const GGS_u_36__34_ & in_u_36__34_,
+                                             const GGS_location & in_location,
+                                             Compiler * inCompiler
+                                             COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_lu_36__34_ result ;
   result.setInitializedProperties (inCompiler) ;
-  result.mProperty_uint_36__34_ = in_uint_36__34_ ;
+  result.mProperty_u_36__34_ = in_u_36__34_ ;
   result.mProperty_location = in_location ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_luint_36__34_::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_lu_36__34_::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_luint_36__34_::GGS_luint_36__34_ (const GGS_uint_36__34_ & inOperand0,
-                                      const GGS_location & inOperand1) :
-mProperty_uint_36__34_ (inOperand0),
+GGS_lu_36__34_::GGS_lu_36__34_ (const GGS_u_36__34_ & inOperand0,
+                                const GGS_location & inOperand1) :
+mProperty_u_36__34_ (inOperand0),
 mProperty_location (inOperand1) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_luint_36__34_::objectCompare (const GGS_luint_36__34_ & inOperand) const {
+ComparisonResult GGS_lu_36__34_::objectCompare (const GGS_lu_36__34_ & inOperand) const {
    ComparisonResult result = ComparisonResult::operandEqual ;
   if (result == ComparisonResult::operandEqual) {
-    result = mProperty_uint_36__34_.objectCompare (inOperand.mProperty_uint_36__34_) ;
+    result = mProperty_u_36__34_.objectCompare (inOperand.mProperty_u_36__34_) ;
   }
   if (result == ComparisonResult::operandEqual) {
     result = mProperty_location.objectCompare (inOperand.mProperty_location) ;
@@ -2515,26 +3276,26 @@ ComparisonResult GGS_luint_36__34_::objectCompare (const GGS_luint_36__34_ & inO
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_luint_36__34_::isValid (void) const {
-  return mProperty_uint_36__34_.isValid () && mProperty_location.isValid () ;
+bool GGS_lu_36__34_::isValid (void) const {
+  return mProperty_u_36__34_.isValid () && mProperty_location.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_luint_36__34_::drop (void) {
-  mProperty_uint_36__34_.drop () ;
+void GGS_lu_36__34_::drop (void) {
+  mProperty_u_36__34_.drop () ;
   mProperty_location.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_luint_36__34_::description (String & ioString,
-                                     const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @luint64:") ;
+void GGS_lu_36__34_::description (String & ioString,
+                                  const int32_t inIndentation) const {
+  ioString.appendCString ("<struct @lu64:") ;
   if (! isValid ()) {
     ioString.appendCString (" not built") ;
   }else{
-    mProperty_uint_36__34_.description (ioString, inIndentation+1) ;
+    mProperty_u_36__34_.description (ioString, inIndentation+1) ;
     ioString.appendCString (", ") ;
     mProperty_location.description (ioString, inIndentation+1) ;
   }
@@ -2542,606 +3303,7 @@ void GGS_luint_36__34_::description (String & ioString,
 }
 
 //--------------------------------------------------------------------------------------------------
-//     @2stringlist generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__32_stringlist ("2stringlist",
-                                                                   nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS__32_stringlist::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS__32_stringlist ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Class for element of '@_32_stringlist' list
-//--------------------------------------------------------------------------------------------------
-
-class CollectionElementPtr__32_stringlist : public CollectionElementPtr {
-  public: GGS__32_stringlist_2E_element mObject ;
-
-//--- Class functions
-  public: CollectionElementPtr__32_stringlist (const GGS_string & in_mValue_30_,
-                                               const GGS_string & in_mValue_31_
-                                               COMMA_LOCATION_ARGS) ;
-  public: CollectionElementPtr__32_stringlist (const GGS__32_stringlist_2E_element & inElement COMMA_LOCATION_ARGS) ;
-
-//--- Virtual proc that checks that all attributes are valid
-  public: virtual bool isValid (void) const ;
-
-//--- Virtual proc that returns a copy of current object
-  public: virtual CollectionElementPtr * copy (void) ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-CollectionElementPtr__32_stringlist::CollectionElementPtr__32_stringlist (const GGS_string & in_mValue_30_,
-                                                                          const GGS_string & in_mValue_31_
-                                                                          COMMA_LOCATION_ARGS) :
-CollectionElementPtr (THERE),
-mObject (in_mValue_30_, in_mValue_31_) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-CollectionElementPtr__32_stringlist::CollectionElementPtr__32_stringlist (const GGS__32_stringlist_2E_element & inElement COMMA_LOCATION_ARGS) :
-CollectionElementPtr (THERE),
-mObject (inElement.mProperty_mValue_30_, inElement.mProperty_mValue_31_) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool CollectionElementPtr__32_stringlist::isValid (void) const {
-  return true ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-CollectionElementPtr * CollectionElementPtr__32_stringlist::copy (void) {
-  CollectionElementPtr * result = nullptr ;
-  macroMyNew (result, CollectionElementPtr__32_stringlist (mObject.mProperty_mValue_30_, mObject.mProperty_mValue_31_ COMMA_HERE)) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// List type @_32_stringlist
-//--------------------------------------------------------------------------------------------------
-
-GGS__32_stringlist::GGS__32_stringlist (void) :
-mArray () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__32_stringlist::GGS__32_stringlist (const CollectionElementArray & inArray) :
-mArray () {
-  mArray.setCapacity (std::max (16, int32_t (inArray.count ()))) ;
-  for (uint32_t i = 0 ; i < inArray.count () ; i++) {
-    const CollectionElement v = inArray.objectAtIndex (i COMMA_HERE) ;
-    CollectionElementPtr__32_stringlist * p = (CollectionElementPtr__32_stringlist *) v.ptr () ;
-    macroValidSharedObject (p, CollectionElementPtr__32_stringlist) ;
-    const GGS__32_stringlist_2E_element element (p->mObject.mProperty_mValue_30_, p->mObject.mProperty_mValue_31_) ;
-    mArray.appendObject (element) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__32_stringlist::makeAttributesFromObjects (CollectionElement & outAttributes,
-                                                    const GGS_string & in_mValue_30_,
-                                                    const GGS_string & in_mValue_31_
-                                                    COMMA_LOCATION_ARGS) {
-  CollectionElementPtr__32_stringlist * p = nullptr ;
-  macroMyNew (p, CollectionElementPtr__32_stringlist (in_mValue_30_, in_mValue_31_ COMMA_THERE)) ;
-  outAttributes.setPointer (p) ;
-  macroDetachSharedObject (p) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_uint GGS__32_stringlist::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_uint result ;
-  if (isValid ()) {
-    result = GGS_uint (count ()) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_range GGS__32_stringlist::getter_range (UNUSED_LOCATION_ARGS) const {
-  GGS_range result ;
-  if (isValid ()) {
-    result = GGS_range (0, count ()) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__32_stringlist::description (String & ioString,
-                                      const int32_t inIndentation) const {
-  ioString.appendCString ("<list @_32_stringlist (") ;
-  ioString.appendUnsigned (count()) ;
-  ioString.appendCString (" object") ;
-  ioString.appendString ((count() > 1) ? "s" : "") ;
-  ioString.appendCString ("):") ;
-  if (isValid ()) {
-    for (uint32_t i = 0 ; i < count () ; i++) {
-      ioString.appendNewLine () ;
-      ioString.appendStringMultiple ("| ", inIndentation) ;
-      ioString.appendString ("|-at ") ;
-      ioString.appendUnsigned (i) ;
-      ioString.appendNewLine () ;
-      ioString.appendStringMultiple ("| ", inIndentation + 1) ;
-      ioString.appendString ("mValue0:") ;
-      mArray (int32_t (i) COMMA_HERE).mProperty_mValue_30_.description (ioString, inIndentation + 1) ;
-      ioString.appendNewLine () ;
-      ioString.appendStringMultiple ("| ", inIndentation + 1) ;
-      ioString.appendString ("mValue1:") ;
-      mArray (int32_t (i) COMMA_HERE).mProperty_mValue_31_.description (ioString, inIndentation + 1) ;
-    }
-  }else{
-    ioString.appendCString (" not built") ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__32_stringlist GGS__32_stringlist::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
-  GGS__32_stringlist result ;
-  result.mArray.setCapacity (16) ; // Build
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__32_stringlist::plusPlusAssignOperation (const GGS__32_stringlist_2E_element & inValue
-                                                  COMMA_UNUSED_LOCATION_ARGS) {
-  if (isValid () && inValue.isValid ()) {
-    mArray.appendObject (inValue) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__32_stringlist GGS__32_stringlist::class_func_listWithValue (const GGS_string & inOperand0,
-                                                                 const GGS_string & inOperand1
-                                                                 COMMA_LOCATION_ARGS) {
-  const GGS__32_stringlist_2E_element element (inOperand0, inOperand1) ;
-  GGS__32_stringlist result ;
-  if (element.isValid ()) {
-    result.mArray.setCapacity (16) ; // Build
-    result.plusPlusAssignOperation (element COMMA_THERE) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__32_stringlist::addAssignOperation (const GGS_string & inOperand0,
-                                             const GGS_string & inOperand1
-                                             COMMA_LOCATION_ARGS) {
-  const GGS__32_stringlist_2E_element newElement (inOperand0, inOperand1) ;
-  plusPlusAssignOperation (newElement COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__32_stringlist::setter_append (const GGS_string inOperand0,
-                                        const GGS_string inOperand1,
-                                        Compiler * /* inCompiler */
-                                        COMMA_LOCATION_ARGS) {
-  const GGS__32_stringlist_2E_element newElement (inOperand0, inOperand1) ;
-  if (isValid () && newElement.isValid ()) {
-    plusPlusAssignOperation (newElement COMMA_THERE) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__32_stringlist::setter_insertAtIndex (const GGS_string inOperand0,
-                                               const GGS_string inOperand1,
-                                               const GGS_uint inInsertionIndex,
-                                               Compiler * inCompiler
-                                               COMMA_LOCATION_ARGS) {
-  const GGS__32_stringlist_2E_element newElement (inOperand0, inOperand1) ;
-  if (isValid () && inInsertionIndex.isValid () && newElement.isValid ()) {
-    const int32_t idx = int32_t (inInsertionIndex.uintValue ()) ;
-    if (idx <= mArray.count ()) {
-      mArray.insertObjectAtIndex (newElement, idx COMMA_THERE) ;
-    }else{
-      String message = "cannot insert at index " ;
-      message.appendSigned (idx) ;
-      message.appendCString (", list count is ") ;
-      message.appendSigned (mArray.count ()) ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__32_stringlist::setter_removeAtIndex (GGS_string & outOperand0,
-                                               GGS_string & outOperand1,
-                                               const GGS_uint inRemoveIndex,
-                                               Compiler * inCompiler
-                                               COMMA_LOCATION_ARGS) {
-  bool removed = false ;
-  if (isValid () && inRemoveIndex.isValid ()) {
-    const int32_t idx = int32_t (inRemoveIndex.uintValue ()) ;
-    if (idx < mArray.count ()) {
-      removed = true ;
-      outOperand0 = mArray (idx COMMA_HERE).mProperty_mValue_30_ ;
-      outOperand1 = mArray (idx COMMA_HERE).mProperty_mValue_31_ ;
-      mArray.removeObjectAtIndex (idx COMMA_HERE) ;
-    }else{
-      String message = "cannot remove at index " ;
-      message.appendSigned (idx) ;
-      message.appendCString (", list count is ") ;
-      message.appendSigned (mArray.count ()) ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }
-  }
-  if (!removed) {
-    outOperand0.drop () ;
-    outOperand1.drop () ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__32_stringlist::setter_popFirst (GGS_string & outOperand0,
-                                          GGS_string & outOperand1,
-                                          Compiler * inCompiler
-                                          COMMA_LOCATION_ARGS) {
-  bool removed = false ;
-  if (isValid ()) {
-    if (mArray.count () > 0) {
-      removed = true ;
-      outOperand0 = mArray (0 COMMA_THERE).mProperty_mValue_30_ ;
-      outOperand1 = mArray (0 COMMA_THERE).mProperty_mValue_31_ ;
-      mArray.removeObjectAtIndex (0 COMMA_HERE) ;
-    }else{
-      const String message = "cannot remove first element, list is empty" ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }
-  }
-  if (!removed) {
-    outOperand0.drop () ;
-    outOperand1.drop () ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__32_stringlist::setter_popLast (GGS_string & outOperand0,
-                                         GGS_string & outOperand1,
-                                         Compiler * inCompiler
-                                         COMMA_LOCATION_ARGS) {
-  bool removed = false ;
-  if (isValid ()) {
-    if (mArray.count () > 0) {
-      removed = true ;
-      outOperand0 = mArray.lastObject (HERE).mProperty_mValue_30_ ;
-      outOperand1 = mArray.lastObject (HERE).mProperty_mValue_31_ ;
-      mArray.removeLastObject (HERE) ;
-    }else{
-      const String message = "cannot remove last element, list is empty" ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }
-  }
-  if (!removed) {
-    outOperand0.drop () ;
-    outOperand1.drop () ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__32_stringlist::method_first (GGS_string & outOperand0,
-                                       GGS_string & outOperand1,
-                                       Compiler * inCompiler
-                                       COMMA_LOCATION_ARGS) const {
-  bool found = false ;
-  if (isValid ()) {
-    if (mArray.count () > 0) {
-      found = true ;
-      outOperand0 = mArray (0 COMMA_THERE).mProperty_mValue_30_ ;
-      outOperand1 = mArray (0 COMMA_THERE).mProperty_mValue_31_ ;
-    }else{
-      const String message = "cannot get first element, list is empty" ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }
-  }
-  if (!found) {
-    outOperand0.drop () ;
-    outOperand1.drop () ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__32_stringlist::method_last (GGS_string & outOperand0,
-                                      GGS_string & outOperand1,
-                                      Compiler * inCompiler
-                                      COMMA_LOCATION_ARGS) const {
-  bool found = false ;
-  if (isValid ()) {
-    if (mArray.count () > 0) {
-      found = true ;
-      outOperand0 = mArray.lastObject (HERE).mProperty_mValue_30_ ;
-      outOperand1 = mArray.lastObject (HERE).mProperty_mValue_31_ ;
-    }else{
-      const String message = "cannot get last element, list is empty" ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }
-  }
-  if (!found) {
-    outOperand0.drop () ;
-    outOperand1.drop () ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__32_stringlist GGS__32_stringlist::add_operation (const GGS__32_stringlist & inOperand,
-                                                      Compiler * /* inCompiler */
-                                                      COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS__32_stringlist result ;
-  if (isValid () && inOperand.isValid ()) {
-    result = *this ;
-    result.mArray.setCapacity (1 + result.mArray.count () + inOperand.mArray.count ()) ;
-    for (int32_t i = 0 ; i < inOperand.mArray.count () ; i++) {
-      result.mArray.appendObject (inOperand.mArray (i COMMA_HERE)) ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__32_stringlist GGS__32_stringlist::subList (const int32_t inStart,
-                                                const int32_t inLength,
-                                                Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) const {
-  GGS__32_stringlist result ;
-  const bool ok = (inStart >= 0) && (inLength >= 0) && ((inStart + inLength) <= int32_t (count ())) ;
-  if (ok) {
-    result.mArray.setCapacity (std::max (16, inLength)) ;
-    for (int32_t i = inStart ; i < (inStart + inLength) ; i++) {
-      result.mArray.appendObject (mArray (i COMMA_HERE)) ;
-    }
-  }else{
-    String message = "cannot get sublist [start: " ;
-    message.appendSigned (inStart) ;
-    message.appendCString (", length: ") ;
-    message.appendSigned (inLength) ;
-    message.appendCString ("], list count is ") ;
-    message.appendSigned (mArray.count ()) ;
-    inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__32_stringlist GGS__32_stringlist::getter_subListWithRange (const GGS_range & inRange,
-                                                                Compiler * inCompiler
-                                                                COMMA_LOCATION_ARGS) const {
-  GGS__32_stringlist result ;
-  if (isValid () && inRange.isValid ()) {
-    const int32_t start  = int32_t (inRange.mProperty_start.uintValue ()) ;
-    const int32_t length = int32_t (inRange.mProperty_length.uintValue ()) ;
-    result = subList (start, length, inCompiler COMMA_THERE) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__32_stringlist GGS__32_stringlist::getter_subListFromIndex (const GGS_uint & inIndex,
-                                                                Compiler * inCompiler
-                                                                COMMA_LOCATION_ARGS) const {
-  GGS__32_stringlist result ;
-  if (isValid () && inIndex.isValid ()) {
-    const int32_t start  = int32_t (inIndex.uintValue ()) ;
-    const int32_t length = int32_t (count ()) - start ;
-    result = subList (start, length, inCompiler COMMA_THERE) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__32_stringlist GGS__32_stringlist::getter_subListToIndex (const GGS_uint & inIndex,
-                                                              Compiler * inCompiler
-                                                              COMMA_LOCATION_ARGS) const {
-  GGS__32_stringlist result ;
-  if (isValid () && inIndex.isValid ()) {
-    const int32_t start  = 0 ;
-    const int32_t length = int32_t (inIndex.uintValue ()) + 1 ;
-    result = subList (start, length, inCompiler COMMA_THERE) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__32_stringlist::plusAssignOperation (const GGS__32_stringlist inList,
-                                              Compiler * /* inCompiler */
-                                              COMMA_UNUSED_LOCATION_ARGS) {
-  if (isValid () && inList.isValid ()) {
-    mArray.setCapacity (1 + mArray.count () + inList.mArray.count ()) ;
-    for (int32_t i=0 ; i < int32_t (inList.count ()) ; i++) {
-      mArray.appendObject (inList.mArray (i COMMA_HERE)) ;
-    }
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__32_stringlist::setter_setMValue_30_AtIndex (GGS_string inOperand,
-                                                      GGS_uint inIndex,
-                                                      Compiler * inCompiler
-                                                      COMMA_LOCATION_ARGS) {
-  if (isValid () && inOperand.isValid () && inIndex.isValid ()) {
-    const uint32_t idx = inIndex.uintValue () ;
-    if (idx < count ()) {
-      mArray (int32_t (idx) COMMA_HERE).mProperty_mValue_30_ = inOperand ;
-    }else{
-      String message = "cannot access at index " ;
-      message.appendUnsigned (idx) ;
-      message.appendCString (", list count is ") ;
-      message.appendSigned (mArray.count ()) ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }
-  }
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS__32_stringlist::getter_mValue_30_AtIndex (const GGS_uint & inIndex,
-                                                         Compiler * inCompiler
-                                                         COMMA_LOCATION_ARGS) const {
-  GGS_string result ;
-  if (isValid () && inIndex.isValid ()) {
-    const uint32_t idx = inIndex.uintValue () ;
-    if (idx < count ()) {
-      result = mArray (int32_t (idx) COMMA_HERE).mProperty_mValue_30_ ;
-    }else{
-      String message = "cannot access at index " ;
-      message.appendUnsigned (idx) ;
-      message.appendCString (", list count is ") ;
-      message.appendSigned (mArray.count ()) ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }
-  }
-  return result ;
-}
-//--------------------------------------------------------------------------------------------------
-
-void GGS__32_stringlist::setter_setMValue_31_AtIndex (GGS_string inOperand,
-                                                      GGS_uint inIndex,
-                                                      Compiler * inCompiler
-                                                      COMMA_LOCATION_ARGS) {
-  if (isValid () && inOperand.isValid () && inIndex.isValid ()) {
-    const uint32_t idx = inIndex.uintValue () ;
-    if (idx < count ()) {
-      mArray (int32_t (idx) COMMA_HERE).mProperty_mValue_31_ = inOperand ;
-    }else{
-      String message = "cannot access at index " ;
-      message.appendUnsigned (idx) ;
-      message.appendCString (", list count is ") ;
-      message.appendSigned (mArray.count ()) ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }
-  }
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS__32_stringlist::getter_mValue_31_AtIndex (const GGS_uint & inIndex,
-                                                         Compiler * inCompiler
-                                                         COMMA_LOCATION_ARGS) const {
-  GGS_string result ;
-  if (isValid () && inIndex.isValid ()) {
-    const uint32_t idx = inIndex.uintValue () ;
-    if (idx < count ()) {
-      result = mArray (int32_t (idx) COMMA_HERE).mProperty_mValue_31_ ;
-    }else{
-      String message = "cannot access at index " ;
-      message.appendUnsigned (idx) ;
-      message.appendCString (", list count is ") ;
-      message.appendSigned (mArray.count ()) ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }
-  }
-  return result ;
-}
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS__32_stringlist::objectCompare (const GGS__32_stringlist & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    if (count () < inOperand.count ()) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (count () > inOperand.count ()) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-      for (uint32_t i = 0 ; (i < count ()) && (result == ComparisonResult::operandEqual) ; i++) {
-        const GGS__32_stringlist_2E_element left = mArray (int32_t (i) COMMA_HERE) ;
-        const GGS__32_stringlist_2E_element right = inOperand.mArray (int32_t (i) COMMA_HERE) ;
-        result = left.objectCompare (right) ;
-      }
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_32_stringlist
-//--------------------------------------------------------------------------------------------------
-
-DownEnumerator__32_stringlist::DownEnumerator__32_stringlist (const GGS__32_stringlist & inEnumeratedObject) :
-mArray (inEnumeratedObject.sortedElementArray ()),
-mIndex (0) {
-  mIndex = mArray.count () - 1 ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__32_stringlist_2E_element DownEnumerator__32_stringlist::current (LOCATION_ARGS) const {
-  return mArray (mIndex COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string DownEnumerator__32_stringlist::current_mValue_30_ (LOCATION_ARGS) const {
-  return mArray (mIndex COMMA_THERE).mProperty_mValue_30_ ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string DownEnumerator__32_stringlist::current_mValue_31_ (LOCATION_ARGS) const {
-  return mArray (mIndex COMMA_THERE).mProperty_mValue_31_ ;
-}
-
-
-
-//--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_32_stringlist
-//--------------------------------------------------------------------------------------------------
-
-UpEnumerator__32_stringlist::UpEnumerator__32_stringlist (const GGS__32_stringlist & inEnumeratedObject) :
-mArray (inEnumeratedObject.sortedElementArray ()),
-mIndex (0) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__32_stringlist_2E_element UpEnumerator__32_stringlist::current (LOCATION_ARGS) const {
-  return mArray (mIndex COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string UpEnumerator__32_stringlist::current_mValue_30_ (LOCATION_ARGS) const {
-  return mArray (mIndex COMMA_THERE).mProperty_mValue_30_ ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string UpEnumerator__32_stringlist::current_mValue_31_ (LOCATION_ARGS) const {
-  return mArray (mIndex COMMA_THERE).mProperty_mValue_31_ ;
-}
-
-
-
-
-//--------------------------------------------------------------------------------------------------
-//     @range generic code implementation
+// @" + range generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_range ("range",
@@ -3177,8 +3339,8 @@ GGS_range & GGS_range::operator = (const GGS_range & inSource) {
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_range GGS_range::init_21__21_ (const GGS_uint & in_start,
-                                   const GGS_uint & in_length,
+GGS_range GGS_range::init_21__21_ (const GGS_u_33__32_ & in_start,
+                                   const GGS_u_33__32_ & in_length,
                                    Compiler * inCompiler
                                    COMMA_UNUSED_LOCATION_ARGS) {
   GGS_range result ;
@@ -3195,8 +3357,8 @@ void GGS_range::setInitializedProperties (Compiler * /* inCompiler */) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_range::GGS_range (const GGS_uint & inOperand0,
-                      const GGS_uint & inOperand1) :
+GGS_range::GGS_range (const GGS_u_33__32_ & inOperand0,
+                      const GGS_u_33__32_ & inOperand1) :
 mProperty_start (inOperand0),
 mProperty_length (inOperand1) {
 }
@@ -3243,7 +3405,352 @@ void GGS_range::description (String & ioString,
 }
 
 //--------------------------------------------------------------------------------------------------
-//     @bigint? generic code implementation
+//                               Bool options
+//--------------------------------------------------------------------------------------------------
+
+BoolCommandLineOption gBuildOption_display_5F_version (
+  "build",
+  "display_version",
+  0,
+  "version",
+  "Display version"
+) ;
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_buildOptionValue::class_func_display_5F_version (UNUSED_LOCATION_ARGS) {
+  return GGS_bool (gBuildOption_display_5F_version.readProperty_value ()) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+BoolCommandLineOption gBuildOption_display_5F_help (
+  "build",
+  "display_help",
+  0,
+  "help",
+  "Display help"
+) ;
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_buildOptionValue::class_func_display_5F_help (UNUSED_LOCATION_ARGS) {
+  return GGS_bool (gBuildOption_display_5F_help.readProperty_value ()) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+BoolCommandLineOption gBuildOption_quiet (
+  "build",
+  "quiet",
+  113,
+  "quiet",
+  "Quiet output"
+) ;
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_buildOptionValue::class_func_quiet (UNUSED_LOCATION_ARGS) {
+  return GGS_bool (gBuildOption_quiet.readProperty_value ()) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+BoolCommandLineOption gBuildOption_outputConcreteSyntaxTree (
+  "build",
+  "outputConcreteSyntaxTree",
+  0,
+  "output-concrete-syntax-tree",
+  "Generate the concrete syntax tree, in .dot format (suitable for Graphviz)"
+) ;
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_buildOptionValue::class_func_outputConcreteSyntaxTree (UNUSED_LOCATION_ARGS) {
+  return GGS_bool (gBuildOption_outputConcreteSyntaxTree.readProperty_value ()) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+BoolCommandLineOption gBuildOption_log_5F_file_5F_read (
+  "build",
+  "log_file_read",
+  0,
+  "log-file-read",
+  "Log every file read"
+) ;
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_buildOptionValue::class_func_log_5F_file_5F_read (UNUSED_LOCATION_ARGS) {
+  return GGS_bool (gBuildOption_log_5F_file_5F_read.readProperty_value ()) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+BoolCommandLineOption gBuildOption_do_5F_not_5F_generate_5F_any_5F_file (
+  "build",
+  "do_not_generate_any_file",
+  0,
+  "no-file-generation",
+  "Do not generate any file"
+) ;
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_buildOptionValue::class_func_do_5F_not_5F_generate_5F_any_5F_file (UNUSED_LOCATION_ARGS) {
+  return GGS_bool (gBuildOption_do_5F_not_5F_generate_5F_any_5F_file.readProperty_value ()) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+BoolCommandLineOption gBuildOption_treat_5F_warnings_5F_as_5F_error (
+  "build",
+  "treat_warnings_as_error",
+  0,
+  "Werror",
+  "Treat warnings as errors"
+) ;
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_buildOptionValue::class_func_treat_5F_warnings_5F_as_5F_error (UNUSED_LOCATION_ARGS) {
+  return GGS_bool (gBuildOption_treat_5F_warnings_5F_as_5F_error.readProperty_value ()) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+BoolCommandLineOption gBuildOption_no_5F_color (
+  "build",
+  "no_color",
+  0,
+  "no-color",
+  "Do not issue colored messages (Unix Only)"
+) ;
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_buildOptionValue::class_func_no_5F_color (UNUSED_LOCATION_ARGS) {
+  return GGS_bool (gBuildOption_no_5F_color.readProperty_value ()) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+BoolCommandLineOption gBuildOption_createIntermediateFiles (
+  "build",
+  "createIntermediateFiles",
+  67,
+  "create-intermediate-files",
+  "Create the intermediate files"
+) ;
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_buildOptionValue::class_func_createIntermediateFiles (UNUSED_LOCATION_ARGS) {
+  return GGS_bool (gBuildOption_createIntermediateFiles.readProperty_value ()) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+BoolCommandLineOption gBuildOption_useCANmaxLegth (
+  "build",
+  "useCANmaxLegth",
+  77,
+  "use-can-max-length",
+  "Use only CAN messages max length"
+) ;
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_buildOptionValue::class_func_useCANmaxLegth (UNUSED_LOCATION_ARGS) {
+  return GGS_bool (gBuildOption_useCANmaxLegth.readProperty_value ()) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//                               U32 options
+//--------------------------------------------------------------------------------------------------
+
+UIntCommandLineOption gBuildOption_max_5F_errors (
+  "build",
+  "max_errors",
+  0,
+  "max-errors",
+  "Stop after the given number of errors has been reached",
+  0
+) ;
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ GGS_buildOptionValue::class_func_max_5F_errors (UNUSED_LOCATION_ARGS) {
+  return GGS_u_33__32_ (gBuildOption_max_5F_errors.readProperty_value ()) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+UIntCommandLineOption gBuildOption_max_5F_warnings (
+  "build",
+  "max_warnings",
+  0,
+  "max-warnings",
+  "Stop after the given number of warnings has been reached",
+  0
+) ;
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ GGS_buildOptionValue::class_func_max_5F_warnings (UNUSED_LOCATION_ARGS) {
+  return GGS_u_33__32_ (gBuildOption_max_5F_warnings.readProperty_value ()) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//                              String options
+//--------------------------------------------------------------------------------------------------
+
+StringCommandLineOption gBuildOption_emit_5F_issue_5F_json_5F_file (
+  "build",
+  "emit_issue_json_file",
+  0,
+  "emit-issue-json-file",
+  "Emit a JSON file that contains all compilation issues",
+  ""
+) ;
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_buildOptionValue::class_func_emit_5F_issue_5F_json_5F_file (UNUSED_LOCATION_ARGS) {
+  return GGS_string (gBuildOption_emit_5F_issue_5F_json_5F_file.readProperty_value ()) ;
+}
+//--------------------------------------------------------------------------------------------------
+
+StringCommandLineOption gBuildOption_outputKeywordList (
+  "build",
+  "outputKeywordList",
+  0,
+  "output-keyword-list-file",
+  "Output a Latex file containing keyword list",
+  ""
+) ;
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_buildOptionValue::class_func_outputKeywordList (UNUSED_LOCATION_ARGS) {
+  return GGS_string (gBuildOption_outputKeywordList.readProperty_value ()) ;
+}
+//--------------------------------------------------------------------------------------------------
+
+StringCommandLineOption gBuildOption_mode (
+  "build",
+  "mode",
+  0,
+  "mode",
+  "'lexical-only', 'syntax-only' or 'latex'",
+  ""
+) ;
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_buildOptionValue::class_func_mode (UNUSED_LOCATION_ARGS) {
+  return GGS_string (gBuildOption_mode.readProperty_value ()) ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//                               Bool options
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_buildOptionInvocationString::class_func_display_5F_version (UNUSED_LOCATION_ARGS) {
+  return GGS_string (gBuildOption_display_5F_version.readProperty_string ()) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_buildOptionInvocationString::class_func_display_5F_help (UNUSED_LOCATION_ARGS) {
+  return GGS_string (gBuildOption_display_5F_help.readProperty_string ()) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_buildOptionInvocationString::class_func_quiet (UNUSED_LOCATION_ARGS) {
+  return GGS_string (gBuildOption_quiet.readProperty_string ()) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_buildOptionInvocationString::class_func_outputConcreteSyntaxTree (UNUSED_LOCATION_ARGS) {
+  return GGS_string (gBuildOption_outputConcreteSyntaxTree.readProperty_string ()) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_buildOptionInvocationString::class_func_log_5F_file_5F_read (UNUSED_LOCATION_ARGS) {
+  return GGS_string (gBuildOption_log_5F_file_5F_read.readProperty_string ()) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_buildOptionInvocationString::class_func_do_5F_not_5F_generate_5F_any_5F_file (UNUSED_LOCATION_ARGS) {
+  return GGS_string (gBuildOption_do_5F_not_5F_generate_5F_any_5F_file.readProperty_string ()) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_buildOptionInvocationString::class_func_treat_5F_warnings_5F_as_5F_error (UNUSED_LOCATION_ARGS) {
+  return GGS_string (gBuildOption_treat_5F_warnings_5F_as_5F_error.readProperty_string ()) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_buildOptionInvocationString::class_func_no_5F_color (UNUSED_LOCATION_ARGS) {
+  return GGS_string (gBuildOption_no_5F_color.readProperty_string ()) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_buildOptionInvocationString::class_func_createIntermediateFiles (UNUSED_LOCATION_ARGS) {
+  return GGS_string (gBuildOption_createIntermediateFiles.readProperty_string ()) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_buildOptionInvocationString::class_func_useCANmaxLegth (UNUSED_LOCATION_ARGS) {
+  return GGS_string (gBuildOption_useCANmaxLegth.readProperty_string ()) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//                               U32 options
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_buildOptionInvocationString::class_func_max_5F_errors (UNUSED_LOCATION_ARGS) {
+  return GGS_string (gBuildOption_max_5F_errors.readProperty_string ()) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_buildOptionInvocationString::class_func_max_5F_warnings (UNUSED_LOCATION_ARGS) {
+  return GGS_string (gBuildOption_max_5F_warnings.readProperty_string ()) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//                              String options
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_buildOptionInvocationString::class_func_emit_5F_issue_5F_json_5F_file (UNUSED_LOCATION_ARGS) {
+  return GGS_string (gBuildOption_emit_5F_issue_5F_json_5F_file.readProperty_string ()) ;
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_buildOptionInvocationString::class_func_outputKeywordList (UNUSED_LOCATION_ARGS) {
+  return GGS_string (gBuildOption_outputKeywordList.readProperty_string ()) ;
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_buildOptionInvocationString::class_func_mode (UNUSED_LOCATION_ARGS) {
+  return GGS_string (gBuildOption_mode.readProperty_string ()) ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+// @" + bigint? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_bigint_3F_ ("bigint?",
@@ -3256,7 +3763,7 @@ const GALGAS_TypeDescriptor * GGS_bigint_3F_::staticTypeDescriptor (void) const 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @bigint_3F_
+//Optional @bigint?
 //--------------------------------------------------------------------------------------------------
 
 GGS_bigint_3F_::GGS_bigint_3F_ (void) :
@@ -3272,7 +3779,6 @@ AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
-
 
 //--------------------------------------------------------------------------------------------------
 
@@ -3351,103 +3857,103 @@ void GGS_bigint_3F_::description (String & ioString,
 }
 
 //--------------------------------------------------------------------------------------------------
-//     @2stringlist.element generic code implementation
+// @" + stringString generic code implementation
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__32_stringlist_2E_element ("2stringlist.element",
-                                                                              nullptr) ;
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_stringString ("stringString",
+                                                                 nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * GGS__32_stringlist_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS__32_stringlist_2E_element ;
+const GALGAS_TypeDescriptor * GGS_stringString::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_stringString ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__32_stringlist_2E_element::GGS__32_stringlist_2E_element (void) :
-mProperty_mValue_30_ (),
-mProperty_mValue_31_ () {
+GGS_stringString::GGS_stringString (void) :
+mProperty_left (),
+mProperty_right () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__32_stringlist_2E_element::GGS__32_stringlist_2E_element (const GGS__32_stringlist_2E_element & inSource) :
-mProperty_mValue_30_ (inSource.mProperty_mValue_30_),
-mProperty_mValue_31_ (inSource.mProperty_mValue_31_) {
+GGS_stringString::GGS_stringString (const GGS_stringString & inSource) :
+mProperty_left (inSource.mProperty_left),
+mProperty_right (inSource.mProperty_right) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__32_stringlist_2E_element & GGS__32_stringlist_2E_element::operator = (const GGS__32_stringlist_2E_element & inSource) {
-  mProperty_mValue_30_ = inSource.mProperty_mValue_30_ ;
-  mProperty_mValue_31_ = inSource.mProperty_mValue_31_ ;
+GGS_stringString & GGS_stringString::operator = (const GGS_stringString & inSource) {
+  mProperty_left = inSource.mProperty_left ;
+  mProperty_right = inSource.mProperty_right ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS__32_stringlist_2E_element GGS__32_stringlist_2E_element::init_21__21_ (const GGS_string & in_mValue_30_,
-                                                                           const GGS_string & in_mValue_31_,
-                                                                           Compiler * inCompiler
-                                                                           COMMA_UNUSED_LOCATION_ARGS) {
-  GGS__32_stringlist_2E_element result ;
+GGS_stringString GGS_stringString::init_21__21_ (const GGS_string & in_left,
+                                                 const GGS_string & in_right,
+                                                 Compiler * inCompiler
+                                                 COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_stringString result ;
   result.setInitializedProperties (inCompiler) ;
-  result.mProperty_mValue_30_ = in_mValue_30_ ;
-  result.mProperty_mValue_31_ = in_mValue_31_ ;
+  result.mProperty_left = in_left ;
+  result.mProperty_right = in_right ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__32_stringlist_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_stringString::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__32_stringlist_2E_element::GGS__32_stringlist_2E_element (const GGS_string & inOperand0,
-                                                              const GGS_string & inOperand1) :
-mProperty_mValue_30_ (inOperand0),
-mProperty_mValue_31_ (inOperand1) {
+GGS_stringString::GGS_stringString (const GGS_string & inOperand0,
+                                    const GGS_string & inOperand1) :
+mProperty_left (inOperand0),
+mProperty_right (inOperand1) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS__32_stringlist_2E_element::objectCompare (const GGS__32_stringlist_2E_element & inOperand) const {
+ComparisonResult GGS_stringString::objectCompare (const GGS_stringString & inOperand) const {
    ComparisonResult result = ComparisonResult::operandEqual ;
   if (result == ComparisonResult::operandEqual) {
-    result = mProperty_mValue_30_.objectCompare (inOperand.mProperty_mValue_30_) ;
+    result = mProperty_left.objectCompare (inOperand.mProperty_left) ;
   }
   if (result == ComparisonResult::operandEqual) {
-    result = mProperty_mValue_31_.objectCompare (inOperand.mProperty_mValue_31_) ;
+    result = mProperty_right.objectCompare (inOperand.mProperty_right) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS__32_stringlist_2E_element::isValid (void) const {
-  return mProperty_mValue_30_.isValid () && mProperty_mValue_31_.isValid () ;
+bool GGS_stringString::isValid (void) const {
+  return mProperty_left.isValid () && mProperty_right.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__32_stringlist_2E_element::drop (void) {
-  mProperty_mValue_30_.drop () ;
-  mProperty_mValue_31_.drop () ;
+void GGS_stringString::drop (void) {
+  mProperty_left.drop () ;
+  mProperty_right.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__32_stringlist_2E_element::description (String & ioString,
-                                                 const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @2stringlist.element:") ;
+void GGS_stringString::description (String & ioString,
+                                    const int32_t inIndentation) const {
+  ioString.appendCString ("<struct @stringString:") ;
   if (! isValid ()) {
     ioString.appendCString (" not built") ;
   }else{
-    mProperty_mValue_30_.description (ioString, inIndentation+1) ;
+    mProperty_left.description (ioString, inIndentation+1) ;
     ioString.appendCString (", ") ;
-    mProperty_mValue_31_.description (ioString, inIndentation+1) ;
+    mProperty_right.description (ioString, inIndentation+1) ;
   }
   ioString.appendCString (">") ;
 }

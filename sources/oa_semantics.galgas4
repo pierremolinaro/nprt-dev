@@ -5,73 +5,73 @@
 //---------------------------------------------------------------------------*
 
   map @M_processor {
-    public var @uint mIndex
-    public var @luint mStep
+    public var @u32 mIndex
+    public var @lu32 mStep
     #insertSetter insertKey #errorMessage "the processor '%K' has been already declared in %L"
     #searchMethod searchKey #errorMessage "the processor '%K' is not declared"
   }
 
   map @M_network {
-    public var @uint mIndex
+    public var @u32 mIndex
     public var @bool mCANnetwork
-    public var @luint mScalingFactor
+    public var @lu32 mScalingFactor
     #insertSetter insertKey #errorMessage "the processor '%K' has been already declared in %L"
     #searchMethod searchKey #errorMessage "the processor '%K' is not declared"
   }
 
   abstract class @AC_canMessage #generatedInSeparateFile {
   }
-  
+
   class @C_canIndependantMessage : @AC_canMessage  {
   }
-  
+
   class @C_canMessageFromMessage : @AC_canMessage {
-    public var @uint mMessageIndex
+    public var @u32 mMessageIndex
   }
-  
+
   class @C_canMessageFromTask : @AC_canMessage  {
-    public var @uint mTaskIndex
+    public var @u32 mTaskIndex
   }
-    
+
   map @M_messages {
-    public var @uint mIndex
-    public var @luint mClass // 0 : standard can, 1 : extented can, 2 : van
-    public var @uint mNetworkIndex
-    public var @luint mBytesCount
-    public var @luint mPriority
-    public var @luint mOffset
-    public var @luint mDeadline
-    public var @luint mPeriod
+    public var @u32 mIndex
+    public var @lu32 mClass // 0 : standard can, 1 : extented can, 2 : van
+    public var @u32 mNetworkIndex
+    public var @lu32 mBytesCount
+    public var @lu32 mPriority
+    public var @lu32 mOffset
+    public var @lu32 mDeadline
+    public var @lu32 mPeriod
     public var @AC_canMessage mMessageKind
     #insertSetter insertKey #errorMessage "the CAN message '%K' has been already declared in %L"
     #searchMethod searchKey #errorMessage "the CAN message '%K' is not declared"
   }
-  
+
   abstract class @AC_task #generatedInSeparateFile {
   }
-  
+
   class @C_independantTask : @AC_task  {
   }
-  
+
   class @C_taskDependsFromTask : @AC_task {
-    public var @uint mTask
-    public var @luint mEvery
+    public var @u32 mTask
+    public var @lu32 mEvery
  }
-  
+
   class @C_taskDependsFromMessage : @AC_task {
-    public var @uint mMessage
-    public var @luint mEvery
+    public var @u32 mMessage
+    public var @lu32 mEvery
   }
-  
+
   map @M_tasks {
-    public var @uint mIndex
-    public var @luint mPriority
-    public var @luint mOffset
-    public var @luint mDeadline
-    public var @luint mDurationMin
-    public var @luint mDurationMax
-    public var @uint mProcessor
-    public var @luint mPeriod
+    public var @u32 mIndex
+    public var @lu32 mPriority
+    public var @lu32 mOffset
+    public var @lu32 mDeadline
+    public var @lu32 mDurationMin
+    public var @lu32 mDurationMax
+    public var @u32 mProcessor
+    public var @lu32 mPeriod
     public var @AC_task mTaskKind
     #insertSetter insertKey #errorMessage "the task '%K' has been already declared in %L"
     #searchMethod searchKey #errorMessage "the task '%K' is not declared"

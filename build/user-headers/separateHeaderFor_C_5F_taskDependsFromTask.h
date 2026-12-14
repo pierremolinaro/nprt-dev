@@ -13,9 +13,10 @@ class cPtr_C_5F_taskDependsFromTask : public cPtr_AC_5F_task {
   #endif
 
 //--------------------------------- Initializers
-  public: void C_5F_taskDependsFromTask_init_21__21_ (const class GGS_uint & inOperand0,
-                                                      const class GGS_luint & inOperand1,
+  public: void C_5F_taskDependsFromTask_init_21__21_ (const class GGS_u_33__32_ & inOperand0,
+                                                      const class GGS_lu_33__32_ & inOperand1,
                                                       Compiler * inCompiler) ;
+
 
 
 //--- START OF USER ZONE 2
@@ -27,16 +28,16 @@ class cPtr_C_5F_taskDependsFromTask : public cPtr_AC_5F_task {
 
 //--- END OF USER ZONE 2
 //--- Properties
-  public: GGS_uint mProperty_mTask ;
-  public: GGS_luint mProperty_mEvery ;
+  public: GGS_u_33__32_ mProperty_mTask ;
+  public: GGS_lu_33__32_ mProperty_mEvery ;
 
 
 //--- Default constructor
   public: cPtr_C_5F_taskDependsFromTask (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_C_5F_taskDependsFromTask (const GGS_uint & in_mTask,
-                                         const GGS_luint & in_mEvery,
+  public: cPtr_C_5F_taskDependsFromTask (const GGS_u_33__32_ & in_mTask,
+                                         const GGS_lu_33__32_ & in_mEvery,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) ;
 
@@ -52,4 +53,5 @@ class cPtr_C_5F_taskDependsFromTask : public cPtr_AC_5F_task {
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
 

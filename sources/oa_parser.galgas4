@@ -4,7 +4,7 @@
 //                                                                           *
 //---------------------------------------------------------------------------*
 
-syntax oa_parser (oa_scanner) {
+syntax oa_parser : oa_scanner {
 
 rule <axiome> ()
 
@@ -18,14 +18,14 @@ rule <axiome> () {
   while
     $processor$
     $identifier$ (?let processorName)
-    let @luint step
+    let @lu32 step
     select
-     step = @luint ( 1, @location.here)
+     step = @lu32 ( 1, @location.here)
     or
       $scalingfactor$
       $literal_integer$ (? step)
-      if step.uint == 0 then
-        error (step : "the step value must be > 0")
+      if step.u32 == 0 then
+        error step : "the step value must be > 0"
       end
     end
     !?outProcessorMap.insertKey (processorName, outProcessorMap.count, step)
@@ -41,14 +41,14 @@ rule <axiome> () {
     end
     $network$
     $identifier$ (?let networkName)
-    let @luint factor
+    let @lu32 factor
     select
-     factor = @luint ( 1, @location.here)
+     factor = @lu32 ( 1, @location.here)
     or
       $scalingfactor$
       $literal_integer$ (? factor)
-      if factor.uint == 0 then
-       error (factor : "the factor value must be > 0")
+      if factor.u32 == 0 then
+       error factor : "the factor value must be > 0"
       end
     end
     !?outNetworkMap.insertKey (networkName, outNetworkMap.count, network, factor)
@@ -62,26 +62,26 @@ rule <axiome> () {
     $literal_integer$ (?let taskDurationMin)
     $..$
     $literal_integer$ (?let taskDurationMax)
-    let @luint taskOffset
+    let @lu32 taskOffset
     let @bool explicitOffset
     select
       $offset$
       $literal_integer$ (? taskOffset)
       explicitOffset = true
     or
-      taskOffset = @luint ( 0,  @location.here)
+      taskOffset = @lu32 ( 0,  @location.here)
       explicitOffset = false
     end
-    let @luint taskDeadline
+    let @lu32 taskDeadline
     select
       $deadline$
       $literal_integer$ (? taskDeadline)
     or
-      taskDeadline = @luint ( 4294967295, @location.here)
+      taskDeadline = @lu32 ( 4294967295, @location.here)
     end
     let @AC_task taskKind
-    let @uint taskProcessorIndex
-    let @luint taskPeriod
+    let @u32 taskProcessorIndex
+    let @lu32 taskPeriod
     select
       $period$
       $literal_integer$ (? taskPeriod)
@@ -92,14 +92,14 @@ rule <axiome> () {
     or
       $on$
       if explicitOffset then
-       error (@location.here : "A dependant task cannot have an offset")
+       error @location.here : "A dependant task cannot have an offset"
       end
       select
         $task$
         $identifier$ (?let masterTaskName)
-        let @luint every
+        let @lu32 every
         select
-          every = @luint ( 1, @location.here)
+          every = @lu32 ( 1, @location.here)
         or
           $every$
           $literal_integer$ (? every)
@@ -112,9 +112,9 @@ rule <axiome> () {
         outMessagesMap.searchKey (masterMessageName, ?let masterMessageIndex, ?*, ?*, ?*, ?*, ?*, ?*, ?taskPeriod, ?*)
         $processor$
         $identifier$ (?let taskProcessorName)
-        let @luint every
+        let @lu32 every
         select
-          every = @luint ( 1, @location.here)
+          every = @lu32 ( 1, @location.here)
         or
           $every$
           $literal_integer$ (? every)
@@ -134,56 +134,56 @@ rule <axiome> () {
                                         taskKind)
     $;$
   while
-    let @luint messageClass
+    let @lu32 messageClass
     select
       $standard$
-      messageClass = @luint ( 0, @location.here)
+      messageClass = @lu32 ( 0, @location.here)
       $message$
     or
       $extended$
-      messageClass = @luint ( 1, @location.here)
+      messageClass = @lu32 ( 1, @location.here)
       $message$
     or
       $message$
-      messageClass = @luint ( 2, @location.here)
+      messageClass = @lu32 ( 2, @location.here)
     end
     $identifier$ (?let messageName)
     $network$
     $identifier$ (?let networkName)
     outNetworkMap.searchKey (networkName, ?let networkIndex, ?let CANnetwork, ?*)
-    if CANnetwork & (messageClass.uint == 2) then
-     error (messageClass : "a CAN message must be either standard either extended")
-    elsif (not CANnetwork) & (messageClass.uint != 2) then
-     error (messageClass : "a VAN message cannot be standard or extended")
+    if CANnetwork & (messageClass.u32 == 2) then
+     error messageClass : "a CAN message must be either standard either extended"
+    elsif (not CANnetwork) & (messageClass.u32 != 2) then
+     error messageClass : "a VAN message cannot be standard or extended"
     end
     $length$
     $literal_integer$ (?let bytesCount)
-    if CANnetwork & (bytesCount.uint > 8) then
-      error (bytesCount : "CAN message length must be <= 8 bytes")
-    elsif (not CANnetwork) & (bytesCount.uint > 28) then
-      error (bytesCount : "VAN message must be <= 28 bytes")
+    if CANnetwork & (bytesCount.u32 > 8) then
+      error bytesCount : "CAN message length must be <= 8 bytes"
+    elsif (not CANnetwork) & (bytesCount.u32 > 28) then
+      error bytesCount : "VAN message must be <= 28 bytes"
     end
     $priority$
     $literal_integer$ (?let priority)
-    let @luint offset
+    let @lu32 offset
     let @bool explicitOffset
     select
       $offset$
       $literal_integer$ (? offset)
       explicitOffset = true
     or
-      offset = @luint ( 0, @location.here)
+      offset = @lu32 ( 0, @location.here)
       explicitOffset = false
     end
-    let @luint deadline
+    let @lu32 deadline
     select
       $deadline$
       $literal_integer$ (? deadline)
     or
-      deadline = @luint ( 4294967295, @location.here)
+      deadline = @lu32 ( 4294967295, @location.here)
     end
     let @AC_canMessage messageKind
-    let @luint period
+    let @lu32 period
     select
       $period$
       $literal_integer$ (? period)
@@ -191,7 +191,7 @@ rule <axiome> () {
     or
       $on$
       if explicitOffset then
-        error (@location.here : "A dependant task cannot have an offset")
+        error @location.here : "A dependant task cannot have an offset"
       end
       select
         $message$

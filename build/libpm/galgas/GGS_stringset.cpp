@@ -6,8 +6,6 @@
 
 #include "all-predefined-types.h"
 #include "MF_MemoryControl.h"
-#include "CollectionElementPtr.h"
-#include "Compiler.h"
 
 //--------------------------------------------------------------------------------------------------
 //  GGS_stringset
@@ -55,20 +53,6 @@ void GGS_stringset::setter_insert (const GGS_string inKey,
   if (isValid () && (inKey.isValid ())) {
     auto newNode = OptionalSharedRef <SharedStringMapNode>::make (inKey.stringValue () COMMA_HERE) ;
     mSharedMap.insert (newNode COMMA_HERE) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_stringset::addAssignOperation (const GGS_stringset & inOperand
-                                        COMMA_LOCATION_ARGS) {
-  if (isValid () && (inOperand.isValid ())) {
-    const GenericArray <String> array2 = inOperand.mSharedMap.sortedKeyArray () ;
-    int32_t idx2 = 0 ;
-    while (idx2 < array2.count ()) {
-      plusPlusAssignOperation (GGS_string (array2 (idx2 COMMA_THERE)) COMMA_THERE) ;
-      idx2 += 1 ;
-    }
   }
 }
 
@@ -149,7 +133,7 @@ void GGS_stringset::plusAssignOperation (const GGS_stringset inOperand,
 //    D I F F E R E N C E
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_stringset::substract_operation (const GGS_stringset & inOperand,
+GGS_stringset GGS_stringset::subtract_operation (const GGS_stringset & inOperand,
                                                   Compiler * /* inCompiler */
                                                   COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
@@ -166,7 +150,7 @@ GGS_stringset GGS_stringset::substract_operation (const GGS_stringset & inOperan
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_string_5D_ GGS_stringset::getter_stringArray (LOCATION_ARGS) const {
+GGS__5B_string_5D_ GGS_stringset::getter_array (LOCATION_ARGS) const {
   GGS__5B_string_5D_ result ;
   if (isValid ()) {
     result = GGS__5B_string_5D_::init (nullptr COMMA_THERE) ;
@@ -191,18 +175,18 @@ GGS_bool GGS_stringset::getter_contains (const GGS_string & inKey
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_uint GGS_stringset::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_uint result ;
+GGS_u_33__32_ GGS_stringset::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ;
   if (isValid ()) {
-    result = GGS_uint (uint32_t (mSharedMap.count ())) ;
+    result = GGS_u_33__32_ (uint32_t (mSharedMap.count ())) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_stringset::getter_anyString (Compiler * inCompiler
-                                            COMMA_LOCATION_ARGS) const {
+GGS_string GGS_stringset::getter_any (Compiler * inCompiler
+                                      COMMA_LOCATION_ARGS) const {
   GGS_string result ;
   if (isValid ()) {
     if (mSharedMap.count () == 0) {

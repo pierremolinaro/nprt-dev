@@ -5,7 +5,6 @@
 //--------------------------------------------------------------------------------------------------
 
 #include "all-predefined-types.h"
-#include "Compiler.h"
 
 //--------------------------------------------------------------------------------------------------
 
@@ -153,10 +152,10 @@ GGS_string GGS_bool::getter_ocString (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_uint GGS_bool::getter_uint (UNUSED_LOCATION_ARGS) const {
-  GGS_uint result ;
+GGS_u_33__32_ GGS_bool::getter_u_33__32_ (UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ;
   if (isValid ()) {
-    result = GGS_uint ((uint32_t) (mBoolValue ? 1 : 0)) ;
+    result = GGS_u_33__32_ ((uint32_t) (mBoolValue ? 1 : 0)) ;
   }
   return result ;
 }
@@ -173,30 +172,30 @@ GGS_bigint GGS_bool::getter_bigint (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_sint GGS_bool::getter_sint (UNUSED_LOCATION_ARGS) const {
-  GGS_sint result ;
+GGS_s_33__32_ GGS_bool::getter_s_33__32_ (UNUSED_LOCATION_ARGS) const {
+  GGS_s_33__32_ result ;
   if (isValid ()) {
-    result = GGS_sint (mBoolValue ? 1 : 0) ;
+    result = GGS_s_33__32_ (mBoolValue ? 1 : 0) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_uint_36__34_ GGS_bool::getter_uint_36__34_ (UNUSED_LOCATION_ARGS) const {
-  GGS_uint_36__34_ result ;
+GGS_u_36__34_ GGS_bool::getter_u_36__34_ (UNUSED_LOCATION_ARGS) const {
+  GGS_u_36__34_ result ;
   if (isValid ()) {
-    result = GGS_uint_36__34_ (mBoolValue ? 1 : 0) ;
+    result = GGS_u_36__34_ (mBoolValue ? 1 : 0) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_sint_36__34_ GGS_bool::getter_sint_36__34_ (UNUSED_LOCATION_ARGS) const {
-  GGS_sint_36__34_ result ;
+GGS_s_36__34_ GGS_bool::getter_s_36__34_ (UNUSED_LOCATION_ARGS) const {
+  GGS_s_36__34_ result ;
   if (isValid ()) {
-    result = GGS_sint_36__34_ (mBoolValue ? 1 : 0) ;
+    result = GGS_s_36__34_ (mBoolValue ? 1 : 0) ;
   }
   return result ;
 }

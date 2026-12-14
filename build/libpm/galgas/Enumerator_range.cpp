@@ -12,8 +12,8 @@
 
 DownEnumerator_range::DownEnumerator_range (const GGS_range & inEnumeratedRange) :
 mIsValid (inEnumeratedRange.isValid ()),
-mStart (inEnumeratedRange.mProperty_start.uintValue ()),
-mLength (inEnumeratedRange.mProperty_length.uintValue ()),
+mStart (inEnumeratedRange.mProperty_start.u32 ()),
+mLength (inEnumeratedRange.mProperty_length.u32 ()),
 mCurrent (0) {
   mCurrent = mStart + mLength - 1 ;
 }
@@ -33,8 +33,8 @@ void DownEnumerator_range::gotoNextObject (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_uint DownEnumerator_range::current (UNUSED_LOCATION_ARGS) const {
-  return GGS_uint (hasCurrentObject (), uint32_t (mCurrent)) ;
+GGS_u_33__32_ DownEnumerator_range::current (UNUSED_LOCATION_ARGS) const {
+  return GGS_u_33__32_ (hasCurrentObject (), uint32_t (mCurrent)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -43,9 +43,9 @@ GGS_uint DownEnumerator_range::current (UNUSED_LOCATION_ARGS) const {
 
 UpEnumerator_range::UpEnumerator_range (const GGS_range & inEnumeratedRange) :
 mIsValid (inEnumeratedRange.isValid ()),
-mStart (inEnumeratedRange.mProperty_start.uintValue ()),
-mLength (inEnumeratedRange.mProperty_length.uintValue ()),
-mCurrent (inEnumeratedRange.mProperty_start.uintValue ()) {
+mStart (inEnumeratedRange.mProperty_start.u32 ()),
+mLength (inEnumeratedRange.mProperty_length.u32 ()),
+mCurrent (inEnumeratedRange.mProperty_start.u32 ()) {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -62,8 +62,8 @@ void UpEnumerator_range::gotoNextObject (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_uint UpEnumerator_range::current (UNUSED_LOCATION_ARGS) const {
-  return GGS_uint (hasCurrentObject (), uint32_t (mCurrent)) ;
+GGS_u_33__32_ UpEnumerator_range::current (UNUSED_LOCATION_ARGS) const {
+  return GGS_u_33__32_ (hasCurrentObject (), uint32_t (mCurrent)) ;
 }
 
 //--------------------------------------------------------------------------------------------------

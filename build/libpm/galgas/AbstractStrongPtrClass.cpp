@@ -5,7 +5,6 @@
 //--------------------------------------------------------------------------------------------------
 
 #include "AbstractStrongPtrClass.h"
-#include "PtrWeakReferenceProxy.h"
 #include "cpp-allocation.h"
 
 //--------------------------------------------------------------------------------------------------
@@ -22,12 +21,14 @@
 //--------------------------------------------------------------------------------------------------
 
 AbstractStrongPtrClass::AbstractStrongPtrClass (Compiler * COMMA_LOCATION_ARGS) :
-AbstractPtrClass (THERE),
-#ifndef DO_NOT_GENERATE_CHECKINGS
+#ifdef DO_NOT_GENERATE_CHECKINGS
+  AbstractPtrClass (THERE)
+#else
+  AbstractPtrClass (THERE),
   mPreviousPtr (nullptr),
-  mNextPtr (nullptr),
+  mNextPtr (nullptr)
 #endif
-mProxyPtr (nullptr) {
+ {
   #ifndef DO_NOT_GENERATE_CHECKINGS
     mPreviousPtr = gLastPtr ;
     if (nullptr == gLastPtr) {
@@ -54,20 +55,6 @@ AbstractStrongPtrClass::~ AbstractStrongPtrClass (void) {
       mPreviousPtr->mNextPtr = mNextPtr ;
     }
   #endif
-  if (mProxyPtr != nullptr) {
-    mProxyPtr->mStrongObjectPtr = nullptr ;
-    macroDetachSharedObject (mProxyPtr) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-PtrWeakReferenceProxy * AbstractStrongPtrClass::getProxy (void) {
-  if (mProxyPtr == nullptr) {
-    macroMyNew (mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    mProxyPtr->mStrongObjectPtr = this ;
-  }
-  return mProxyPtr ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -83,12 +70,15 @@ PtrWeakReferenceProxy * AbstractStrongPtrClass::getProxy (void) {
   void AbstractStrongPtrClass::printExistingClassInstances (void) {
     if (gFirstPtr != nullptr) {
       std::cout << "*** Unreleased class instances" << std::endl ;
-    }
-    AbstractStrongPtrClass * ptr = gFirstPtr ;
-    while (ptr != nullptr) {
-      std::cout << "  Instance 0x" << std::hex << size_t (ptr) << std::dec << std::endl ;
-      ptr->printNonNullClassInstanceProperties () ;
-      ptr = ptr->mNextPtr ;
+      AbstractStrongPtrClass * ptr = gFirstPtr ;
+      uint32_t count = 0 ;
+      while (ptr != nullptr) {
+        count += 1 ;
+        std::cout << "  Instance 0x" << std::hex << size_t (ptr) << std::dec << std::endl ;
+        ptr->printNonNullClassInstanceProperties () ;
+        ptr = ptr->mNextPtr ;
+      }
+      std::cout << count << " unreleased class instances" << std::endl ;
     }
   }
 #endif
