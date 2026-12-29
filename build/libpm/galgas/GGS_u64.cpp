@@ -15,7 +15,6 @@
 //--------------------------------------------------------------------------------------------------
 
 GGS_u_36__34_::GGS_u_36__34_ (const uint64_t inValue) :
-AC_GALGAS_root (),
 mIsValid (true),
 mU64 (inValue) {
 }
@@ -23,7 +22,6 @@ mU64 (inValue) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_u_36__34_::GGS_u_36__34_ (void) :
-AC_GALGAS_root (),
 mIsValid (false),
 mU64 (0) {
 }
@@ -37,8 +35,8 @@ GGS_u_36__34_ GGS_u_36__34_::class_func_max (UNUSED_LOCATION_ARGS) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_u_36__34_ GGS_u_36__34_::class_func_uint_36__34_MaskWithCompressedBitString (const GGS_string & inBitString,
-                                                                                       Compiler * inCompiler
-                                                                                       COMMA_LOCATION_ARGS) {
+                                                                                 Compiler * inCompiler
+                                                                                 COMMA_LOCATION_ARGS) {
   GGS_u_36__34_ result ;
   if (inBitString.isValid ()) {
     const int32_t bitStringLength = inBitString.stringValue ().length () ;
@@ -65,8 +63,8 @@ GGS_u_36__34_ GGS_u_36__34_::class_func_uint_36__34_MaskWithCompressedBitString 
 //--------------------------------------------------------------------------------------------------
 
 GGS_u_36__34_ GGS_u_36__34_::class_func_uint_36__34_BaseValueWithCompressedBitString (const GGS_string & inBitString,
-                                                                                            Compiler * inCompiler
-                                                                                            COMMA_LOCATION_ARGS) {
+                                                                                      Compiler * inCompiler
+                                                                                      COMMA_LOCATION_ARGS) {
   GGS_u_36__34_ result ;
   if (inBitString.isValid ()) {
     bool ok = true ;
@@ -93,8 +91,8 @@ GGS_u_36__34_ GGS_u_36__34_::class_func_uint_36__34_BaseValueWithCompressedBitSt
 //--------------------------------------------------------------------------------------------------
 
 GGS_u_36__34_ GGS_u_36__34_::class_func_uint_36__34_WithBitString (const GGS_string & inBitString,
-                                                                         Compiler * inCompiler
-                                                                         COMMA_LOCATION_ARGS) {
+                                                                   Compiler * inCompiler
+                                                                   COMMA_LOCATION_ARGS) {
   GGS_u_36__34_ result ;
   if (inBitString.isValid ()) {
     bool ok = true ;
@@ -127,7 +125,7 @@ GGS_u_36__34_ GGS_u_36__34_::class_func_uint_36__34_WithBitString (const GGS_str
 //--------------------------------------------------------------------------------------------------
 
 GGS_u_36__34_ GGS_u_36__34_::operator_and (const GGS_u_36__34_ & inOperand2
-                                                 COMMA_UNUSED_LOCATION_ARGS) const {
+                                           COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_u_36__34_ result ;
   if (isValid () && inOperand2.isValid ()) {
     result = GGS_u_36__34_ (mU64 & inOperand2.mU64) ;
@@ -138,7 +136,7 @@ GGS_u_36__34_ GGS_u_36__34_::operator_and (const GGS_u_36__34_ & inOperand2
 //--------------------------------------------------------------------------------------------------
 
 GGS_u_36__34_ GGS_u_36__34_::operator_or (const GGS_u_36__34_ & inOperand2
-                                                COMMA_UNUSED_LOCATION_ARGS) const {
+                                          COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_u_36__34_ result ;
   if (isValid () && inOperand2.isValid ()) {
     result = GGS_u_36__34_ (mU64 | inOperand2.mU64) ;
@@ -149,7 +147,7 @@ GGS_u_36__34_ GGS_u_36__34_::operator_or (const GGS_u_36__34_ & inOperand2
 //--------------------------------------------------------------------------------------------------
 
 GGS_u_36__34_ GGS_u_36__34_::operator_xor (const GGS_u_36__34_ & inOperand2
-                                                 COMMA_UNUSED_LOCATION_ARGS) const {
+                                           COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_u_36__34_ result ;
   if (isValid () && inOperand2.isValid ()) {
     result = GGS_u_36__34_ (mU64 ^ inOperand2.mU64) ;
@@ -170,8 +168,8 @@ GGS_u_36__34_ GGS_u_36__34_::operator_tilde (UNUSED_LOCATION_ARGS) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_u_36__34_ GGS_u_36__34_::modulo_operation (const GGS_u_36__34_ & inOperand2,
-                                                     Compiler * inCompiler
-                                                     COMMA_LOCATION_ARGS) const {
+                                               Compiler * inCompiler
+                                               COMMA_LOCATION_ARGS) const {
   GGS_u_36__34_ result ;
   if (isValid () && inOperand2.isValid ()) {
     if (inOperand2.mU64 == 0) {
@@ -186,8 +184,8 @@ GGS_u_36__34_ GGS_u_36__34_::modulo_operation (const GGS_u_36__34_ & inOperand2,
 //--------------------------------------------------------------------------------------------------
 
 GGS_u_36__34_ GGS_u_36__34_::left_shift_operation (const GGS_u_33__32_ inShiftOperand,
-                                                         Compiler * /* inCompiler*/
-                                                         COMMA_UNUSED_LOCATION_ARGS) const {
+                                                   Compiler * /* inCompiler*/
+                                                   COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_u_36__34_ result ;
   if (isValid () && inShiftOperand.isValid ()) {
     result = GGS_u_36__34_ (mU64 << (inShiftOperand.u32 () & 63)) ;
@@ -198,14 +196,14 @@ GGS_u_36__34_ GGS_u_36__34_::left_shift_operation (const GGS_u_33__32_ inShiftOp
 //--------------------------------------------------------------------------------------------------
 
 GGS_u_36__34_ GGS_u_36__34_::left_shift_operation (const GGS_bigint inShiftOperand,
-                                                         Compiler * inCompiler
-                                                         COMMA_LOCATION_ARGS) const {
+                                                   Compiler * inCompiler
+                                                   COMMA_LOCATION_ARGS) const {
   GGS_u_36__34_ result ;
   if (isValid () && inShiftOperand.isValid ()) {
     if (inShiftOperand.bigintValue().isStrictlyNegative ()) {
       inCompiler->onTheFlyRunTimeError ("@u64 left shift by a negative amount" COMMA_THERE) ;
     }else{
-      result = GGS_u_36__34_ (mU64 << (inShiftOperand.bigintValue ().uint32 () & 63)) ;
+      result = GGS_u_36__34_ (mU64 << (inShiftOperand.bigintValue ().u32 () & 63)) ;
     }
   }
   return result ;
@@ -214,8 +212,8 @@ GGS_u_36__34_ GGS_u_36__34_::left_shift_operation (const GGS_bigint inShiftOpera
 //--------------------------------------------------------------------------------------------------
 
 GGS_u_36__34_ GGS_u_36__34_::right_shift_operation (const GGS_u_33__32_ inShiftOperand,
-                                                          Compiler * /* inCompiler*/
-                                                          COMMA_UNUSED_LOCATION_ARGS) const {
+                                                    Compiler * /* inCompiler*/
+                                                    COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_u_36__34_ result ;
   if (isValid () && inShiftOperand.isValid ()) {
     result = GGS_u_36__34_ (mU64 >> (inShiftOperand.u32 () & 63)) ;
@@ -226,14 +224,14 @@ GGS_u_36__34_ GGS_u_36__34_::right_shift_operation (const GGS_u_33__32_ inShiftO
 //--------------------------------------------------------------------------------------------------
 
 GGS_u_36__34_ GGS_u_36__34_::right_shift_operation (const GGS_bigint inShiftOperand,
-                                                          Compiler * inCompiler
-                                                          COMMA_LOCATION_ARGS) const {
+                                                    Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) const {
   GGS_u_36__34_ result ;
   if (isValid () && inShiftOperand.isValid ()) {
     if (inShiftOperand.bigintValue().isStrictlyNegative ()) {
       inCompiler->onTheFlyRunTimeError ("@u64 right shift by a negative amount" COMMA_THERE) ;
     }else{
-      result = GGS_u_36__34_ (mU64 >> (inShiftOperand.bigintValue ().uint32 () & 63)) ;
+      result = GGS_u_36__34_ (mU64 >> (inShiftOperand.bigintValue ().u32 () & 63)) ;
     }
   }
   return result ;
@@ -242,8 +240,8 @@ GGS_u_36__34_ GGS_u_36__34_::right_shift_operation (const GGS_bigint inShiftOper
 //--------------------------------------------------------------------------------------------------
 
 GGS_u_36__34_ GGS_u_36__34_::multiply_operation (const GGS_u_36__34_ & inOperand,
-                                                       Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                                 Compiler * inCompiler
+                                                 COMMA_LOCATION_ARGS) const {
   GGS_u_36__34_ result ;
   if (isValid () && inOperand.isValid ()) {
     const uint64_t r = mU64 * inOperand.mU64 ;
@@ -260,7 +258,7 @@ GGS_u_36__34_ GGS_u_36__34_::multiply_operation (const GGS_u_36__34_ & inOperand
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_u_36__34_::getter_canMultiply (const GGS_u_36__34_ & inOperand
-                                               COMMA_UNUSED_LOCATION_ARGS) const {
+                                            COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_bool result ;
   if (isValid () && inOperand.isValid ()) {
     const uint64_t r = mU64 * inOperand.mU64 ;
@@ -273,8 +271,8 @@ GGS_bool GGS_u_36__34_::getter_canMultiply (const GGS_u_36__34_ & inOperand
 //--------------------------------------------------------------------------------------------------
 
 GGS_u_36__34_ GGS_u_36__34_::divide_operation (const GGS_u_36__34_ & inOperand,
-                                                     Compiler * inCompiler
-                                                     COMMA_LOCATION_ARGS) const {
+                                               Compiler * inCompiler
+                                               COMMA_LOCATION_ARGS) const {
   GGS_u_36__34_ result ;
   if (isValid () && inOperand.isValid ()) {
     if (inOperand.mU64 == 0) {
@@ -289,7 +287,7 @@ GGS_u_36__34_ GGS_u_36__34_::divide_operation (const GGS_u_36__34_ & inOperand,
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_u_36__34_::getter_canDivide (const GGS_u_36__34_ & inOperand
-                                             COMMA_UNUSED_LOCATION_ARGS) const {
+                                          COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_bool result ;
   if (isValid () && inOperand.isValid ()) {
     result = GGS_bool (inOperand.mU64 != 0) ;
@@ -320,8 +318,8 @@ GGS_u_36__34_ GGS_u_36__34_::wrapping_add_operation (const GGS_u_36__34_ & inOpe
 //--------------------------------------------------------------------------------------------------
 
 GGS_u_36__34_ GGS_u_36__34_::add_operation (const GGS_u_36__34_ & inOperand,
-                                                  Compiler * inCompiler
-                                                  COMMA_LOCATION_ARGS) const {
+                                            Compiler * inCompiler
+                                            COMMA_LOCATION_ARGS) const {
   GGS_u_36__34_ result ;
   if (isValid () && inOperand.isValid ()) {
     const uint64_t r = mU64 + inOperand.mU64 ;
@@ -339,8 +337,8 @@ GGS_u_36__34_ GGS_u_36__34_::add_operation (const GGS_u_36__34_ & inOperand,
 //--------------------------------------------------------------------------------------------------
 
 void GGS_u_36__34_::plusAssignOperation (const GGS_u_36__34_ inOperand,
-                                            Compiler * inCompiler
-                                            COMMA_LOCATION_ARGS) {
+                                         Compiler * inCompiler
+                                         COMMA_LOCATION_ARGS) {
   if (isValid () && inOperand.isValid ()) {
     const uint64_t r = mU64 + inOperand.mU64 ;
     const bool ovf = r < mU64 ;
@@ -356,8 +354,8 @@ void GGS_u_36__34_::plusAssignOperation (const GGS_u_36__34_ inOperand,
 //--------------------------------------------------------------------------------------------------
 
 void GGS_u_36__34_::minusAssignOperation (const GGS_u_36__34_ inOperand,
-                                             Compiler * inCompiler
-                                             COMMA_LOCATION_ARGS) {
+                                          Compiler * inCompiler
+                                          COMMA_LOCATION_ARGS) {
   if (isValid () && inOperand.isValid ()) {
     const bool ovf = mU64 < inOperand.mU64 ;
     if (ovf) {
@@ -372,8 +370,8 @@ void GGS_u_36__34_::minusAssignOperation (const GGS_u_36__34_ inOperand,
 //--------------------------------------------------------------------------------------------------
 
 void GGS_u_36__34_::mulAssignOperation (const GGS_u_36__34_ inOperand,
-                                           Compiler * inCompiler
-                                           COMMA_LOCATION_ARGS) {
+                                        Compiler * inCompiler
+                                        COMMA_LOCATION_ARGS) {
   if (isValid () && inOperand.isValid ()) {
     const uint64_t r = mU64 * inOperand.mU64 ;
     const bool ovf = (inOperand.mU64 != 0) && ((r / inOperand.mU64) != mU64) ;
@@ -389,8 +387,8 @@ void GGS_u_36__34_::mulAssignOperation (const GGS_u_36__34_ inOperand,
 //--------------------------------------------------------------------------------------------------
 
 void GGS_u_36__34_::divAssignOperation (const GGS_u_36__34_ inOperand,
-                                           Compiler * inCompiler
-                                           COMMA_LOCATION_ARGS) {
+                                        Compiler * inCompiler
+                                        COMMA_LOCATION_ARGS) {
   if (isValid () && inOperand.isValid ()) {
     if (inOperand.mU64 == 0) {
       inCompiler->onTheFlyRunTimeError ("@u64 /= divide by zero" COMMA_THERE) ;
@@ -404,7 +402,7 @@ void GGS_u_36__34_::divAssignOperation (const GGS_u_36__34_ inOperand,
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_u_36__34_::getter_canAdd (const GGS_u_36__34_ & inOperand
-                                          COMMA_UNUSED_LOCATION_ARGS) const {
+                                       COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_bool result ;
   if (isValid () && inOperand.isValid ()) {
     const uint64_t r = mU64 + inOperand.mU64 ;
@@ -437,8 +435,8 @@ GGS_u_36__34_ GGS_u_36__34_::wrapping_multiply_operation (const GGS_u_36__34_ & 
 //--------------------------------------------------------------------------------------------------
 
 GGS_u_36__34_ GGS_u_36__34_::subtract_operation (const GGS_u_36__34_ & inOperand,
-                                                        Compiler * inCompiler
-                                                        COMMA_LOCATION_ARGS) const {
+                                                 Compiler * inCompiler
+                                                 COMMA_LOCATION_ARGS) const {
   GGS_u_36__34_ result ;
   if (isValid () && inOperand.isValid ()) {
     const uint64_t r = mU64 - inOperand.mU64 ;
@@ -455,7 +453,7 @@ GGS_u_36__34_ GGS_u_36__34_::subtract_operation (const GGS_u_36__34_ & inOperand
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_u_36__34_::getter_canSubstract (const GGS_u_36__34_ & inOperand
-                                                COMMA_UNUSED_LOCATION_ARGS) const {
+                                             COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_bool result ;
   if (isValid () && inOperand.isValid ()) {
     result = GGS_bool (mU64 >= inOperand.mU64) ;
@@ -558,6 +556,18 @@ GGS_string GGS_u_36__34_::getter_string (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_u_36__34_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (isValid ()) {
+    s.appendUnsigned (mU64) ;
+  }else{
+    s.appendCString ("<not built>") ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 GGS_string GGS_u_36__34_::getter_hexString (UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   if (isValid ()) {
@@ -572,9 +582,9 @@ GGS_string GGS_u_36__34_::getter_hexString (UNUSED_LOCATION_ARGS) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_u_36__34_::getter_hexStringSeparatedBy (const GGS_char & inSeparator,
-                                                          const GGS_u_33__32_ & inGroup,
-                                                          Compiler * inCompiler
-                                                          COMMA_LOCATION_ARGS) const {
+                                                       const GGS_u_33__32_ & inGroup,
+                                                       Compiler * inCompiler
+                                                       COMMA_LOCATION_ARGS) const {
   GGS_string result ;
   if (isValid () && inSeparator.isValid () && inGroup.isValid ()) {
     const int group = (int) inGroup.u32 () ;
@@ -607,23 +617,10 @@ GGS_string GGS_u_36__34_::getter_xString (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_u_36__34_::description (String & ioString,
-                                    const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<@u64:") ;
-  if (isValid ()) {
-    ioString.appendUnsigned (mU64) ;
-  }else{
-    ioString.appendCString ("not built") ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_u_33__32_ GGS_u_36__34_::getter_uintSlice (const GGS_u_33__32_ & inStartBit,
-                                             const GGS_u_33__32_ & inBitCount,
-                                             Compiler * inCompiler
-                                             COMMA_LOCATION_ARGS) const {
+                                               const GGS_u_33__32_ & inBitCount,
+                                               Compiler * inCompiler
+                                               COMMA_LOCATION_ARGS) const {
   GGS_u_33__32_ result ;
   if (inStartBit.isValid () && inBitCount.isValid ()) {
     if (inBitCount.u32 () > 32) {

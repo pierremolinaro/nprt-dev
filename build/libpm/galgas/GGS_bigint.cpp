@@ -15,7 +15,6 @@
 //--------------------------------------------------------------------------------------------------
 
 GGS_bigint::GGS_bigint (void) :
-AC_GALGAS_root (),
 mIsValid (false),
 mValue (0) {
 }
@@ -23,9 +22,29 @@ mValue (0) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_bigint::GGS_bigint (const BigSigned & inValue) :
-AC_GALGAS_root (),
 mIsValid (true),
 mValue (inValue) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bigint GGS_bigint::bigintFromU64 (const uint64_t inValue) {
+  const BigSigned v (true, inValue) ;
+  return GGS_bigint (v) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bigint GGS_bigint::bigintFromS64 (const int64_t inValue) {
+  const BigSigned v (inValue) ;
+  return GGS_bigint (v) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bigint GGS_bigint::bigintS64Min (void) {
+  const BigSigned v (INT64_MIN) ;
+  return GGS_bigint (v) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -33,7 +52,6 @@ mValue (inValue) {
 static bool gOk ;
 
 GGS_bigint::GGS_bigint (const char * inDecimalString, Compiler * inCompiler COMMA_LOCATION_ARGS) :
-AC_GALGAS_root (),
 mIsValid (true),
 mValue (inDecimalString, BigUnsignedBase::ten, gOk) {
   if (! gOk) {
@@ -61,19 +79,6 @@ void GGS_bigint::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_bigint::description (String & ioString,
-                                 const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<@bigint: ") ;
-  if (!mIsValid) {
-    ioString.appendCString ("not built") ;
-  }else{
-    ioString.appendString (mValue.decimalString ()) ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 ComparisonResult GGS_bigint::objectCompare (const GGS_bigint & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
@@ -94,6 +99,14 @@ ComparisonResult GGS_bigint::objectCompare (const GGS_bigint & inOperand) const 
 #ifdef PRAGMA_MARK_ALLOWED
   #pragma mark GALGAS constructors
 #endif
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bigint GGS_bigint::init (UNUSED_LOCATION_ARGS) {
+  GGS_bigint result ;
+  result.mIsValid = true ;
+  return result ;
+}
 
 //--------------------------------------------------------------------------------------------------
 
@@ -196,7 +209,7 @@ GGS__5B_u_33__32__5D_ GGS_bigint::getter_extract_38_ForUnsignedRepresentation (L
   if (isValid ()) {
     GenericUniqueArray <uint8_t> valueArray ;
     mValue.extractBytesForUnsignedRepresentation (valueArray) ;
-    result = GGS__5B_u_33__32__5D_::init (nullptr COMMA_THERE) ;
+    result = GGS__5B_u_33__32__5D_::init (THERE) ;
     for (int32_t i=0 ; i<valueArray.count () ; i++) {
       result.plusPlusAssignOperation (GGS_u_33__32_ (valueArray (i COMMA_HERE)) COMMA_HERE) ;
     }
@@ -211,7 +224,7 @@ GGS__5B_u_33__32__5D_ GGS_bigint::getter_extract_38_ForSignedRepresentation (LOC
   if (isValid ()) {
     GenericUniqueArray <uint8_t> valueArray ;
     mValue.extractBytesForSignedRepresentation (valueArray) ;
-    result = GGS__5B_u_33__32__5D_::init (nullptr COMMA_THERE) ;
+    result = GGS__5B_u_33__32__5D_::init (THERE) ;
     for (int32_t i=0 ; i<valueArray.count () ; i++) {
       result.plusPlusAssignOperation (GGS_u_33__32_ (valueArray (i COMMA_HERE)) COMMA_HERE) ;
     }
@@ -228,7 +241,7 @@ GGS__5B_u_33__32__5D_ GGS_bigint::getter_extract_33__32_ForUnsignedRepresentatio
     mValue.extractBytesForUnsignedRepresentation (valueArray) ;
     const int32_t paddingCount = (4 - (valueArray.count () % 4)) % 4 ;
     valueArray.appendObjects (paddingCount, 0) ;
-    result = GGS__5B_u_33__32__5D_::init (nullptr COMMA_THERE) ;
+    result = GGS__5B_u_33__32__5D_::init (THERE) ;
     for (int32_t i=0 ; i<valueArray.count () ; i+=4) {
       uint32_t v = valueArray (i+3 COMMA_HERE) ;
       v <<= 8 ;
@@ -252,7 +265,7 @@ GGS__5B_u_33__32__5D_ GGS_bigint::getter_extract_33__32_ForSignedRepresentation 
     mValue.extractBytesForSignedRepresentation (valueArray) ;
     const int32_t paddingCount = (4 - (valueArray.count () % 4)) % 4 ;
     valueArray.appendObjects (paddingCount, ((valueArray.lastObject (HERE) & 0x80) != 0) ? 0xFF : 0) ;
-    result = GGS__5B_u_33__32__5D_::init (nullptr COMMA_THERE) ;
+    result = GGS__5B_u_33__32__5D_::init (THERE) ;
     for (int32_t i=0 ; i<valueArray.count () ; i+=4) {
       uint32_t v = valueArray (i+3 COMMA_HERE) ;
       v <<= 8 ;
@@ -276,7 +289,7 @@ GGS__5B_u_36__34__5D_ GGS_bigint::getter_extract_36__34_ForUnsignedRepresentatio
     mValue.extractBytesForUnsignedRepresentation (valueArray) ;
     const int32_t paddingCount = (8 - (valueArray.count () % 8)) % 8 ;
     valueArray.appendObjects (paddingCount, 0) ;
-    result = GGS__5B_u_36__34__5D_::init (nullptr COMMA_THERE) ;
+    result = GGS__5B_u_36__34__5D_::init (THERE) ;
     for (int32_t i=0 ; i<valueArray.count () ; i+=8) {
       uint64_t v = 0 ;
       for (int32_t j=7 ; j>=0 ; j--) {
@@ -298,7 +311,7 @@ GGS__5B_u_36__34__5D_ GGS_bigint::getter_extract_36__34_ForSignedRepresentation 
     mValue.extractBytesForSignedRepresentation (valueArray) ;
     const int32_t paddingCount = (8 - (valueArray.count () % 8)) % 8 ;
     valueArray.appendObjects (paddingCount, ((valueArray.lastObject (HERE) & 0x80) != 0) ? 0xFF : 0) ;
-    result = GGS__5B_u_36__34__5D_::init (nullptr COMMA_THERE) ;
+    result = GGS__5B_u_36__34__5D_::init (THERE) ;
     for (int32_t i=0 ; i<valueArray.count () ; i+=8) {
       uint64_t v = 0 ;
       for (int32_t j=7 ; j>=0 ; j--) {
@@ -325,6 +338,18 @@ GGS_string GGS_bigint::getter_string (UNUSED_LOCATION_ARGS) const {
     result = GGS_string (mValue.decimalString ()) ;
   }
   return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_bigint::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (isValid ()) {
+    s = mValue.decimalString () ;
+  }else{
+    s.appendCString ("<not built>") ;
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -435,7 +460,7 @@ GGS_bigint GGS_bigint::getter_abs (UNUSED_LOCATION_ARGS) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_u_38_ GGS_bigint::getter_u_38_ (Compiler * inCompiler
-                                COMMA_LOCATION_ARGS) const {
+                                    COMMA_LOCATION_ARGS) const {
   GGS_u_38_ result ;
   if (isValid ()) {
     if (mValue.fitsInU8 ()) {
@@ -449,12 +474,27 @@ GGS_u_38_ GGS_bigint::getter_u_38_ (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_u_31__36_ GGS_bigint::getter_u_31__36_ (Compiler * inCompiler
+                                            COMMA_LOCATION_ARGS) const {
+  GGS_u_31__36_ result ;
+  if (isValid ()) {
+    if (mValue.fitsInU8 ()) {
+      result = GGS_u_31__36_ (mValue.u16 ()) ;
+    }else{
+      inCompiler->onTheFlyRunTimeError ("@bigint to @u16 conversion overflow" COMMA_THERE) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 GGS_u_33__32_ GGS_bigint::getter_u_33__32_ (Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) const {
   GGS_u_33__32_ result ;
   if (isValid ()) {
     if (mValue.fitsInUInt32 ()) {
-      result = GGS_u_33__32_ (mValue.uint32 ()) ;
+      result = GGS_u_33__32_ (mValue.u32 ()) ;
     }else{
       inCompiler->onTheFlyRunTimeError ("@bigint to @32 conversion overflow" COMMA_THERE) ;
     }
@@ -469,7 +509,7 @@ GGS_s_33__32_ GGS_bigint::getter_s_33__32_ (Compiler * inCompiler
   GGS_s_33__32_ result ;
   if (isValid ()) {
     if (mValue.fitsInSInt32 ()) {
-      result = GGS_s_33__32_ (mValue.int32 ()) ;
+      result = GGS_s_33__32_ (mValue.s32 ()) ;
     }else{
       inCompiler->onTheFlyRunTimeError ("@bigint to @sint conversion overflow" COMMA_THERE) ;
     }
@@ -484,7 +524,7 @@ GGS_u_36__34_ GGS_bigint::getter_u_36__34_ (Compiler * inCompiler
   GGS_u_36__34_ result ;
   if (isValid ()) {
     if (mValue.fitsInUInt64 ()) {
-      result = GGS_u_36__34_ (mValue.uint64 ()) ;
+      result = GGS_u_36__34_ (mValue.u64 ()) ;
     }else{
       inCompiler->onTheFlyRunTimeError ("@bigint to @uint64 conversion overflow" COMMA_THERE) ;
     }
@@ -499,7 +539,7 @@ GGS_s_36__34_ GGS_bigint::getter_s_36__34_ (Compiler * inCompiler
   GGS_s_36__34_ result ;
   if (isValid ()) {
     if (mValue.fitsInSInt64 ()) {
-      result = GGS_s_36__34_ (mValue.int64 ()) ;
+      result = GGS_s_36__34_ (mValue.s64 ()) ;
     }else{
       inCompiler->onTheFlyRunTimeError ("@bigint to @sint64 conversion overflow" COMMA_THERE) ;
     }
@@ -692,7 +732,7 @@ GGS_bigint GGS_bigint::left_shift_operation (const GGS_bigint inShiftOperand,
     }else if (!inShiftOperand.mValue.fitsInUInt32 ()) {
       inCompiler->onTheFlyRunTimeError ("@bigint left shift too large amount" COMMA_THERE) ;
     }else{
-      result = GGS_bigint (mValue << inShiftOperand.mValue.uint32 ()) ;
+      result = GGS_bigint (mValue << inShiftOperand.mValue.u32 ()) ;
     }
   }
   return result ;
@@ -723,7 +763,7 @@ GGS_bigint GGS_bigint::right_shift_operation (const GGS_bigint inShiftOperand,
     }else if (!inShiftOperand.mValue.fitsInUInt32 ()) {
       inCompiler->onTheFlyRunTimeError ("@bigint right shift too large amount" COMMA_THERE) ;
     }else{
-      result = GGS_bigint (mValue >> inShiftOperand.mValue.uint32 ()) ;
+      result = GGS_bigint (mValue >> inShiftOperand.mValue.u32 ()) ;
     }
   }
   return result ;

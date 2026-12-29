@@ -25,7 +25,6 @@
 class GGS_location ;
 class GGS_string ;
 class GGS_lstring ;
-class GALGAS_TypeDescriptor ;
 
 //--------------------------------------------------------------------------------------------------
 //                 Compiler class
@@ -54,12 +53,6 @@ class Compiler : public SharedObject {
   private: String mSentString ;
   private: bool mSentStringIsValid ;
   public: GGS_string sentString (void) const ;
-
-//--- Template String
-  protected: String mTemplateString ;
-  protected: LocationInSource mTemplateStringLocation ;
-  public: GGS_string retrieveAndResetTemplateString (void) ;
-  public: void resetTemplateString (void) ;
 
 //--- Handling current character and its location
   private: SourceTextInString mSourceText ;
@@ -172,7 +165,7 @@ class Compiler : public SharedObject {
 
 //--- Cast error
   public: void castError (const String & inTargetTypeName,
-                          const GALGAS_TypeDescriptor * inObjectDynamicTypeDescriptor
+                          const String & inSourceTypeName
                           COMMA_LOCATION_ARGS) ;
 
 //--- File read logging

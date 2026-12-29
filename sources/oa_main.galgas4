@@ -4,9 +4,9 @@
 //                                                                           *
 //---------------------------------------------------------------------------*
 
-case . "nprt"
-#errorMessage "an '.nprt' source file"
-grammar oa_grammar
-?sourceFilePath:@lstring inSourceFile {
-  grammar oa_grammar () in inSourceFile
+//case . "nprt"
+//#errorMessage "an '.nprt' source file"
+//grammar oa_grammar
+proc buildProject (?sourceFilePath: @string _inSourceFile) {
+//  grammar oa_grammar () in inSourceFile
 }

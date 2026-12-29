@@ -1,7 +1,5 @@
 //--------------------------------------------------------------------------------------------------
-//
-//  Copyright (C) 1996, ..., 2016 Pierre Molinaro.
-//
+//  Copyright (C) 1996, ..., 2026 Pierre Molinaro.
 //--------------------------------------------------------------------------------------------------
 
 #pragma once
@@ -25,9 +23,7 @@
 class Compiler ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//  Exception raised when maximum error count is reached                                         
-//
+//  Exception raised when maximum error count is reached
 //--------------------------------------------------------------------------------------------------
 
 class max_error_count_reached_exception : public::std::exception {
@@ -35,9 +31,7 @@ class max_error_count_reached_exception : public::std::exception {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//  Exception raised when maximum warning count is reached                                       
-//
+//  Exception raised when maximum warning count is reached
 //--------------------------------------------------------------------------------------------------
 
 class max_warning_count_reached_exception : public::std::exception {
@@ -45,18 +39,14 @@ class max_warning_count_reached_exception : public::std::exception {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//     Internal exception thrown when a lexical error has been detected                          
-//
+//     Internal exception thrown when a lexical error has been detected
 //--------------------------------------------------------------------------------------------------
 
-class C_lexicalErrorException {
+class C_lexicalErrorException final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//   Class used for defining a reserved words table entry                                        
-//
+//   Class used for defining a reserved words table entry
 //--------------------------------------------------------------------------------------------------
 
 class C_unicode_lexique_table_entry final {
@@ -72,16 +62,13 @@ class C_unicode_lexique_table_entry final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//                 Token class                                                                   
-//
+//                 Token class
 //--------------------------------------------------------------------------------------------------
 
 class cToken {
   public: cToken * mNextToken ;
   public: LocationInSource mStartLocation ;
   public: LocationInSource mEndLocation ;
-  public: String mTemplateStringBeforeToken ; // Template string before the token
   public: String mSeparatorStringBeforeToken ;
   public: int32_t mTokenCode ;
 
@@ -91,28 +78,6 @@ class cToken {
 //--- No copy
   private: cToken (const cToken &) = delete ;
   private: cToken & operator = (const cToken &) = delete ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
-//                 Class for handling parsing context
-//          (used by parse ... rewind ... end parse ; instruction)                               
-//--------------------------------------------------------------------------------------------------
-
-class ParsingContext final {
-  private: int32_t mParsingArrayIndex ;
-  private: LocationInSource mLocation ;
-  private: cToken * mCurrentTokenPtr ;
-  private: utf32 mCurrentChar ;
-  private: utf32 mPreviousChar ;
-  private: String mTemplateString ;
-
-  friend class Lexique ;
-  
-  public: ParsingContext (void) ;
-
-//--- Copy
-  public: ParsingContext (const ParsingContext & inSource) ;
-  public: ParsingContext & operator = (const ParsingContext & inSource) ;
 } ;
 
 //--------------------------------------------------------------------------------------------------

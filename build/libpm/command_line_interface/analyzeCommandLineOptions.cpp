@@ -104,8 +104,7 @@ static void print_option_list (void) {
 
 static void print_help (const int argv,
                         const char* * argc,
-                        const char* * inExtensionArray,
-                        const char* * inHelpMessageArray,
+                        const std::initializer_list <const char *> & inExtensionArray,
                         void print_tool_help_message (void)) {
   #ifdef __LP64__
     gCout.appendCString ("Compiled in 64 bits mode") ;
@@ -127,36 +126,21 @@ static void print_help (const int argv,
   UIntCommandLineOption::printUIntOptions () ;
   StringCommandLineOption::printStringOptions () ;
 
-  int32_t extensionIndex = 0 ;
-  while (inExtensionArray [extensionIndex] != nullptr) {
-    extensionIndex += 1 ;
-  }
   gCout.setConsoleForeColor (kMagentaForeColor) ;
   gCout.setConsoleTextAttribute (kBoldTextAttribute) ;
   gCout.appendCString ("Handled extension") ;
-  gCout.appendCString ((extensionIndex > 1) ? "s" : "") ;
+  gCout.appendCString ((inExtensionArray.size () > 1) ? "s" : "") ;
   gCout.appendCString (":\n") ;
   gCout.setConsoleTextAttribute (kAllAttributesOff) ;
-  extensionIndex = 0 ;
-  while (inExtensionArray [extensionIndex] != nullptr) {
+//  extensionIndex = 0 ;
+//  while (inExtensionArray [extensionIndex] != nullptr) {
+  for (const char * extension : inExtensionArray) {
     gCout.setConsoleForeColor (kBlueForeColor) ;
     gCout.setConsoleTextAttribute (kBoldTextAttribute) ;
-    gCout.appendCString (".") ;
-    gCout.appendCString (inExtensionArray [extensionIndex]) ;
+    gCout.appendCString ("  .") ;
+    gCout.appendCString (extension) ;
     gCout.setConsoleTextAttribute (kAllAttributesOff) ;
-    const uint32_t extensionLength = (uint32_t) (strlen (inExtensionArray [extensionIndex]) & UINT32_MAX) ;
-    const uint32_t kDisplayLength = 20 ;
-    if (extensionLength < kDisplayLength) {
-      for (uint32_t i=extensionLength ; i<kDisplayLength ; i++) {
-        gCout.appendCString (" ") ;
-      }
-    }else{
-      gCout.appendNewLine () ; ;
-      gCout.appendSpaces (kDisplayLength+2) ;
-    }
-    gCout.appendCString (inHelpMessageArray [extensionIndex]) ;
-    gCout.appendNewLine () ; ;
-    extensionIndex += 1 ;
+    gCout.appendNewLine () ;
   }
 }
 
@@ -217,10 +201,7 @@ static void option_beginning_with_double_minus_sign (const String & inCommand,
   outFound = false ;
   bool correctFormat = true ;
 //--- Look for output kind
-  if (inCommand == "cocoa") {
-    gIssueOutputKind = IssueOutputKind::cocoa ;
-    outFound = true ;
-  }else if (inCommand == "swift-app-json-output") {
+  if (inCommand == "swift-app-json-output") {
     gIssueOutputKind = IssueOutputKind::swiftApp ;
     outFound = true ;
   }else{
@@ -370,8 +351,7 @@ static void analyze_one_option (const String & inCommand,
 void analyzeCommandLineOptions (const int argv,
                                 const char * * argc,
                                 GenericUniqueArray <String> & outSourceFileArray,
-                                const char* * inExtensionArray,
-                                const char* * inHelpMessageArray,
+                                const std::initializer_list <const char *> & inExtensionArray,
                                 void print_tool_help_message (void)) {
 //--- Analyze command
   bool errorFound = false ;
@@ -405,7 +385,7 @@ void analyzeCommandLineOptions (const int argv,
   }
 //--- Print Help ?
   if (gBuildOption_display_5F_help.readProperty_value ()) {
-    print_help (argv, argc, inExtensionArray, inHelpMessageArray, print_tool_help_message) ;
+    print_help (argv, argc, inExtensionArray, print_tool_help_message) ;
   }
 //--- WIN32 : if got no file, display file open dialog
 //  #if COMPILE_FOR_WINDOWS == 1

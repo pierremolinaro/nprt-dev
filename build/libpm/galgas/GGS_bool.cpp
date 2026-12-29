@@ -31,7 +31,6 @@ static bool boolValueFromComparisonKindAndComparisonResult (const ComparisonKind
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool::GGS_bool (void) :
-AC_GALGAS_root (),
 mIsValid (false),
 mBoolValue (false) {
 }
@@ -39,7 +38,6 @@ mBoolValue (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool::GGS_bool (const bool inValue) :
-AC_GALGAS_root (),
 mIsValid (true),
 mBoolValue (inValue) {
 }
@@ -47,8 +45,7 @@ mBoolValue (inValue) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool::GGS_bool (const bool inIsBuilt,
-                          const bool inValue) :
-AC_GALGAS_root (),
+                    const bool inValue) :
 mIsValid (inIsBuilt),
 mBoolValue (inValue) {
 }
@@ -125,14 +122,14 @@ GGS_bool GGS_bool::operator_xor (const GGS_bool & inOperand2
 GGS_bool GGS_bool::operator_not (UNUSED_LOCATION_ARGS) const {
   GGS_bool result ;
   if (isValid ()) {
-    result = GGS_bool (! mBoolValue) ;
+    result = GGS_bool (!mBoolValue) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_bool::getter_cString (UNUSED_LOCATION_ARGS) const {
+GGS_string GGS_bool::getter_string (UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   if (isValid ()) {
     result = GGS_string (mBoolValue ? "true" : "false") ;
@@ -142,12 +139,14 @@ GGS_string GGS_bool::getter_cString (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_bool::getter_ocString (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+GGS_string GGS_bool::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
   if (isValid ()) {
-    result = GGS_string (mBoolValue ? "YES" : "NO") ;
+    s = mBoolValue ? "true" : "false" ;
+  }else{
+    s.appendCString ("<not built>") ;
   }
-  return result ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -198,19 +197,6 @@ GGS_s_36__34_ GGS_bool::getter_s_36__34_ (UNUSED_LOCATION_ARGS) const {
     result = GGS_s_36__34_ (mBoolValue ? 1 : 0) ;
   }
   return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_bool::description (String & ioString,
-                               const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<@bool:") ;
-  if (isValid ()) {
-    ioString.appendString (mBoolValue ? "true" : "false") ;
-  }else{
-    ioString.appendCString ("not built") ;
-  }
-  ioString.appendCString (">") ;
 }
 
 //--------------------------------------------------------------------------------------------------

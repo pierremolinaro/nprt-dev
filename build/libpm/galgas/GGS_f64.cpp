@@ -17,7 +17,6 @@ static const double PI_CONSTANT = 3.14159265358979323846264338327950288 ;
 //--------------------------------------------------------------------------------------------------
 
 GGS_f_36__34_::GGS_f_36__34_ (void) :
-AC_GALGAS_root (),
 mIsValid (false),
 mF64 (0.0) {
 }
@@ -25,7 +24,6 @@ mF64 (0.0) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_f_36__34_::GGS_f_36__34_ (const double inValue) :
-AC_GALGAS_root (),
 mIsValid (true),
 mF64 (inValue) {
 }
@@ -296,22 +294,21 @@ ComparisonResult GGS_f_36__34_::objectCompare (const GGS_f_36__34_ & inOperand) 
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_f_36__34_::description (String & ioString,
-                                 const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<@f64:") ;
-  if (isValid ()) {
-    ioString.appendDouble (mF64) ;
-  }else{
-    ioString.appendCString ("not built") ;
-  }
-  ioString.appendCString (">") ;
+GGS_string GGS_f_36__34_::getter_string (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  s.appendDouble (mF64) ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_f_36__34_::getter_string (UNUSED_LOCATION_ARGS) const {
+GGS_string GGS_f_36__34_::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
-  s.appendDouble (mF64) ;
+  if (isValid ()) {
+    s.appendDouble (mF64) ;
+  }else{
+    s.appendCString ("<not built>") ;
+  }
   return GGS_string (s) ;
 }
 

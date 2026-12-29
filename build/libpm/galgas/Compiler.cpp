@@ -53,8 +53,6 @@ mCallerCompiler (nullptr),
 mIssueArray (),
 mSentString (),
 mSentStringIsValid (true),
-mTemplateString (),
-mTemplateStringLocation (),
 mSourceText (),
 mCurrentLocation (),
 mStartLocationForHere (),
@@ -127,26 +125,6 @@ GGS_string Compiler::sentString (void) const {
    result = GGS_string (mSentString) ;
   }
   return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-#ifdef PRAGMA_MARK_ALLOWED
-  #pragma mark Template String Management
-#endif
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string Compiler::retrieveAndResetTemplateString (void) {
-  const String s = mTemplateString ;
-  mTemplateString.removeAllKeepingCapacity () ;
-  return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void Compiler::resetTemplateString (void) {
-  mTemplateString.removeAllKeepingCapacity () ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -269,11 +247,11 @@ void Compiler::loopRunTimeVariantError (LOCATION_ARGS) {
 //--------------------------------------------------------------------------------------------------
 
 void Compiler::castError (const String & inTargetTypeName,
-                          const GALGAS_TypeDescriptor * inObjectDynamicTypeDescriptor
+                          const String & inSourceTypeName
                           COMMA_LOCATION_ARGS) {
-  String m = "cannot cast an @" ;
-  m.appendString (inObjectDynamicTypeDescriptor->mGalgasTypeName) ;
-  m.appendCString (" to an @") ;
+  String m = "cannot cast an " ;
+  m.appendString (inSourceTypeName) ;
+  m.appendCString (" to an ") ;
   m.appendString (inTargetTypeName) ;
   onTheFlyRunTimeError (m COMMA_THERE) ;
 }

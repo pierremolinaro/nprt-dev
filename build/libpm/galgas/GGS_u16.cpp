@@ -19,7 +19,6 @@
 //--------------------------------------------------------------------------------------------------
 
 GGS_u_31__36_::GGS_u_31__36_ (void) :
-AC_GALGAS_root (),
 mIsValid (false),
 mU16 (0) {
 }
@@ -27,7 +26,6 @@ mU16 (0) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_u_31__36_::GGS_u_31__36_ (const uint16_t inValue) :
-AC_GALGAS_root (),
 mIsValid (true),
 mU16 (inValue) {
 }
@@ -35,7 +33,6 @@ mU16 (inValue) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_u_31__36_::GGS_u_31__36_ (const bool inValid, const uint16_t inValue) :
-AC_GALGAS_root (),
 mIsValid (inValid),
 mU16 (inValue) {
 }
@@ -198,6 +195,18 @@ GGS_string GGS_u_31__36_::getter_string (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_u_31__36_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (isValid ()) {
+    s.appendUnsigned (mU16) ;
+  }else{
+    s.appendCString ("<not built>") ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 GGS_string GGS_u_31__36_::getter_hexString (UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   if (isValid ()) {
@@ -219,19 +228,6 @@ GGS_string GGS_u_31__36_::getter_xString (UNUSED_LOCATION_ARGS) const {
     result = GGS_string (s) ;
   }
   return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_u_31__36_::description (String & ioString,
-                                 const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<@u16:") ;
-  if (isValid ()) {
-    ioString.appendUnsigned (mU16) ;
-  }else{
-    ioString.appendCString ("not built") ;
-  }
-  ioString.appendCString (">") ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -547,7 +543,7 @@ GGS_u_31__36_ GGS_u_31__36_::left_shift_operation (const GGS_bigint inShiftOpera
     if (inShiftOperand.bigintValue().isStrictlyNegative ()) {
       inCompiler->onTheFlyRunTimeError ("@u16 left shift by a negative amount" COMMA_THERE) ;
     }else{
-      result = GGS_u_31__36_ (uint16_t (mU16 << (inShiftOperand.bigintValue().uint32 () & 15))) ;
+      result = GGS_u_31__36_ (uint16_t (mU16 << (inShiftOperand.bigintValue().u32 () & 15))) ;
     }
   }
   return result ;
@@ -575,7 +571,7 @@ GGS_u_31__36_ GGS_u_31__36_::right_shift_operation (const GGS_bigint inShiftOper
     if (inShiftOperand.bigintValue().isStrictlyNegative ()) {
       inCompiler->onTheFlyRunTimeError ("@u16 right shift by a negative amount" COMMA_THERE) ;
     }else{
-      result = GGS_u_31__36_ (mU16 >> (inShiftOperand.bigintValue().uint32 () & 15)) ;
+      result = GGS_u_31__36_ (mU16 >> (inShiftOperand.bigintValue().u32 () & 15)) ;
     }
   }
   return result ;

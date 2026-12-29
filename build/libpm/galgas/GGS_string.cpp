@@ -47,7 +47,6 @@
 //--------------------------------------------------------------------------------------------------
 
 GGS_string::GGS_string (void) :
-AC_GALGAS_root (),
 mIsValid (false),
 mString () {
 }
@@ -55,7 +54,6 @@ mString () {
 //--------------------------------------------------------------------------------------------------
 
 GGS_string::GGS_string (const String & inString) :
-AC_GALGAS_root (),
 mIsValid (true),
 mString (inString) {
 }
@@ -92,30 +90,6 @@ ComparisonResult GGS_string::objectCompare (const GGS_string & inOperand) const 
   return result ;
 }
 
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_string::description (String & ioString,
-                                 const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<@string:") ;
-  if (isValid ()) {
-    ioString.appendCString ("\"") ;
-    ioString.appendString (mString) ;
-    ioString.appendCString ("\"") ;
-  }else{
-    ioString.appendCString ("not built") ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//     Template String Methods
-//--------------------------------------------------------------------------------------------------
-
-#ifdef PRAGMA_MARK_ALLOWED
-  #pragma mark Template String Methods
-#endif
-
 //--------------------------------------------------------------------------------------------------
 
 void GGS_string::appendCString (const char * inCString) {
@@ -151,8 +125,7 @@ void GGS_string::incIndentation (const int32_t inIndendation) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_string::init_21_repeating_21_count (const GGS_string & inString,
-                                                   const GGS_u_33__32_ & inCount,
-                                                   Compiler * /* inCompiler */
+                                                   const GGS_u_33__32_ & inCount
                                                    COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ;
   if (inString.isValid () && inCount.isValid ()) {
@@ -370,13 +343,6 @@ GGS_string GGS_string::class_func_stringWithCurrentDateTime (UNUSED_LOCATION_ARG
     ::strftime (timeString, sizeof (timeString), "Www Mmm dd hh:mm:ss yyyy", & currentTimeTM) ;
   }
   return GGS_string (ok ? timeString : "") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_string::class_func_retrieveAndResetTemplateString (Compiler * inCompiler
-                                                                        COMMA_UNUSED_LOCATION_ARGS) {
-  return inCompiler->retrieveAndResetTemplateString () ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1036,19 +1002,5 @@ void GGS_string::class_method_generateFileWithPattern (GGS_string inStartPath,
     ) ;
   }
 }
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void GGS_string::printNonNullClassInstanceProperties (const char * inPropertyName) const {
-    if (isValid ()) {
-      gCout.appendCString ("    ") ;
-      gCout.appendString (inPropertyName) ;
-      gCout.appendCString (" : ") ;
-      gCout.appendString (mString) ;
-      gCout.appendNewLine () ; ;
-    }
-  }
-#endif
 
 //--------------------------------------------------------------------------------------------------

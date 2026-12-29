@@ -23,103 +23,13 @@
 //--------------------------------------------------------------------------------------------------
 
 GGS_char::GGS_char (void) :
-AC_GALGAS_root (),
 mIsValid (false),
 mCharValue (utf32 (0)) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-#if (COMPILE_FOR_WINDOWS == 1) || defined(__CYGWIN__)
-  GGS_char GGS_char::class_func_unicodeCharacterFromRawKeyboard (Compiler * inCompiler
-                                                                        COMMA_LOCATION_ARGS) {
-    inCompiler->onTheFlyRunTimeError (
-      "@char unicodeCharacterFromRawKeyboard constructor is not implemented for Windows"
-      COMMA_THERE
-    ) ;
-    return GGS_char () ; // Poison value
-  }
-#else
-  static void waitForRawInput (void) {
-    bool waiting = true ;
-    while (waiting) {
-      int bytesAvailable = 0 ;
-      ioctl (STDIN_FILENO, FIONREAD, & bytesAvailable) ;
-      waiting = bytesAvailable == 0 ;
-      if (waiting) {
-        usleep (10000) ; // 10 ms
-      }
-    }
-  }
-
-  GGS_char GGS_char::class_func_unicodeCharacterFromRawKeyboard (Compiler * /* inCompiler */
-                                                                        COMMA_UNUSED_LOCATION_ARGS) {
-  //--- Save current configuration
-    struct termios termios_orig ;
-    tcgetattr (STDIN_FILENO, &termios_orig) ;
-  //--- Set new configuration
-    struct termios raw ;
-    tcgetattr (STDIN_FILENO, &raw) ;
-    cfmakeraw (& raw) ;
-    raw.c_oflag = OPOST | OCRNL ;
-    raw.c_iflag = 0 ;
-    raw.c_lflag = ISIG ;
-    tcsetattr (STDIN_FILENO, TCSANOW, & raw);
-  //--- Wait for input character
-    waitForRawInput () ;
-  //--- Get character
-    uint8_t c = '\0' ;
-    ssize_t unusedResult __attribute__ ((unused)) = read (STDIN_FILENO, & c, 1) ;
-  //--- ASCII ?
-    uint32_t unicodeChar = c ;
-    if ((unicodeChar & 0xE0) == 0xC0) { // 2 bytes
-      unicodeChar &= 0x1F ;
-      unicodeChar <<= 6 ;
-      waitForRawInput () ;
-      unusedResult = read (STDIN_FILENO, & c, 1) ;
-      c &= 0x3F ;
-      unicodeChar |= c ;
-    }else if ((unicodeChar & 0xF0) == 0xE0) { // 3 bytes
-      unicodeChar &= 0x0F ;
-      unicodeChar <<= 6 ;
-      waitForRawInput () ;
-      unusedResult = read (STDIN_FILENO, & c, 1) ;
-      c &= 0x3F ;
-      unicodeChar |= c ;
-      unicodeChar <<= 6 ;
-      waitForRawInput () ;
-      unusedResult = read (STDIN_FILENO, & c, 1) ;
-      c &= 0x3F ;
-      unicodeChar |= c ;
-    }else if ((unicodeChar & 0xF8) == 0xF0) { // 4 bytes
-      unicodeChar &= 0x0F ;
-      unicodeChar <<= 6 ;
-      waitForRawInput () ;
-      unusedResult = read (STDIN_FILENO, & c, 1) ;
-      c &= 0x3F ;
-      unicodeChar |= c ;
-      unicodeChar <<= 6 ;
-      waitForRawInput () ;
-      unusedResult = read (STDIN_FILENO, & c, 1) ;
-      c &= 0x3F ;
-      unicodeChar |= c ;
-      unicodeChar <<= 6 ;
-      waitForRawInput () ;
-      unusedResult = read (STDIN_FILENO, & c, 1) ;
-      c &= 0x3F ;
-      unicodeChar |= c ;
-    }
-  //--- Restore configuration
-    tcsetattr (STDIN_FILENO, TCSANOW, &termios_orig) ;
-  //--- Return input character
-    return GGS_char (utf32 (unicodeChar)) ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_char::GGS_char (const utf32 inValue) :
-AC_GALGAS_root (),
 mIsValid (true),
 mCharValue (inValue) {
 }
@@ -143,25 +53,6 @@ ComparisonResult GGS_char::objectCompare (const GGS_char & inOperand) const {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_char::description (String & ioString,
-                            const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<@char:") ;
-  if (isValid ()) {
-    if (isprint (int (mCharValue.u32 ()))) {
-      ioString.appendCString ("'") ;
-      ioString.appendChar (mCharValue) ;
-      ioString.appendCString ("'") ;
-    }else{
-      ioString.appendString (mCharValue.unicodeName ()) ;
-    }
-  }else{
-    ioString.appendCString ("not built") ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_string GGS_char::getter_string (UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   if (isValid ()) {
@@ -170,6 +61,18 @@ GGS_string GGS_char::getter_string (UNUSED_LOCATION_ARGS) const {
     result = GGS_string (s) ;
   }
   return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_char::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (isValid ()) {
+    s.appendChar (mCharValue) ;
+  }else{
+    s.appendCString ("<not built>") ;
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------

@@ -8,10 +8,6 @@
 
 class cPtr_C_5F_taskDependsFromTask : public cPtr_AC_5F_task {
 
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
 //--------------------------------- Initializers
   public: void C_5F_taskDependsFromTask_init_21__21_ (const class GGS_u_33__32_ & inOperand0,
                                                       const class GGS_lu_33__32_ & inOperand1,
@@ -42,15 +38,12 @@ class cPtr_C_5F_taskDependsFromTask : public cPtr_AC_5F_task {
                                          COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
-//--- Attribute accessors
 //--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: virtual const char * internalDescription (void) const override { return "@C_taskDependsFromTask" ; }
 
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 

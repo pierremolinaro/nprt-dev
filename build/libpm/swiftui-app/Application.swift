@@ -32,17 +32,14 @@ extension UTType {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   var body : some Scene {
-    DocumentGroup (newDocument: ProjectDocument ()) { file in
-      ProjectWindowManagerView (document: file.$document, projectFileURL: file.fileURL!)
+    DocumentGroup { document in
+      ProjectWindowManagerView (projectDocument: document)
+    } makeDocument: { (configuration : URLDocumentConfiguration, context : DocumentCreationContext) in
+      ProjectDocument (configuration: configuration)
     }
     Settings {
       SettingsView ()
     }
-//    WindowGroup (id: "AllocationDebug") {
-//      AllocationDebugView ()
-//      .navigationTitle ("Allocation Debug")
-//      .frame (minWidth: 800, minHeight: 400)
-//    }
   //--- Undo / Redo commands
     .commands { UndoRedoCommands () }
   //--- Quit COMMAND
@@ -98,7 +95,8 @@ extension UTType {
   private func handleQuitCommand () {
     self.handleSaveAllCommand ()
   //--- L'instruction suivante va diffuser la notification NSApplication.willTerminateNotification
-    NSApplication.shared.terminate (nil)
+  //    Important : retarder la diffusion, sinon risque d'interblocage si un projet est en cours d'enregistrement
+    Task { @MainActor in NSApplication.shared.terminate (nil) }
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

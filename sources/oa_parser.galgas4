@@ -150,17 +150,17 @@ rule <axiome> () {
     $identifier$ (?let messageName)
     $network$
     $identifier$ (?let networkName)
-    outNetworkMap.searchKey (networkName, ?let networkIndex, ?let CANnetwork, ?*)
-    if CANnetwork & (messageClass.u32 == 2) then
+    outNetworkMap.searchKey (networkName, ?let networkIndex, ?let cannetwork, ?*)
+    if cannetwork & (messageClass.u32 == 2) then
      error messageClass : "a CAN message must be either standard either extended"
-    elsif (not CANnetwork) & (messageClass.u32 != 2) then
+    elsif (not cannetwork) & (messageClass.u32 != 2) then
      error messageClass : "a VAN message cannot be standard or extended"
     end
     $length$
     $literal_integer$ (?let bytesCount)
-    if CANnetwork & (bytesCount.u32 > 8) then
+    if cannetwork & (bytesCount.u32 > 8) then
       error bytesCount : "CAN message length must be <= 8 bytes"
-    elsif (not CANnetwork) & (bytesCount.u32 > 28) then
+    elsif (not cannetwork) & (bytesCount.u32 > 28) then
       error bytesCount : "VAN message must be <= 28 bytes"
     end
     $priority$

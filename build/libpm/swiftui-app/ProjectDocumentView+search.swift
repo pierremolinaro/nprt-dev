@@ -24,7 +24,7 @@ extension ProjectDocumentView {
       }
       HStack {
         Spacer ().frame (width: 6)
-        HStack (spacing: 1) {
+        HStack (spacing: 4) {
           Menu ("", systemImage: "magnifyingglass") {
             Text ("Recent queries")
             Divider ()
@@ -36,8 +36,8 @@ extension ProjectDocumentView {
           .textFieldStyle (.plain)
           .onSubmit { self.performSearch () }
         }.controlSize (.small)
-        .padding (2)
-        .background (RoundedRectangle (cornerRadius: 4).fill (.white).stroke(Color(Color.secondary), lineWidth: 1))
+        .padding (3)
+        .background (RoundedRectangle (cornerRadius: 6).fill (.white).stroke(Color(Color.secondary), lineWidth: 1))
         Spacer ().frame (width: 6)
       }
       Text (self.mSearchMessage).foregroundStyle (.secondary).controlSize (.small)
@@ -57,7 +57,7 @@ extension ProjectDocumentView {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   private func performSearch () {
-    if !self.mSearchString.isEmpty {
+    if !self.mSearchString.isEmpty, let projectFileURL = self.mProjectDocument.mConfiguration.fileURL {
     //--- Update messages
       self.mSearchMessage = "Searching…"
       self.mSelectedSearchResultID = nil
@@ -75,10 +75,10 @@ extension ProjectDocumentView {
       }
       self.mRecentSearchData = (try? JSONEncoder ().encode (recentSearches)) ?? Data()
     //--- Search in project file
-      self.search (inFileURL: self.mProjectFileURL, fileNodeID: nil)
+      self.search (inFileURL: projectFileURL, fileNodeID: nil)
     //---
       let fm = FileManager ()
-      let directoryURL = self.mProjectFileURL.deletingLastPathComponent ().appending (path: "sources")
+      let directoryURL = projectFileURL.deletingLastPathComponent ().appending (path: "sources")
       if let subpaths = try? fm.subpathsOfDirectory (atPath: directoryURL.path()) {
         for subpath in subpaths.sorted () {
           let url = directoryURL.appendingPathComponent (subpath)

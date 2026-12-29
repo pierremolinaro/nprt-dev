@@ -46,7 +46,6 @@ GGS_location::~ GGS_location (void) {
 GGS_location::GGS_location (const LocationInSource & inStartLocationInSource,
                             const LocationInSource & inEndLocationInSource,
                             const SourceTextInString & inSourceText) :
-AC_GALGAS_root (),
 mInternalLocation (nullptr) {
   macroMyNew (mInternalLocation, InternalLocation (inSourceText, inStartLocationInSource, inEndLocationInSource))
 }
@@ -170,25 +169,24 @@ ComparisonResult GGS_location::objectCompare (const GGS_location & inOperand) co
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_location::description (String & ioString,
-                                const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<@location:") ;
-  if (isValid ()) {
-    if (!mInternalLocation->mSourceText.isValid ()) {
-      ioString.appendCString ("nowhere") ;
-    }else{
-      ioString.appendCString ("'") ;
-      ioString.appendString (mInternalLocation->mSourceText.sourceFilePath ()) ;
-      ioString.appendCString ("'") ;
-    }
-    ioString.appendCString (":") ;
-    ioString.appendSigned (mInternalLocation->mStartLocation.lineNumber ()) ;
-    ioString.appendCString (":") ;
-    ioString.appendSigned (mInternalLocation->mStartLocation.columnNumber ()) ;
+GGS_string GGS_location::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s.appendCString ("<not built>") ;
   }else{
-    ioString.appendCString ("not built") ;
+    if (!mInternalLocation->mSourceText.isValid ()) {
+      s.appendCString ("nowhere") ;
+    }else{
+      s.appendCString ("'") ;
+      s.appendString (mInternalLocation->mSourceText.sourceFilePath ()) ;
+      s.appendCString ("'") ;
+    }
+    s.appendCString (":") ;
+    s.appendSigned (mInternalLocation->mStartLocation.lineNumber ()) ;
+    s.appendCString (":") ;
+    s.appendSigned (mInternalLocation->mStartLocation.columnNumber ()) ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------

@@ -5,17 +5,42 @@
 #pragma once
 
 //--------------------------------------------------------------------------------------------------
+//   SOURCE FILE                                                                                 
+//--------------------------------------------------------------------------------------------------
 
-#include "AC_GALGAS_root.h"
-#include "GALGAS_TypeDescriptor.h"
+#ifndef DO_NOT_GENERATE_CHECKINGS
+  #define SOURCE_FILE(file,line) file, line
+  #define COMMA_SOURCE_FILE(file,line) , SOURCE_FILE(file,line)
+#else
+  #define SOURCE_FILE(file,line)
+  #define COMMA_SOURCE_FILE(file,line)
+#endif
+
+//--------------------------------------------------------------------------------------------------
+//   VIRTUAL_IN_DEBUG
+//--------------------------------------------------------------------------------------------------
+
+#ifndef DO_NOT_GENERATE_CHECKINGS
+  #define VIRTUAL_IN_DEBUG virtual
+#else
+  #define VIRTUAL_IN_DEBUG
+#endif
+
+//--------------------------------------------------------------------------------------------------
+
+enum class OptionalState {
+  invalid, isNil, valuated
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+#include "MF_MemoryControl.h"
 #include "ComparisonResult.h"
 #include "ComparisonKind.h"
-#include "EnumerationOrder.h"
 #include "Enumerator_range.h"
 #include "String-class.h"
 #include "Timer.h"
 #include "AC_GALGAS_reference_class.h"
-#include "AC_GALGAS_enumAssociatedValues.h"
 #include "DirectedGraph.h"
 #include "AbstractStrongPtrClass.h"
 #include "BoolCommandLineOption.h"
@@ -39,14 +64,14 @@ String styleNameForIndex (const uint32_t inStyleIndex) ;
 //  @u64 type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_u_36__34_ final : public AC_GALGAS_root {
+class GGS_u_36__34_ final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: uint64_t mU64 ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }
-  public: VIRTUAL_IN_DEBUG inline void drop (void) override { mIsValid = false ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
+  public: inline void drop (void) { mIsValid = false ; }
   public: inline uint64_t u64 (void) const { return mU64 ; }
 
 //--------------------------------- Default constructor
@@ -161,9 +186,9 @@ class GGS_u_36__34_ final : public AC_GALGAS_root {
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) const ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_u_36__34_ & inOperand) const ;
 
@@ -220,28 +245,20 @@ class GGS_u_36__34_ final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_u_36__34_ ;
 
 //--------------------------------------------------------------------------------------------------
 //   @string type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string final : public AC_GALGAS_root {
+class GGS_string final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: String mString ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: inline bool isValid (void) const { return mIsValid ; }
+  public: void drop (void) ;
   public: inline String stringValue (void) const { return mString ; }
 
 //--------------------------------- Default constructor
@@ -253,10 +270,6 @@ class GGS_string final : public AC_GALGAS_root {
 //--------------------------------- Native constructor
   public: GGS_string (const String & inValue) ;
 
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (const char * inPropertyName) const override ;
-  #endif
-
 //--------------------------------- Methods for Template String
   public: void appendCString (const char * inCString) ;
   public: uint32_t currentColumn (void) const ;
@@ -266,9 +279,9 @@ class GGS_string final : public AC_GALGAS_root {
 
 //--------------------------------- Initializers
   public: static GGS_string init_21_repeating_21_count (const class GGS_string & inOperand0,
-                                                        const class GGS_u_33__32_ & inOperand1,
-                                                        Compiler * inCompiler
+                                                        const class GGS_u_33__32_ & inOperand1
                                                         COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- GALGAS class functions
   public: static class GGS_string class_func_CppChar (const class GGS_char & inOperand0
                                                       COMMA_LOCATION_ARGS) ;
@@ -290,9 +303,6 @@ class GGS_string final : public AC_GALGAS_root {
   public: static class GGS_string class_func_homeDirectory (LOCATION_ARGS) ;
 
   public: static class GGS_string class_func_newWithStdIn (LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_retrieveAndResetTemplateString (Compiler * inCompiler
-                                                                             COMMA_LOCATION_ARGS) ;
 
   public: static class GGS_string class_func_separatorString (Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) ;
@@ -333,9 +343,9 @@ class GGS_string final : public AC_GALGAS_root {
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) const ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_string & inOperand) const ;
 
@@ -658,28 +668,20 @@ class GGS_string final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_string ;
 
 //--------------------------------------------------------------------------------------------------
 //  @u8 type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_u_38_ final : public AC_GALGAS_root {
+class GGS_u_38_ final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: uint8_t mU8 ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }
-  public: VIRTUAL_IN_DEBUG inline void drop (void) override { mIsValid = false ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
+  public: inline void drop (void) { mIsValid = false ; }
   public: inline uint8_t u8 (void) const { return mU8 ; }
 
 //--------------------------------- Default constructor
@@ -783,9 +785,9 @@ class GGS_u_38_ final : public AC_GALGAS_root {
                                       Compiler * inCompiler
                                       COMMA_LOCATION_ARGS) const ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_u_38_ & inOperand) const ;
 
@@ -837,28 +839,20 @@ class GGS_u_38_ final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_u_38_ ;
 
 //--------------------------------------------------------------------------------------------------
 //  @u16 type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_u_31__36_ final : public AC_GALGAS_root {
+class GGS_u_31__36_ final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: uint16_t mU16 ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }
-  public: VIRTUAL_IN_DEBUG inline void drop (void) override { mIsValid = false ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
+  public: inline void drop (void) { mIsValid = false ; }
   public: inline uint16_t u16 (void) const { return mU16 ; }
 
 //--------------------------------- Default constructor
@@ -962,9 +956,9 @@ class GGS_u_31__36_ final : public AC_GALGAS_root {
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) const ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_u_31__36_ & inOperand) const ;
 
@@ -972,6 +966,9 @@ class GGS_u_31__36_ final : public AC_GALGAS_root {
 
 //--------------------------------- Instance Methods
 //--------------------------------- Class Methods
+  public: static void class_method_setRandomSeed (class GGS_u_33__32_ constinArgument0
+                                                  COMMA_LOCATION_ARGS) ;
+
 
 //--------------------------------- Getters
   public: class GGS_bigint getter_bigint (LOCATION_ARGS) const ;
@@ -1016,42 +1013,46 @@ class GGS_u_31__36_ final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_u_31__36_ ;
 
 //--------------------------------------------------------------------------------------------------
 //   @bigint type
 //--------------------------------------------------------------------------------------------------
  
-class GGS_bigint final : public AC_GALGAS_root {
+class GGS_bigint final {
 //--------------------------------- Private properties
   private: bool mIsValid ;
   private: BigSigned mValue ;
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const override { return mIsValid ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
   public: inline BigSigned bigintValue (void) const { return mValue ; }
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_bigint (void) ;
 
-//--------------------------------- Constructor
+//--------------------------------- Constructors
   public: GGS_bigint (const BigSigned & inValue) ;
+  public: static GGS_bigint bigintFromU64 (const uint64_t inValue) ;
+  public: static GGS_bigint bigintFromS64 (const int64_t inValue) ;
+  public: static GGS_bigint bigintS64Min (void) ;
   public: GGS_bigint (const char * inDecimalString, Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Destructor
-  public: virtual ~ GGS_bigint (void) ;
+  public: ~ GGS_bigint (void) ;
 //-- Start of type generic part
 
 //--------------------------------- Initializers
+  public: static GGS_bigint init (LOCATION_ARGS) ;
+
+  public: static GGS_bigint init_21_bit (const class GGS_u_33__32_ & inOperand0
+                                         COMMA_LOCATION_ARGS) ;
+
+  public: static GGS_bigint init_21_predicateString (const class GGS_string & inOperand0,
+                                                     Compiler * inCompiler
+                                                     COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- GALGAS class functions
   public: static class GGS_bigint class_func_zero (LOCATION_ARGS) ;
 
@@ -1136,9 +1137,9 @@ class GGS_bigint final : public AC_GALGAS_root {
   public: GGS_bigint operator_unary_minus (Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) const ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_bigint & inOperand) const ;
 
@@ -1212,6 +1213,9 @@ class GGS_bigint final : public AC_GALGAS_root {
 
   public: class GGS_string getter_string (LOCATION_ARGS) const ;
 
+  public: class GGS_u_31__36_ getter_u_31__36_ (Compiler * inCompiler
+                                                COMMA_LOCATION_ARGS) const ;
+
   public: class GGS_u_33__32_ getter_u_33__32_ (Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) const ;
 
@@ -1229,15 +1233,7 @@ class GGS_bigint final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_bigint ;
 
 //--------------------------------------------------------------------------------------------------
 // @binaryset type
@@ -1247,14 +1243,14 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_bigint ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_binaryset final : public AC_GALGAS_root {
+class GGS_binaryset final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: BinaryDecisionDiagram mBDD ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }
-  public: VIRTUAL_IN_DEBUG inline void drop (void) override { mIsValid = false ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
+  public: inline void drop (void) { mIsValid = false ; }
   public: inline BinaryDecisionDiagram bddValue (void) const { return mBDD ; }
 
 //--------------------------------- Default constructor
@@ -1265,92 +1261,91 @@ class GGS_binaryset final : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_binaryset init (Compiler * inCompiler
-                                     COMMA_LOCATION_ARGS) ;
+  public: static GGS_binaryset init (LOCATION_ARGS) ;
+
+  public: static GGS_binaryset init_21_bit (const class GGS_u_33__32_ & inOperand0
+                                            COMMA_LOCATION_ARGS) ;
+
+  public: static GGS_binaryset init_21_predicateString (const class GGS_string & inOperand0,
+                                                        Compiler * inCompiler
+                                                        COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- GALGAS class functions
-  public: static class GGS_binaryset class_func_binarySetWithBit (const class GGS_u_33__32_ & inOperand0,
-                                                                  Compiler * inCompiler
-                                                                  COMMA_LOCATION_ARGS) ;
+  public: static class GGS_binaryset class_func_empty (LOCATION_ARGS) ;
 
-  public: static class GGS_binaryset class_func_binarySetWithEqualComparison (const class GGS_u_33__32_ & inOperand0,
-                                                                              const class GGS_u_33__32_ & inOperand1,
-                                                                              const class GGS_u_33__32_ & inOperand2,
-                                                                              Compiler * inCompiler
-                                                                              COMMA_LOCATION_ARGS) ;
+  public: static class GGS_binaryset class_func_full (LOCATION_ARGS) ;
 
-  public: static class GGS_binaryset class_func_binarySetWithEqualToConstant (const class GGS_u_33__32_ & inOperand0,
-                                                                              const class GGS_u_33__32_ & inOperand1,
-                                                                              const class GGS_u_36__34_ & inOperand2,
-                                                                              Compiler * inCompiler
-                                                                              COMMA_LOCATION_ARGS) ;
+  public: static class GGS_binaryset class_func_setFromEqualComparison (const class GGS_u_33__32_ & inOperand0,
+                                                                        const class GGS_u_33__32_ & inOperand1,
+                                                                        const class GGS_u_33__32_ & inOperand2,
+                                                                        Compiler * inCompiler
+                                                                        COMMA_LOCATION_ARGS) ;
 
-  public: static class GGS_binaryset class_func_binarySetWithGreaterOrEqualComparison (const class GGS_u_33__32_ & inOperand0,
-                                                                                       const class GGS_u_33__32_ & inOperand1,
-                                                                                       const class GGS_u_33__32_ & inOperand2,
-                                                                                       Compiler * inCompiler
-                                                                                       COMMA_LOCATION_ARGS) ;
+  public: static class GGS_binaryset class_func_setFromEqualToConstant (const class GGS_u_33__32_ & inOperand0,
+                                                                        const class GGS_u_33__32_ & inOperand1,
+                                                                        const class GGS_u_36__34_ & inOperand2,
+                                                                        Compiler * inCompiler
+                                                                        COMMA_LOCATION_ARGS) ;
 
-  public: static class GGS_binaryset class_func_binarySetWithGreaterOrEqualToConstant (const class GGS_u_33__32_ & inOperand0,
-                                                                                       const class GGS_u_33__32_ & inOperand1,
-                                                                                       const class GGS_u_36__34_ & inOperand2,
-                                                                                       Compiler * inCompiler
-                                                                                       COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_binaryset class_func_binarySetWithLowerOrEqualComparison (const class GGS_u_33__32_ & inOperand0,
-                                                                                     const class GGS_u_33__32_ & inOperand1,
-                                                                                     const class GGS_u_33__32_ & inOperand2,
-                                                                                     Compiler * inCompiler
-                                                                                     COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_binaryset class_func_binarySetWithLowerOrEqualToConstant (const class GGS_u_33__32_ & inOperand0,
-                                                                                     const class GGS_u_33__32_ & inOperand1,
-                                                                                     const class GGS_u_36__34_ & inOperand2,
-                                                                                     Compiler * inCompiler
-                                                                                     COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_binaryset class_func_binarySetWithNotEqualComparison (const class GGS_u_33__32_ & inOperand0,
+  public: static class GGS_binaryset class_func_setFromGreaterOrEqualComparison (const class GGS_u_33__32_ & inOperand0,
                                                                                  const class GGS_u_33__32_ & inOperand1,
                                                                                  const class GGS_u_33__32_ & inOperand2,
                                                                                  Compiler * inCompiler
                                                                                  COMMA_LOCATION_ARGS) ;
 
-  public: static class GGS_binaryset class_func_binarySetWithNotEqualToConstant (const class GGS_u_33__32_ & inOperand0,
+  public: static class GGS_binaryset class_func_setFromGreaterOrEqualToConstant (const class GGS_u_33__32_ & inOperand0,
                                                                                  const class GGS_u_33__32_ & inOperand1,
                                                                                  const class GGS_u_36__34_ & inOperand2,
                                                                                  Compiler * inCompiler
                                                                                  COMMA_LOCATION_ARGS) ;
 
-  public: static class GGS_binaryset class_func_binarySetWithPredicateString (const class GGS_string & inOperand0,
+  public: static class GGS_binaryset class_func_setFromLowerOrEqualComparison (const class GGS_u_33__32_ & inOperand0,
+                                                                               const class GGS_u_33__32_ & inOperand1,
+                                                                               const class GGS_u_33__32_ & inOperand2,
+                                                                               Compiler * inCompiler
+                                                                               COMMA_LOCATION_ARGS) ;
+
+  public: static class GGS_binaryset class_func_setFromLowerOrEqualToConstant (const class GGS_u_33__32_ & inOperand0,
+                                                                               const class GGS_u_33__32_ & inOperand1,
+                                                                               const class GGS_u_36__34_ & inOperand2,
+                                                                               Compiler * inCompiler
+                                                                               COMMA_LOCATION_ARGS) ;
+
+  public: static class GGS_binaryset class_func_setFromNotEqualComparison (const class GGS_u_33__32_ & inOperand0,
+                                                                           const class GGS_u_33__32_ & inOperand1,
+                                                                           const class GGS_u_33__32_ & inOperand2,
+                                                                           Compiler * inCompiler
+                                                                           COMMA_LOCATION_ARGS) ;
+
+  public: static class GGS_binaryset class_func_setFromNotEqualToConstant (const class GGS_u_33__32_ & inOperand0,
+                                                                           const class GGS_u_33__32_ & inOperand1,
+                                                                           const class GGS_u_36__34_ & inOperand2,
+                                                                           Compiler * inCompiler
+                                                                           COMMA_LOCATION_ARGS) ;
+
+  public: static class GGS_binaryset class_func_setFromStrictGreaterComparison (const class GGS_u_33__32_ & inOperand0,
+                                                                                const class GGS_u_33__32_ & inOperand1,
+                                                                                const class GGS_u_33__32_ & inOperand2,
+                                                                                Compiler * inCompiler
+                                                                                COMMA_LOCATION_ARGS) ;
+
+  public: static class GGS_binaryset class_func_setFromStrictGreaterThanConstant (const class GGS_u_33__32_ & inOperand0,
+                                                                                  const class GGS_u_33__32_ & inOperand1,
+                                                                                  const class GGS_u_36__34_ & inOperand2,
+                                                                                  Compiler * inCompiler
+                                                                                  COMMA_LOCATION_ARGS) ;
+
+  public: static class GGS_binaryset class_func_setFromStrictLowerComparison (const class GGS_u_33__32_ & inOperand0,
+                                                                              const class GGS_u_33__32_ & inOperand1,
+                                                                              const class GGS_u_33__32_ & inOperand2,
                                                                               Compiler * inCompiler
                                                                               COMMA_LOCATION_ARGS) ;
 
-  public: static class GGS_binaryset class_func_binarySetWithStrictGreaterComparison (const class GGS_u_33__32_ & inOperand0,
-                                                                                      const class GGS_u_33__32_ & inOperand1,
-                                                                                      const class GGS_u_33__32_ & inOperand2,
-                                                                                      Compiler * inCompiler
-                                                                                      COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_binaryset class_func_binarySetWithStrictGreaterThanConstant (const class GGS_u_33__32_ & inOperand0,
-                                                                                        const class GGS_u_33__32_ & inOperand1,
-                                                                                        const class GGS_u_36__34_ & inOperand2,
-                                                                                        Compiler * inCompiler
-                                                                                        COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_binaryset class_func_binarySetWithStrictLowerComparison (const class GGS_u_33__32_ & inOperand0,
-                                                                                    const class GGS_u_33__32_ & inOperand1,
-                                                                                    const class GGS_u_33__32_ & inOperand2,
-                                                                                    Compiler * inCompiler
-                                                                                    COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_binaryset class_func_binarySetWithStrictLowerThanConstant (const class GGS_u_33__32_ & inOperand0,
-                                                                                      const class GGS_u_33__32_ & inOperand1,
-                                                                                      const class GGS_u_36__34_ & inOperand2,
-                                                                                      Compiler * inCompiler
-                                                                                      COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_binaryset class_func_emptyBinarySet (LOCATION_ARGS) ;
-
-  public: static class GGS_binaryset class_func_fullBinarySet (LOCATION_ARGS) ;
+  public: static class GGS_binaryset class_func_setFromStrictLowerThanConstant (const class GGS_u_33__32_ & inOperand0,
+                                                                                const class GGS_u_33__32_ & inOperand1,
+                                                                                const class GGS_u_36__34_ & inOperand2,
+                                                                                Compiler * inCompiler
+                                                                                COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- << and >> shift operators
   public: GGS_binaryset left_shift_operation (const class GGS_u_33__32_ inShiftOperand,
@@ -1384,9 +1379,9 @@ class GGS_binaryset final : public AC_GALGAS_root {
 //--------------------------------- ~ operator
   public: GGS_binaryset operator_tilde (LOCATION_ARGS) const ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_binaryset & inOperand) const ;
 
@@ -1545,15 +1540,7 @@ class GGS_binaryset final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_binaryset ;
 
 //--------------------------------------------------------------------------------------------------
 //  @bool type
@@ -1563,19 +1550,19 @@ enum class GalgasBool {boolNotValid, boolFalse, boolTrue} ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_bool final : public AC_GALGAS_root {
+class GGS_bool final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: bool mBoolValue ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
   public: inline bool isValidAndTrue (void) const { return mIsValid && mBoolValue ; }
   public: inline bool boolValue (void) const { return mBoolValue ; }
   public: GalgasBool boolEnum (void) const ;
 
 //--------------------------------- Drop
-  public: VIRTUAL_IN_DEBUG inline void drop (void) override { mIsValid = false ; }
+  public: inline void drop (void) { mIsValid = false ; }
 
 //--------------------------------- Default constructor
   public: GGS_bool (void) ;
@@ -1605,9 +1592,9 @@ class GGS_bool final : public AC_GALGAS_root {
 //--------------------------------- not operator
   public: GGS_bool operator_not (LOCATION_ARGS) const ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_bool & inOperand) const ;
 
@@ -1619,13 +1606,11 @@ class GGS_bool final : public AC_GALGAS_root {
 //--------------------------------- Getters
   public: class GGS_bigint getter_bigint (LOCATION_ARGS) const ;
 
-  public: class GGS_string getter_cString (LOCATION_ARGS) const ;
-
-  public: class GGS_string getter_ocString (LOCATION_ARGS) const ;
-
   public: class GGS_s_33__32_ getter_s_33__32_ (LOCATION_ARGS) const ;
 
   public: class GGS_s_36__34_ getter_s_36__34_ (LOCATION_ARGS) const ;
+
+  public: class GGS_string getter_string (LOCATION_ARGS) const ;
 
   public: class GGS_u_33__32_ getter_u_33__32_ (LOCATION_ARGS) const ;
 
@@ -1637,28 +1622,20 @@ class GGS_bool final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_bool ;
 
 //--------------------------------------------------------------------------------------------------
 //   @char type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_char final : public AC_GALGAS_root {
+class GGS_char final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: utf32 mCharValue ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }
-  public: VIRTUAL_IN_DEBUG inline void drop (void) override { mIsValid = false ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
+  public: inline void drop (void) { mIsValid = false ; }
   public: inline utf32 charValue (void) const { return mCharValue ; }
 
 //--------------------------------- Default constructor
@@ -1674,15 +1651,12 @@ class GGS_char final : public AC_GALGAS_root {
 
   public: static class GGS_char class_func_replacementCharacter (LOCATION_ARGS) ;
 
-  public: static class GGS_char class_func_unicodeCharacterFromRawKeyboard (Compiler * inCompiler
-                                                                            COMMA_LOCATION_ARGS) ;
-
   public: static class GGS_char class_func_unicodeCharacterWithUnsigned (const class GGS_u_33__32_ & inOperand0
                                                                          COMMA_LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_char & inOperand) const ;
 
@@ -1740,15 +1714,7 @@ class GGS_char final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_char ;
 
 //--------------------------------------------------------------------------------------------------
 //   Phase 1: @data enumerator
@@ -1799,7 +1765,7 @@ class DownEnumerator_data final {
 //   @data type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_data final : public AC_GALGAS_root {
+class GGS_data final {
 
 //--------------------------------- Friends
   friend class UpEnumerator_data ;
@@ -1810,8 +1776,8 @@ class GGS_data final : public AC_GALGAS_root {
   private: U8Data mData ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }
-  public: VIRTUAL_IN_DEBUG inline void drop (void) override { mIsValid = false ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
+  public: inline void drop (void) { mIsValid = false ; }
   public: inline U8Data dataValue (void) const { return mData ; }
 
 //--------------------------------- Default constructor
@@ -1822,18 +1788,15 @@ class GGS_data final : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_data init (Compiler * inCompiler
-                                COMMA_LOCATION_ARGS) ;
-//--------------------------------- GALGAS class functions
-  public: static class GGS_data class_func_dataWithContentsOfFile (const class GGS_string & inOperand0,
-                                                                   Compiler * inCompiler
-                                                                   COMMA_LOCATION_ARGS) ;
+  public: static GGS_data init (LOCATION_ARGS) ;
 
-  public: static class GGS_data class_func_emptyData (LOCATION_ARGS) ;
+  public: static GGS_data init_21_contentsAtPath (const class GGS_string & inOperand0,
+                                                  Compiler * inCompiler
+                                                  COMMA_LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_data & inOperand) const ;
 
@@ -1890,28 +1853,20 @@ class GGS_data final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_data ;
 
 //--------------------------------------------------------------------------------------------------
 //  @f64 type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_f_36__34_ final : public AC_GALGAS_root {
+class GGS_f_36__34_ final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: double mF64 ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }
-  public: VIRTUAL_IN_DEBUG inline void drop (void) override { mIsValid = false ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
+  public: inline void drop (void) { mIsValid = false ; }
   public: inline double f64 (void) const { return mF64 ; }
 
 //--------------------------------- Default constructor
@@ -1980,9 +1935,9 @@ class GGS_f_36__34_ final : public AC_GALGAS_root {
   public: GGS_f_36__34_ operator_unary_minus (Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) const ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_f_36__34_ & inOperand) const ;
 
@@ -2044,28 +1999,20 @@ class GGS_f_36__34_ final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_f_36__34_ ;
 
 //--------------------------------------------------------------------------------------------------
 //   filewrapper GGS_filewrapper
 //--------------------------------------------------------------------------------------------------
 
-class GGS_filewrapper final : public AC_GALGAS_root {
+class GGS_filewrapper final {
 //--------------------------------- Private data members
   private: const DirectoryWrapper * mRootDirectoryPtr ;
   private: String mCurrentDirectory ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return nullptr != mRootDirectoryPtr ; }
-  public: VIRTUAL_IN_DEBUG inline void drop (void) override { mRootDirectoryPtr = nullptr ; }
+  public: inline bool isValid (void) const { return nullptr != mRootDirectoryPtr ; }
+  public: inline void drop (void) { mRootDirectoryPtr = nullptr ; }
 
 //--------------------------------- Default constructor
   public: GGS_filewrapper (void) ;
@@ -2079,9 +2026,6 @@ class GGS_filewrapper final : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
 
 //--------------------------------- Setters
   public: void setter_setCurrentDirectory (class GGS_string constinArgument0,
@@ -2142,15 +2086,7 @@ class GGS_filewrapper final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_filewrapper ;
 
 //--------------------------------------------------------------------------------------------------
 //   @location type
@@ -2161,14 +2097,14 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_filewrapper ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_location : public AC_GALGAS_root {
+class GGS_location {
 //--------------------------------- Private properties
   private: class InternalLocation * mInternalLocation ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG bool isValidAndNotNowhere (void) const ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: bool isValidAndNotNowhere (void) const ;
+  public: void drop (void) ;
   public: LocationInSource startLocation (void) const ;
   public: LocationInSource endLocation (void) const ;
   public: SourceTextInString sourceText (void) const ;
@@ -2202,9 +2138,9 @@ class GGS_location : public AC_GALGAS_root {
   public: static class GGS_location class_func_separator (Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_location & inOperand) const ;
 
@@ -2259,28 +2195,20 @@ class GGS_location : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_location ;
 
 //--------------------------------------------------------------------------------------------------
 //   @s32 type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_s_33__32_ final : public AC_GALGAS_root {
+class GGS_s_33__32_ final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: int32_t mS32 ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }
-  public: VIRTUAL_IN_DEBUG inline void drop (void) override { mIsValid = false ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
+  public: inline void drop (void) { mIsValid = false ; }
   public: inline int32_t s32 (void) const { return mS32 ; }
 
 //--------------------------------- Default constructor
@@ -2392,9 +2320,9 @@ class GGS_s_33__32_ final : public AC_GALGAS_root {
 //--------------------------------- prefix &- operator
   public: GGS_s_33__32_ operator_unary_minus_no_ovf (void) const ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_s_33__32_ & inOperand) const ;
 
@@ -2445,28 +2373,20 @@ class GGS_s_33__32_ final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_s_33__32_ ;
 
 //--------------------------------------------------------------------------------------------------
 //   @s64 type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_s_36__34_ final : public AC_GALGAS_root {
+class GGS_s_36__34_ final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: int64_t mS64 ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }
-  public: VIRTUAL_IN_DEBUG inline void drop (void) override { mIsValid = false ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
+  public: inline void drop (void) { mIsValid = false ; }
   public: inline int64_t s64 (void) const { return mS64 ; }
 
 //--------------------------------- Default constructor
@@ -2578,9 +2498,9 @@ class GGS_s_36__34_ final : public AC_GALGAS_root {
 //--------------------------------- prefix &- operator
   public: GGS_s_36__34_ operator_unary_minus_no_ovf (void) const ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_s_36__34_ & inOperand) const ;
 
@@ -2632,28 +2552,20 @@ class GGS_s_36__34_ final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_s_36__34_ ;
 
 //--------------------------------------------------------------------------------------------------
 //   @u32 type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_u_33__32_ final : public AC_GALGAS_root {
+class GGS_u_33__32_ final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: uint32_t mU32 ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }
-  public: VIRTUAL_IN_DEBUG inline void drop (void) override { mIsValid = false ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
+  public: inline void drop (void) { mIsValid = false ; }
   public: inline uint32_t u32 (void) const { return mU32 ; }
   public: inline void increment (void) { mU32 += 1 ; }
 
@@ -2765,9 +2677,9 @@ class GGS_u_33__32_ final : public AC_GALGAS_root {
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) const ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_u_33__32_ & inOperand) const ;
 
@@ -2829,15 +2741,7 @@ class GGS_u_33__32_ final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_u_33__32_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @stringset
@@ -2937,7 +2841,6 @@ class SharedStringMap final {
   public: String rootNodeKey (void) const ;
 
   public: GenericArray <String> sortedKeyArray (void) const ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -2989,45 +2892,37 @@ class DownEnumerator_stringset final {
 //   @stringset type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_stringset final : public AC_GALGAS_root {
+class GGS_stringset final {
 //--------------------------------- Private data members
   private: SharedStringMap mSharedMap ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mSharedMap.isValid () ; }
-  public: VIRTUAL_IN_DEBUG void drop (void) override { mSharedMap.drop () ; }
+  public: inline bool isValid (void) const { return mSharedMap.isValid () ; }
+  public: void drop (void) { mSharedMap.drop () ; }
 
 //--------------------------------- Default constructor
   public: GGS_stringset (void) ;
 
-//--------------------------------- Virtual constructor
-  public: virtual ~ GGS_stringset (void) = default ;
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_stringset init (Compiler * inCompiler
-                                     COMMA_LOCATION_ARGS) ;
-  public: static GGS_stringset init_21_lstringArray (const class GGS__5B_lstring_5D_ & inOperand0,
-                                                     Compiler * inCompiler
-                                                     COMMA_LOCATION_ARGS) ;
-  public: static GGS_stringset init_21_stringArray (const class GGS__5B_string_5D_ & inOperand0,
-                                                    Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) ;
-//--------------------------------- GALGAS class functions
-  public: static class GGS_stringset class_func_emptySet (LOCATION_ARGS) ;
-
-  public: static class GGS_stringset class_func_setWithLStringArray (const class GGS__5B_lstring_5D_ & inOperand0
-                                                                     COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_stringset class_func_setWithString (const class GGS_string & inOperand0
-                                                               COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_stringset class_func_setWithStringArray (const class GGS__5B_string_5D_ & inOperand0
-                                                                    COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Handle copy
   public: GGS_stringset (const GGS_stringset & inSource) ;
   public: GGS_stringset & operator = (const GGS_stringset & inSource) ;
+
+//--------------------------------- Virtual constructor
+  public: ~ GGS_stringset (void) = default ;
+
+//--------------------------------- Friends
+  friend class DownEnumerator_stringset ;
+  friend class UpEnumerator_stringset ;
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_stringset init (LOCATION_ARGS) ;
+
+  public: static GGS_stringset init_21_array (const class GGS__5B_string_5D_ & inOperand0
+                                              COMMA_LOCATION_ARGS) ;
+
+  public: static GGS_stringset init_21_string (const class GGS_string & inOperand0
+                                               COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS_stringset inOperand,
@@ -3050,9 +2945,9 @@ class GGS_stringset final : public AC_GALGAS_root {
                                             Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) const ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_stringset & inOperand) const ;
 
@@ -3085,45 +2980,34 @@ class GGS_stringset final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator_stringset ;
-  friend class DownEnumerator_stringset ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_stringset ;
 
 //--------------------------------------------------------------------------------------------------
 //   @timer type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_timer final : public AC_GALGAS_root {
+class GGS_timer final {
 //--------------------------------- Private properties
   private: bool mIsValid ;
   private: Timer mTimer ;
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const override { return mIsValid ; }
-  public: VIRTUAL_IN_DEBUG void drop (void) override { mIsValid = false ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
+  public: void drop (void) { mIsValid = false ; }
 
 //--------------------------------- Default constructor
   public: GGS_timer (void) ;
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_timer init (Compiler * inCompiler
-                                 COMMA_LOCATION_ARGS) ;
+  public: static GGS_timer init (LOCATION_ARGS) ;
+
 //--------------------------------- GALGAS class functions
   public: static class GGS_timer class_func_start (LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 
 //--------------------------------- Setters
   public: void setter_resume (LOCATION_ARGS) ;
@@ -3147,15 +3031,7 @@ class GGS_timer final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_timer ;
 
 //--------------------------------------------------------------------------------------------------
 // @application package
@@ -3214,7 +3090,6 @@ class DownEnumerator__5B_u_36__34__5D_ final {
 
 //--- Current element access
   public: class GGS_u_36__34_ current (LOCATION_ARGS) const ;
-  public: class GGS_u_36__34_ current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_u_36__34_> mSharedArray ;
@@ -3243,7 +3118,6 @@ class UpEnumerator__5B_u_36__34__5D_ final {
 
 //--- Current element access
   public: class GGS_u_36__34_ current (LOCATION_ARGS) const ;
-  public: class GGS_u_36__34_ current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_u_36__34_> mSharedArray ;
@@ -3252,7 +3126,7 @@ class UpEnumerator__5B_u_36__34__5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_u_36__34__5D_ final : public AC_GALGAS_root {
+class GGS__5B_u_36__34__5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_u_36__34_> mSharedArray ;
   private: bool mIsValid ;
@@ -3264,23 +3138,24 @@ class GGS__5B_u_36__34__5D_ final : public AC_GALGAS_root {
   public: GGS__5B_u_36__34__5D_ (const GGS__5B_u_36__34__5D_ & inSource) ;
   public: GGS__5B_u_36__34__5D_ & operator = (const GGS__5B_u_36__34__5D_ & inSource) ;
 
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_u_36__34__5D_ ;
+ friend class DownEnumerator__5B_u_36__34__5D_ ;
+
 //--------------------------------- Direct access
   public: void removeAll (void) ;
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS__5B_u_36__34__5D_ init (Compiler * inCompiler
-                                             COMMA_LOCATION_ARGS) ;
+  public: static GGS__5B_u_36__34__5D_ init (LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_u_36__34__5D_ inOperand,
                                     Compiler * inCompiler
@@ -3293,6 +3168,9 @@ class GGS__5B_u_36__34__5D_ final : public AC_GALGAS_root {
   public: GGS__5B_u_36__34__5D_ add_operation (const GGS__5B_u_36__34__5D_ & inOperand,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -3362,18 +3240,7 @@ class GGS__5B_u_36__34__5D_ final : public AC_GALGAS_root {
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_u_36__34__5D_ ;
-  friend class DownEnumerator__5B_u_36__34__5D_ ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_u_36__34__5D_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [stringString] array
@@ -3396,7 +3263,6 @@ class DownEnumerator__5B_stringString_5D_ final {
 
 //--- Current element access
   public: class GGS_stringString current (LOCATION_ARGS) const ;
-  public: class GGS_stringString current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_stringString> mSharedArray ;
@@ -3425,7 +3291,6 @@ class UpEnumerator__5B_stringString_5D_ final {
 
 //--- Current element access
   public: class GGS_stringString current (LOCATION_ARGS) const ;
-  public: class GGS_stringString current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_stringString> mSharedArray ;
@@ -3434,7 +3299,7 @@ class UpEnumerator__5B_stringString_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_stringString_5D_ final : public AC_GALGAS_root {
+class GGS__5B_stringString_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_stringString> mSharedArray ;
   private: bool mIsValid ;
@@ -3446,23 +3311,24 @@ class GGS__5B_stringString_5D_ final : public AC_GALGAS_root {
   public: GGS__5B_stringString_5D_ (const GGS__5B_stringString_5D_ & inSource) ;
   public: GGS__5B_stringString_5D_ & operator = (const GGS__5B_stringString_5D_ & inSource) ;
 
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_stringString_5D_ ;
+ friend class DownEnumerator__5B_stringString_5D_ ;
+
 //--------------------------------- Direct access
   public: void removeAll (void) ;
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS__5B_stringString_5D_ init (Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) ;
+  public: static GGS__5B_stringString_5D_ init (LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_stringString_5D_ inOperand,
                                     Compiler * inCompiler
@@ -3475,6 +3341,9 @@ class GGS__5B_stringString_5D_ final : public AC_GALGAS_root {
   public: GGS__5B_stringString_5D_ add_operation (const GGS__5B_stringString_5D_ & inOperand,
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) const ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -3544,18 +3413,7 @@ class GGS__5B_stringString_5D_ final : public AC_GALGAS_root {
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_stringString_5D_ ;
-  friend class DownEnumerator__5B_stringString_5D_ ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_stringString_5D_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [string] array
@@ -3578,7 +3436,6 @@ class DownEnumerator__5B_string_5D_ final {
 
 //--- Current element access
   public: class GGS_string current (LOCATION_ARGS) const ;
-  public: class GGS_string current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_string> mSharedArray ;
@@ -3607,7 +3464,6 @@ class UpEnumerator__5B_string_5D_ final {
 
 //--- Current element access
   public: class GGS_string current (LOCATION_ARGS) const ;
-  public: class GGS_string current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_string> mSharedArray ;
@@ -3616,7 +3472,7 @@ class UpEnumerator__5B_string_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_string_5D_ final : public AC_GALGAS_root {
+class GGS__5B_string_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_string> mSharedArray ;
   private: bool mIsValid ;
@@ -3628,23 +3484,24 @@ class GGS__5B_string_5D_ final : public AC_GALGAS_root {
   public: GGS__5B_string_5D_ (const GGS__5B_string_5D_ & inSource) ;
   public: GGS__5B_string_5D_ & operator = (const GGS__5B_string_5D_ & inSource) ;
 
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_string_5D_ ;
+ friend class DownEnumerator__5B_string_5D_ ;
+
 //--------------------------------- Direct access
   public: void removeAll (void) ;
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS__5B_string_5D_ init (Compiler * inCompiler
-                                          COMMA_LOCATION_ARGS) ;
+  public: static GGS__5B_string_5D_ init (LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_string_5D_ inOperand,
                                     Compiler * inCompiler
@@ -3657,6 +3514,9 @@ class GGS__5B_string_5D_ final : public AC_GALGAS_root {
   public: GGS__5B_string_5D_ add_operation (const GGS__5B_string_5D_ & inOperand,
                                             Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) const ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -3726,24 +3586,13 @@ class GGS__5B_string_5D_ final : public AC_GALGAS_root {
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_string_5D_ ;
-  friend class DownEnumerator__5B_string_5D_ ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_string_5D_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lstring struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lstring final : public AC_GALGAS_root {
+class GGS_lstring final {
 //--------------------------------- Properties
   public: GGS_string mProperty_string ;
   public: inline GGS_string readProperty_string (void) const {
@@ -3756,8 +3605,8 @@ class GGS_lstring final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_lstring (void) ;
@@ -3791,9 +3640,10 @@ class GGS_lstring final : public AC_GALGAS_root {
                                            const class GGS_location & inOperand1,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_lstring & inOperand) const ;
 
@@ -3809,15 +3659,7 @@ class GGS_lstring final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lstring ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [lstring] array
@@ -3840,7 +3682,6 @@ class DownEnumerator__5B_lstring_5D_ final {
 
 //--- Current element access
   public: class GGS_lstring current (LOCATION_ARGS) const ;
-  public: class GGS_lstring current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_lstring> mSharedArray ;
@@ -3869,7 +3710,6 @@ class UpEnumerator__5B_lstring_5D_ final {
 
 //--- Current element access
   public: class GGS_lstring current (LOCATION_ARGS) const ;
-  public: class GGS_lstring current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_lstring> mSharedArray ;
@@ -3878,7 +3718,7 @@ class UpEnumerator__5B_lstring_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_lstring_5D_ final : public AC_GALGAS_root {
+class GGS__5B_lstring_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_lstring> mSharedArray ;
   private: bool mIsValid ;
@@ -3890,23 +3730,24 @@ class GGS__5B_lstring_5D_ final : public AC_GALGAS_root {
   public: GGS__5B_lstring_5D_ (const GGS__5B_lstring_5D_ & inSource) ;
   public: GGS__5B_lstring_5D_ & operator = (const GGS__5B_lstring_5D_ & inSource) ;
 
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_lstring_5D_ ;
+ friend class DownEnumerator__5B_lstring_5D_ ;
+
 //--------------------------------- Direct access
   public: void removeAll (void) ;
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS__5B_lstring_5D_ init (Compiler * inCompiler
-                                           COMMA_LOCATION_ARGS) ;
+  public: static GGS__5B_lstring_5D_ init (LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_lstring_5D_ inOperand,
                                     Compiler * inCompiler
@@ -3919,6 +3760,9 @@ class GGS__5B_lstring_5D_ final : public AC_GALGAS_root {
   public: GGS__5B_lstring_5D_ add_operation (const GGS__5B_lstring_5D_ & inOperand,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -3988,18 +3832,7 @@ class GGS__5B_lstring_5D_ final : public AC_GALGAS_root {
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_lstring_5D_ ;
-  friend class DownEnumerator__5B_lstring_5D_ ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_lstring_5D_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [u32] array
@@ -4022,7 +3855,6 @@ class DownEnumerator__5B_u_33__32__5D_ final {
 
 //--- Current element access
   public: class GGS_u_33__32_ current (LOCATION_ARGS) const ;
-  public: class GGS_u_33__32_ current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_u_33__32_> mSharedArray ;
@@ -4051,7 +3883,6 @@ class UpEnumerator__5B_u_33__32__5D_ final {
 
 //--- Current element access
   public: class GGS_u_33__32_ current (LOCATION_ARGS) const ;
-  public: class GGS_u_33__32_ current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_u_33__32_> mSharedArray ;
@@ -4060,7 +3891,7 @@ class UpEnumerator__5B_u_33__32__5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_u_33__32__5D_ final : public AC_GALGAS_root {
+class GGS__5B_u_33__32__5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_u_33__32_> mSharedArray ;
   private: bool mIsValid ;
@@ -4072,23 +3903,24 @@ class GGS__5B_u_33__32__5D_ final : public AC_GALGAS_root {
   public: GGS__5B_u_33__32__5D_ (const GGS__5B_u_33__32__5D_ & inSource) ;
   public: GGS__5B_u_33__32__5D_ & operator = (const GGS__5B_u_33__32__5D_ & inSource) ;
 
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_u_33__32__5D_ ;
+ friend class DownEnumerator__5B_u_33__32__5D_ ;
+
 //--------------------------------- Direct access
   public: void removeAll (void) ;
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS__5B_u_33__32__5D_ init (Compiler * inCompiler
-                                             COMMA_LOCATION_ARGS) ;
+  public: static GGS__5B_u_33__32__5D_ init (LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_u_33__32__5D_ inOperand,
                                     Compiler * inCompiler
@@ -4101,6 +3933,9 @@ class GGS__5B_u_33__32__5D_ final : public AC_GALGAS_root {
   public: GGS__5B_u_33__32__5D_ add_operation (const GGS__5B_u_33__32__5D_ & inOperand,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -4170,24 +4005,13 @@ class GGS__5B_u_33__32__5D_ final : public AC_GALGAS_root {
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_u_33__32__5D_ ;
-  friend class DownEnumerator__5B_u_33__32__5D_ ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_u_33__32__5D_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lbool struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lbool final : public AC_GALGAS_root {
+class GGS_lbool final {
 //--------------------------------- Properties
   public: GGS_bool mProperty_bool ;
   public: inline GGS_bool readProperty_bool (void) const {
@@ -4200,8 +4024,8 @@ class GGS_lbool final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_lbool (void) ;
@@ -4235,9 +4059,10 @@ class GGS_lbool final : public AC_GALGAS_root {
                                          const class GGS_location & inOperand1,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_lbool & inOperand) const ;
 
@@ -4253,21 +4078,13 @@ class GGS_lbool final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lbool ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lbigint struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lbigint final : public AC_GALGAS_root {
+class GGS_lbigint final {
 //--------------------------------- Properties
   public: GGS_bigint mProperty_bigint ;
   public: inline GGS_bigint readProperty_bigint (void) const {
@@ -4280,8 +4097,8 @@ class GGS_lbigint final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_lbigint (void) ;
@@ -4315,9 +4132,10 @@ class GGS_lbigint final : public AC_GALGAS_root {
                                            const class GGS_location & inOperand1,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_lbigint & inOperand) const ;
 
@@ -4333,21 +4151,13 @@ class GGS_lbigint final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lbigint ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lchar struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lchar final : public AC_GALGAS_root {
+class GGS_lchar final {
 //--------------------------------- Properties
   public: GGS_char mProperty_char ;
   public: inline GGS_char readProperty_char (void) const {
@@ -4360,8 +4170,8 @@ class GGS_lchar final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_lchar (void) ;
@@ -4395,9 +4205,10 @@ class GGS_lchar final : public AC_GALGAS_root {
                                          const class GGS_location & inOperand1,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_lchar & inOperand) const ;
 
@@ -4413,21 +4224,13 @@ class GGS_lchar final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lchar ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lf64 struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lf_36__34_ final : public AC_GALGAS_root {
+class GGS_lf_36__34_ final {
 //--------------------------------- Properties
   public: GGS_f_36__34_ mProperty_f_36__34_ ;
   public: inline GGS_f_36__34_ readProperty_f_36__34_ (void) const {
@@ -4440,8 +4243,8 @@ class GGS_lf_36__34_ final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_lf_36__34_ (void) ;
@@ -4475,9 +4278,10 @@ class GGS_lf_36__34_ final : public AC_GALGAS_root {
                                               const class GGS_location & inOperand1,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_lf_36__34_ & inOperand) const ;
 
@@ -4493,21 +4297,13 @@ class GGS_lf_36__34_ final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lf_36__34_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @ls32 struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_ls_33__32_ final : public AC_GALGAS_root {
+class GGS_ls_33__32_ final {
 //--------------------------------- Properties
   public: GGS_s_33__32_ mProperty_s_33__32_ ;
   public: inline GGS_s_33__32_ readProperty_s_33__32_ (void) const {
@@ -4520,8 +4316,8 @@ class GGS_ls_33__32_ final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_ls_33__32_ (void) ;
@@ -4555,9 +4351,10 @@ class GGS_ls_33__32_ final : public AC_GALGAS_root {
                                               const class GGS_location & inOperand1,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_ls_33__32_ & inOperand) const ;
 
@@ -4573,21 +4370,13 @@ class GGS_ls_33__32_ final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ls_33__32_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @ls64 struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_ls_36__34_ final : public AC_GALGAS_root {
+class GGS_ls_36__34_ final {
 //--------------------------------- Properties
   public: GGS_s_36__34_ mProperty_s_36__34_ ;
   public: inline GGS_s_36__34_ readProperty_s_36__34_ (void) const {
@@ -4600,8 +4389,8 @@ class GGS_ls_36__34_ final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_ls_36__34_ (void) ;
@@ -4635,9 +4424,10 @@ class GGS_ls_36__34_ final : public AC_GALGAS_root {
                                               const class GGS_location & inOperand1,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_ls_36__34_ & inOperand) const ;
 
@@ -4653,21 +4443,13 @@ class GGS_ls_36__34_ final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ls_36__34_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lu32 struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lu_33__32_ final : public AC_GALGAS_root {
+class GGS_lu_33__32_ final {
 //--------------------------------- Properties
   public: GGS_u_33__32_ mProperty_u_33__32_ ;
   public: inline GGS_u_33__32_ readProperty_u_33__32_ (void) const {
@@ -4680,8 +4462,8 @@ class GGS_lu_33__32_ final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_lu_33__32_ (void) ;
@@ -4715,9 +4497,10 @@ class GGS_lu_33__32_ final : public AC_GALGAS_root {
                                               const class GGS_location & inOperand1,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_lu_33__32_ & inOperand) const ;
 
@@ -4733,21 +4516,13 @@ class GGS_lu_33__32_ final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lu_33__32_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lu64 struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lu_36__34_ final : public AC_GALGAS_root {
+class GGS_lu_36__34_ final {
 //--------------------------------- Properties
   public: GGS_u_36__34_ mProperty_u_36__34_ ;
   public: inline GGS_u_36__34_ readProperty_u_36__34_ (void) const {
@@ -4760,8 +4535,8 @@ class GGS_lu_36__34_ final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_lu_36__34_ (void) ;
@@ -4795,9 +4570,10 @@ class GGS_lu_36__34_ final : public AC_GALGAS_root {
                                               const class GGS_location & inOperand1,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_lu_36__34_ & inOperand) const ;
 
@@ -4813,21 +4589,13 @@ class GGS_lu_36__34_ final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lu_36__34_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @range struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_range final : public AC_GALGAS_root {
+class GGS_range final {
 //--------------------------------- Properties
   public: GGS_u_33__32_ mProperty_start ;
   public: inline GGS_u_33__32_ readProperty_start (void) const {
@@ -4840,8 +4608,8 @@ class GGS_range final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_range (void) ;
@@ -4875,9 +4643,10 @@ class GGS_range final : public AC_GALGAS_root {
                                          const class GGS_u_33__32_ & inOperand1,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_range & inOperand) const ;
 
@@ -4893,15 +4662,7 @@ class GGS_range final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_range ;
 
 //--------------------------------------------------------------------------------------------------
 //                               Bool options
@@ -5035,7 +4796,7 @@ class GGS_buildOptionInvocationString  {
 // Phase 1: bigint? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_bigint_3F_ : public AC_GALGAS_root {
+class GGS_bigint_3F_ {
 //--------------------------------- Private property
   private: GGS_bigint mValue ;
   private: OptionalState mState ;
@@ -5067,16 +4828,16 @@ class GGS_bigint_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_bigint_3F_ & inOperand) const ;
 
@@ -5092,21 +4853,13 @@ class GGS_bigint_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_bigint_3F_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @stringString struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_stringString final : public AC_GALGAS_root {
+class GGS_stringString final {
 //--------------------------------- Properties
   public: GGS_string mProperty_left ;
   public: inline GGS_string readProperty_left (void) const {
@@ -5119,8 +4872,8 @@ class GGS_stringString final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_stringString (void) ;
@@ -5154,9 +4907,10 @@ class GGS_stringString final : public AC_GALGAS_root {
                                                 const class GGS_string & inOperand1,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_stringString & inOperand) const ;
 
@@ -5172,15 +4926,7 @@ class GGS_stringString final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_stringString ;
 
 //--- START OF USER ZONE 2
 

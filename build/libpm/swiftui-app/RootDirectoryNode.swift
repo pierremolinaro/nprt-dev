@@ -10,7 +10,7 @@ import SwiftUI
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  var mProjectURL : URL
+  var mProjectURL : URL?
   var mChildren : [SourceFileNode]
   var mSelectedFileNodeID : SourceFileNodeID? = nil
   private var mStream : FSEventStreamRef? = nil
@@ -19,7 +19,7 @@ import SwiftUI
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  init (url inURL : URL,
+  init (url inURL : URL?,
         issues inIssues : [CompilationIssue]) {
     self.mProjectURL = inURL
     self.mChildren = []
@@ -39,9 +39,10 @@ import SwiftUI
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   fileprivate func loadChildren () {
+    guard let projectURL = self.mProjectURL else { return }
     let fm = FileManager ()
     if let contents = try? fm.contentsOfDirectory (
-        at: self.mProjectURL,
+        at: projectURL,
         includingPropertiesForKeys: nil,
         options: [.skipsHiddenFiles]
       ) {
@@ -90,8 +91,9 @@ import SwiftUI
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   private func startMonitoring () {
+    guard let projectURL = self.mProjectURL else { return }
   //--- Use an FSEvent for tracking Canari System Library changes
-    let pathsToWatch : [String] = [self.mProjectURL.path]
+    let pathsToWatch : [String] = [projectURL.path]
   //--- Latency
     let latency : CFTimeInterval = 0.25 // Latency in seconds
     var context = FSEventStreamContext ()
@@ -169,12 +171,11 @@ import SwiftUI
     }else if let fileURL = self.fileURL (forID: inID),
              let data = try? Data (contentsOf: fileURL),
              let str = String (data: data, encoding: .utf8) {
-      let stm = SharedTextModel (
-        scanner: scannerFor (extension: fileURL.pathExtension),
-        initialString: str,
-        fileURL: fileURL,
-        issues: self.mIssues
-      )
+      let stm = SharedTextModel ()
+      stm.setFileURLGetter { fileURL }
+      stm.setScanner (scannerFor (extension: fileURL.pathExtension))
+      stm.setString (str)
+      stm.setIssues (self.mIssues)
       stm.setWriteFileCallback { str in self.scheduleSave (forNodeID: inID, contents: str) }
       self.mSourceTextDictionary [inID] = stm
       return stm
@@ -198,21 +199,25 @@ import SwiftUI
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   private var mScheduledSaveDictionary : [SourceFileNodeID : String] = [:]
+  @ObservationIgnored private var mSavingTask = [SourceFileNodeID : Task<Void, Never>] ()
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   private func scheduleSave (forNodeID inID : SourceFileNodeID, contents inString : String) {
-    if self.mScheduledSaveDictionary [inID] == nil {
-      DispatchQueue.main.asyncAfter (deadline: .now () + AUTOMATIC_SAVE_DELAY) { self.saveFile (forNodeID: inID) }
-    //--- Trigger a change for updating file saving status
-      self.mSelectedFileNodeID = self.mSelectedFileNodeID
-      self.mScheduledSaveDictionary [inID] = inString
-      let keySet = Set (self.mScheduledSaveDictionary.keys)
-      for i in 0 ..< self.mChildren.count {
-        self.mChildren [i].propagateFileEditionState (keySet)
+    self.mScheduledSaveDictionary [inID] = inString
+    self.mSavingTask [inID]?.cancel ()
+    self.mSavingTask [inID] = Task { @MainActor in
+      try? await Task.sleep (for: .seconds (AUTOMATIC_SAVE_DELAY))
+      if !Task.isCancelled {
+        self.saveFile (forNodeID: inID)
       }
-    }else{
-      self.mScheduledSaveDictionary [inID] = inString
+    }
+  //--- Trigger a change for updating file saving status
+    self.mSelectedFileNodeID = self.mSelectedFileNodeID
+    self.mScheduledSaveDictionary [inID] = inString
+    let keySet = Set (self.mScheduledSaveDictionary.keys)
+    for i in 0 ..< self.mChildren.count {
+      self.mChildren [i].propagateFileEditionState (keySet)
     }
   }
 
@@ -237,14 +242,12 @@ import SwiftUI
     return self.mScheduledSaveDictionary [inID] != nil
   }
 
-
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   func saveAllEditedFiles () {
-  //--- Save project ?
-
   //--- Save all edited files
     for (fileID, str) in self.mScheduledSaveDictionary {
+      self.mSavingTask [fileID]?.cancel ()
       if let fileURL = self.fileURL (forID: fileID),
          let data = str.data (using: .utf8) {
         try? data.write (to: fileURL)

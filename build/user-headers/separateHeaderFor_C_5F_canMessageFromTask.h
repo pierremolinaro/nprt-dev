@@ -8,10 +8,6 @@
 
 class cPtr_C_5F_canMessageFromTask : public cPtr_AC_5F_canMessage {
 
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
 //--------------------------------- Initializers
   public: void C_5F_canMessageFromTask_init_21_ (const class GGS_u_33__32_ & inOperand0,
                                                  Compiler * inCompiler) ;
@@ -38,15 +34,12 @@ class cPtr_C_5F_canMessageFromTask : public cPtr_AC_5F_canMessage {
                                         COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
-//--- Attribute accessors
 //--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: virtual const char * internalDescription (void) const override { return "@C_canMessageFromTask" ; }
 
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 

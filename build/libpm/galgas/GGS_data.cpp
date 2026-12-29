@@ -13,7 +13,6 @@
 //--------------------------------------------------------------------------------------------------
 
 GGS_data::GGS_data (void) :
-AC_GALGAS_root (),
 mIsValid (false),
 mData () {
 }
@@ -21,34 +20,26 @@ mData () {
 //--------------------------------------------------------------------------------------------------
 
 GGS_data::GGS_data (const U8Data & inData) :
-AC_GALGAS_root (),
 mIsValid (true),
 mData (inData) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_data GGS_data::class_func_emptyData (UNUSED_LOCATION_ARGS) {
+GGS_data GGS_data::init (UNUSED_LOCATION_ARGS) {
   return GGS_data (U8Data ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_data GGS_data::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
-  return GGS_data (U8Data ()) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_data GGS_data::class_func_dataWithContentsOfFile (const GGS_string & inFilePath,
-                                                      Compiler * inCompiler
-                                                      COMMA_LOCATION_ARGS) {
+GGS_data GGS_data::init_21_contentsAtPath (const GGS_string & inFilePath,
+                                           Compiler * inCompiler
+                                           COMMA_LOCATION_ARGS) {
   GGS_data result ;
-  if (inFilePath.isValid()){
+  if (inFilePath.isValid ()) {
     U8Data binaryData ;
     const bool ok = FileManager::binaryDataWithContentOfFile (inFilePath.stringValue (), binaryData) ;
     if (ok) {
-
       result = GGS_data (binaryData) ;
     }else{
       String s = "cannot read binary file at path '" ;
@@ -79,16 +70,18 @@ ComparisonResult GGS_data::objectCompare (const GGS_data & inOperand) const {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_data::description (String & ioString,
-                            const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<@data:") ;
+GGS_string GGS_data::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
   if (isValid ()) {
-    ioString.appendCString ("length=") ;
-    ioString.appendSigned (mData.count ()) ;
+    s.appendSigned (mData.count ()) ;
+    s.appendCString (" element") ;
+    if (mData.count () > 1) {
+      s.appendCString ("s") ;
+    }
   }else{
-    ioString.appendCString ("not built") ;
+    s.appendCString ("<not built>") ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------

@@ -8,10 +8,6 @@
 
 class cPtr_AC_5F_task : public AbstractStrongPtrClass {
 
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
 //--------------------------------- Initializers
   public: void AC_5F_task_init (Compiler * inCompiler) ;
 
@@ -33,13 +29,7 @@ class cPtr_AC_5F_task : public AbstractStrongPtrClass {
   public: cPtr_AC_5F_task (Compiler * inCompiler
                            COMMA_LOCATION_ARGS) ;
 
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override = 0 ;
 
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
 
 } ;
 

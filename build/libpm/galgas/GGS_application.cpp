@@ -343,7 +343,7 @@ GGS_string GGS_application::class_func_galgasVersionString (UNUSED_LOCATION_ARGS
 //--------------------------------------------------------------------------------------------------*
 
 GGS_stringset GGS_application::class_func_keywordIdentifierSet (LOCATION_ARGS) {
-  GGS_stringset result = GGS_stringset::class_func_emptySet (THERE) ;
+  GGS_stringset result = GGS_stringset::init (THERE) ;
   GenericUniqueArray <String> list ;
   LexiqueIntrospection::getKeywordListNames (list) ;
   for (int32_t i=0 ; i < list.count () ; i++) {
@@ -358,7 +358,7 @@ GGS__5B_string_5D_ GGS_application::class_func_keywordListForIdentifier (const G
                                                                          COMMA_LOCATION_ARGS) {
   GGS__5B_string_5D_ result ;
   if (inIdentifier.isValid ()) {
-    result = GGS__5B_string_5D_::init (nullptr COMMA_THERE) ;
+    result = GGS__5B_string_5D_::init (THERE) ;
     GenericUniqueArray <String> list ;
     bool found = false ;
     LexiqueIntrospection::getKeywordListForIdentifier (inIdentifier.stringValue(), found, list) ;

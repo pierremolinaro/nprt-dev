@@ -10,7 +10,6 @@
 
 #include "Compiler.h"
 #include "ProductionNameDescriptor.h"
-#include "TemplateDelimiter.h"
 #include "galgas-input-output.h"
 
 //--------------------------------------------------------------------------------------------------
@@ -132,10 +131,6 @@ class Lexique : public Compiler {
 //--- Reset Scanner for performing second pass
   private: void resetForSecondPass (void) ;
 
-//--- Handling parsing context (for parse ... rewind ... end parse ; instruction)
-  public: ParsingContext parsingContext (void) const ;
-  public: void setParsingContext (const ParsingContext & inContext) ;
-
 //--- Internal error during bottom-up parsing
   public: void internalBottomUpParserError (LOCATION_ARGS) ;
 
@@ -171,6 +166,10 @@ class Lexique : public Compiler {
   public: void performLexicalAnalysis (void) ;
 
   protected: bool testForChar_isUnicodeLetter (void) ;
+
+  protected: bool testForChar_isUpperCaseUnicodeLetter (void) ;
+
+  protected: bool testForChar_isLowerCaseUnicodeLetter (void) ;
 
   protected: bool testForInputUTF32CharRange (const utf32 inLowerBound,
                                               const utf32 inHigherBound) ;

@@ -1,13 +1,8 @@
 //--------------------------------------------------------------------------------------------------
-//
-//  Copyright (C) 2021, ..., 2021 Pierre Molinaro.
-//
+//  Copyright (C) 2021, ..., 2026 Pierre Molinaro.
 //--------------------------------------------------------------------------------------------------
 
-#include "AC_GALGAS_reference_class.h"
-#include "AbstractStrongPtrClass.h"
-#include "GALGAS_TypeDescriptor.h"
-#include "String-class.h"
+#include "all-predefined-types.h"
 
 //--------------------------------------------------------------------------------------------------
 
@@ -16,14 +11,12 @@
 //--------------------------------------------------------------------------------------------------
 
 AC_GALGAS_reference_class::AC_GALGAS_reference_class (void) :
-AC_GALGAS_root (),
 mObjectPtr (nullptr) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
 AC_GALGAS_reference_class::AC_GALGAS_reference_class (const AbstractStrongPtrClass * inPointer) :
-AC_GALGAS_root (),
 mObjectPtr (nullptr) {
   macroAssignSharedObject (mObjectPtr, (AbstractStrongPtrClass *) inPointer) ;
 }
@@ -36,14 +29,7 @@ AC_GALGAS_reference_class::~AC_GALGAS_reference_class (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void AC_GALGAS_reference_class::drop (void) {
-  macroDetachSharedObject (mObjectPtr) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 AC_GALGAS_reference_class::AC_GALGAS_reference_class (const AC_GALGAS_reference_class & inSource) :
-AC_GALGAS_root (),
 mObjectPtr (nullptr) {
   macroAssignSharedObject (mObjectPtr, inSource.mObjectPtr) ;
 }
@@ -52,32 +38,19 @@ mObjectPtr (nullptr) {
 
 AC_GALGAS_reference_class & AC_GALGAS_reference_class::operator = (const AC_GALGAS_reference_class & inSource) {
   macroAssignSharedObject (mObjectPtr, inSource.mObjectPtr) ;
-  return * this ;
+  return *this ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void AC_GALGAS_reference_class::description (String & ioString,
-                                             const int32_t inIndentation) const {
-  ioString.appendCString ("<@") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (":") ;
+GGS_string AC_GALGAS_reference_class::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
   if (isValid ()) {
-    mObjectPtr->description (ioString, inIndentation) ;
+    s = mObjectPtr->internalDescription () ;
   }else{
-    ioString.appendCString ("not built") ;
+    s = "<not built>" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void AC_GALGAS_reference_class::printNonNullClassInstanceProperties (const char * inPropertyName) const {
-    if (mObjectPtr != nullptr) {
-      std::cout << "    " << inPropertyName << " : 0x" << std::hex << size_t (mObjectPtr) << std::dec << std::endl ;
-    }
-  }
-#endif
 
 //--------------------------------------------------------------------------------------------------

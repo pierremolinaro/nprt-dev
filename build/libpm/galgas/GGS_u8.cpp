@@ -19,7 +19,6 @@
 //--------------------------------------------------------------------------------------------------
 
 GGS_u_38_::GGS_u_38_ (void) :
-AC_GALGAS_root (),
 mIsValid (false),
 mU8 (0) {
 }
@@ -27,7 +26,6 @@ mU8 (0) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_u_38_::GGS_u_38_ (const uint8_t inValue) :
-AC_GALGAS_root (),
 mIsValid (true),
 mU8 (inValue) {
 }
@@ -35,7 +33,6 @@ mU8 (inValue) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_u_38_::GGS_u_38_ (const bool inValid, const uint8_t inValue) :
-AC_GALGAS_root (),
 mIsValid (inValid),
 mU8 (inValue) {
 }
@@ -198,6 +195,18 @@ GGS_string GGS_u_38_::getter_string (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_u_38_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (isValid ()) {
+    s.appendUnsigned (mU8) ;
+  }else{
+    s.appendCString ("<not built>") ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 GGS_string GGS_u_38_::getter_hexString (UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   if (isValid ()) {
@@ -219,19 +228,6 @@ GGS_string GGS_u_38_::getter_xString (UNUSED_LOCATION_ARGS) const {
     result = GGS_string (s) ;
   }
   return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_u_38_::description (String & ioString,
-                             const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<@u8:") ;
-  if (isValid ()) {
-    ioString.appendUnsigned (mU8) ;
-  }else{
-    ioString.appendCString ("not built") ;
-  }
-  ioString.appendCString (">") ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -314,7 +310,7 @@ GGS_u_38_ GGS_u_38_::add_operation (const GGS_u_38_ & inOperand,
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_u_38_::getter_canAdd (const GGS_u_38_ & inOperand
-                                  COMMA_UNUSED_LOCATION_ARGS) const {
+                                   COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_bool result ;
   if (isValid () && inOperand.isValid ()) {
     uint32_t r ;
@@ -327,8 +323,8 @@ GGS_bool GGS_u_38_::getter_canAdd (const GGS_u_38_ & inOperand
 //--------------------------------------------------------------------------------------------------
 
 void GGS_u_38_::plusAssignOperation (const GGS_u_38_ inOperand,
-                                    Compiler * inCompiler
-                                    COMMA_LOCATION_ARGS) {
+                                     Compiler * inCompiler
+                                     COMMA_LOCATION_ARGS) {
   if (isValid () && inOperand.isValid ()) {
     const bool ovf = __builtin_add_overflow (mU8, inOperand.mU8, &mU8) ;
     if (ovf) {
@@ -395,8 +391,8 @@ GGS_u_38_ GGS_u_38_::wrapping_add_operation (const GGS_u_38_ & inOperand) const 
 //--------------------------------------------------------------------------------------------------
 
 GGS_u_38_ GGS_u_38_::subtract_operation (const GGS_u_38_ & inOperand,
-                                        Compiler * inCompiler
-                                        COMMA_LOCATION_ARGS) const {
+                                         Compiler * inCompiler
+                                         COMMA_LOCATION_ARGS) const {
   GGS_u_38_ result ;
   if (isValid () && inOperand.isValid ()) {
     const uint8_t r = mU8 - inOperand.mU8 ;
@@ -413,7 +409,7 @@ GGS_u_38_ GGS_u_38_::subtract_operation (const GGS_u_38_ & inOperand,
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_u_38_::getter_canSubstract (const GGS_u_38_ & inOperand
-                                        COMMA_UNUSED_LOCATION_ARGS) const {
+                                         COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_bool result ;
   if (isValid () && inOperand.isValid ()) {
     result = GGS_bool (mU8 >= inOperand.mU8) ;
@@ -547,7 +543,7 @@ GGS_u_38_ GGS_u_38_::left_shift_operation (const GGS_bigint inShiftOperand,
     if (inShiftOperand.bigintValue().isStrictlyNegative ()) {
       inCompiler->onTheFlyRunTimeError ("@u8 left shift by a negative amount" COMMA_THERE) ;
     }else{
-      result = GGS_u_38_ (uint8_t (mU8 << (inShiftOperand.bigintValue().uint32 () & 7))) ;
+      result = GGS_u_38_ (uint8_t (mU8 << (inShiftOperand.bigintValue().u32 () & 7))) ;
     }
   }
   return result ;
@@ -575,7 +571,7 @@ GGS_u_38_ GGS_u_38_::right_shift_operation (const GGS_bigint inShiftOperand,
     if (inShiftOperand.bigintValue().isStrictlyNegative ()) {
       inCompiler->onTheFlyRunTimeError ("@u8 right shift by a negative amount" COMMA_THERE) ;
     }else{
-      result = GGS_u_38_ (mU8 >> (inShiftOperand.bigintValue().uint32 () & 7)) ;
+      result = GGS_u_38_ (mU8 >> (inShiftOperand.bigintValue().u32 () & 7)) ;
     }
   }
   return result ;

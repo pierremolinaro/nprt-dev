@@ -27,33 +27,6 @@
 
 //--------------------------------------------------------------------------------------------------
 
-TemplateDelimiter::TemplateDelimiter (const std::initializer_list <utf32> & inStartString,
-    const int32_t inStartStringLength,
-    const std::initializer_list <utf32> & inEndString,
-    const int32_t inEndStringLength,
-    void (* inReplacementFunction) (Lexique & inLexique, const String & inElementString, String & ioTemplateString),
-    const bool inDiscardStartString) :
-mStartString (inStartString),
-mStartStringLength (inStartStringLength),
-mEndString (inEndString),
-mEndStringLength (inEndStringLength),
-mReplacementFunction (inReplacementFunction),
-mDiscardStartString (inDiscardStartString) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-TemplateDelimiter::TemplateDelimiter (const TemplateDelimiter & inOperand) :
-mStartString (inOperand.mStartString),
-mStartStringLength (inOperand.mStartStringLength),
-mEndString (inOperand.mEndString),
-mEndStringLength (inOperand.mEndStringLength),
-mReplacementFunction (inOperand.mReplacementFunction),
-mDiscardStartString (inOperand.mDiscardStartString) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
 Lexique::Lexique (Compiler * inCallerCompiler,
                   const String & inSourceFileName
                   COMMA_LOCATION_ARGS) :
@@ -198,11 +171,6 @@ void Lexique::enterTokenFromPointer (cToken * inToken) {
     gCout.appendCString (", column ") ;
     gCout.appendSigned (inToken->mEndLocation.columnNumber ()) ;
     gCout.appendCString (")") ;
-    if (inToken->mTemplateStringBeforeToken.length () > 0) {
-      gCout.appendCString (", template '") ;
-      gCout.appendString (inToken->mTemplateStringBeforeToken) ;
-      gCout.appendCString ("'") ;
-    }
     gCout.appendNewLine () ; ;
   }else if (executionModeIsLatex ()) {
     while (mLatexNextCharacterToEnterIndex < inToken->mStartLocation.index ()) {
@@ -243,7 +211,6 @@ void Lexique::resetForSecondPass (void) {
     mEndLocationForHere = mCurrentTokenPtr->mEndLocation ;
     mStartLocationForNext = mCurrentTokenPtr->mStartLocation ;
     mEndLocationForNext = mCurrentTokenPtr->mEndLocation ;
-    mTemplateString.appendString (mCurrentTokenPtr->mTemplateStringBeforeToken) ;
     mCurrentLocation = mCurrentTokenPtr->mEndLocation ;
   }
 }
@@ -324,6 +291,26 @@ bool Lexique::testForInputUTF32Char (const utf32 inChar) {
 
 bool Lexique::testForChar_isUnicodeLetter (void)  {
   const bool ok = mCurrentChar.isLetter () ;
+  if (ok) {
+    advance () ;
+  }
+  return ok ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool Lexique::testForChar_isLowerCaseUnicodeLetter (void)  {
+  const bool ok = mCurrentChar.isLowerCaseLetter () ;
+  if (ok) {
+    advance () ;
+  }
+  return ok ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool Lexique::testForChar_isUpperCaseUnicodeLetter (void)  {
+  const bool ok = mCurrentChar.isUpperCaseLetter () ;
   if (ok) {
     advance () ;
   }
@@ -589,8 +576,6 @@ void Lexique::acceptTerminal (const int32_t IN_EXPECTED_TERMINAL
       macroValidPointer (mCurrentTokenPtr) ;
       mStartLocationForNext = mCurrentTokenPtr->mStartLocation ;
       mEndLocationForNext = mCurrentTokenPtr->mEndLocation ;
-      mTemplateString.appendString (mCurrentTokenPtr->mTemplateStringBeforeToken) ;
-      mTemplateStringLocation = mCurrentTokenPtr->mStartLocation ;
       mCurrentLocation = mCurrentTokenPtr->mEndLocation ;
     }
   }
@@ -661,36 +646,6 @@ void Lexique::generateIndexFile (void) {
   if (nullptr != mIndexingDictionary) {
     mIndexingDictionary->generateIndexFile (indexingModeOutputFilePath ()) ;
   }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-#ifdef PRAGMA_MARK_ALLOWED
-  #pragma mark Handling Parsing context
-#endif
-
-//--------------------------------------------------------------------------------------------------
-
-ParsingContext Lexique::parsingContext (void) const {
-  ParsingContext context ;
-  context.mParsingArrayIndex = mIndexForSecondPassParsing ;
-  context.mLocation = mCurrentLocation ;
-  context.mCurrentChar = mCurrentChar ;
-  context.mPreviousChar = mPreviousChar ;
-  context.mCurrentTokenPtr = mCurrentTokenPtr ;
-  context.mTemplateString = mTemplateString ;
-  return context ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void Lexique::setParsingContext (const ParsingContext & inContext) {
-  mIndexForSecondPassParsing = inContext.mParsingArrayIndex ;
-  mCurrentTokenPtr = inContext.mCurrentTokenPtr ;
-  mCurrentLocation = inContext.mLocation ;
-  mCurrentChar = inContext.mCurrentChar ;
-  mPreviousChar = inContext.mPreviousChar ;
-  mTemplateString = inContext.mTemplateString ;
 }
 
 //--------------------------------------------------------------------------------------------------

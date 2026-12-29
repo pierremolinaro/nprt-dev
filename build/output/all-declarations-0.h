@@ -32,9 +32,9 @@ class DownEnumerator_M_5F_processor final {
 
   public: class GGS_lu_33__32_ current_mStep (LOCATION_ARGS) const ;
 
-  public: class GGS_M_5F_processor_2E_element current (LOCATION_ARGS) const ;
+  public: class GGS_M_5F_processor_2D_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_processor_2E_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_processor_2D_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: DownEnumerator_M_5F_processor (const DownEnumerator_M_5F_processor &) = delete ;
@@ -57,9 +57,9 @@ class UpEnumerator_M_5F_processor final {
   public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
   public: class GGS_u_33__32_ current_mIndex (LOCATION_ARGS) const ;
   public: class GGS_lu_33__32_ current_mStep (LOCATION_ARGS) const ;
-  public: class GGS_M_5F_processor_2E_element current (LOCATION_ARGS) const ;
+  public: class GGS_M_5F_processor_2D_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_processor_2E_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_processor_2D_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: UpEnumerator_M_5F_processor (const UpEnumerator_M_5F_processor &) = delete ;
@@ -68,16 +68,16 @@ class UpEnumerator_M_5F_processor final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_M_5F_processor final : public AC_GALGAS_root {
+class GGS_M_5F_processor final {
 
 //--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_M_5F_processor_2E_element>> mSharedRoot ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_M_5F_processor_2D_element>> mSharedRoot ;
 
 //--- Default constructor
   public: GGS_M_5F_processor (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_M_5F_processor (void) ;
+//--- Destructor
+  public: ~ GGS_M_5F_processor (void) ;
 
 //--- Handle copy
   public: GGS_M_5F_processor (const GGS_M_5F_processor & inSource) ;
@@ -87,32 +87,28 @@ class GGS_M_5F_processor final : public AC_GALGAS_root {
   protected: void build (LOCATION_ARGS) ;
 
 //--- isValid
-  public: bool isValid (void) const override ;
+  public: bool isValid (void) const ;
 
 //--- Drop
-  public: void drop (void) override ;
-
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: void drop (void) ;
 
 
 
 //--- performInsert
-  protected: void performInsert (const class GGS_M_5F_processor_2E_element & inElement,
+  protected: void performInsert (const class GGS_M_5F_processor_2D_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_M_5F_processor_2E_element> infoForKey (const String & inKey) const ;
+  protected: const SharedGenericPtrWithValueSemantics <GGS_M_5F_processor_2D_element> infoForKey (const String & inKey) const ;
 
 //--- Count
   public: int32_t count (void) const ;
 
 //--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_processor_2E_element>> sortedInfoArray (void) const ;
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_processor_2D_element>> sortedInfoArray (void) const ;
 
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
@@ -121,11 +117,10 @@ class GGS_M_5F_processor final : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_M_5F_processor init (Compiler * inCompiler
-                                          COMMA_LOCATION_ARGS) ;
-//--------------------------------- GALGAS class functions
-  public: static class GGS_M_5F_processor class_func_mapWithMapToOverride (const class GGS_M_5F_processor & inOperand0
-                                                                           COMMA_LOCATION_ARGS) ;
+  public: static GGS_M_5F_processor init (LOCATION_ARGS) ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -161,46 +156,24 @@ class GGS_M_5F_processor final : public AC_GALGAS_root {
 
   public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_hasKeyAtLevel (const class GGS_string & constinOperand0,
-                                               const class GGS_u_33__32_ & constinOperand1
-                                               COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS__5B_lstring_5D_ getter_keyList (Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) const ;
+  public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
   public: class GGS_stringset getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_u_33__32_ getter_levels (LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_u_33__32_ getter_mIndexForKey (const class GGS_string & constinOperand0,
-                                                   Compiler * inCompiler
-                                                   COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_lu_33__32_ getter_mStepForKey (const class GGS_string & constinOperand0,
-                                                   Compiler * inCompiler
-                                                   COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_M_5F_processor getter_overriddenMap (Compiler * inCompiler
-                                                         COMMA_LOCATION_ARGS) const ;
-
 
 //--------------------------------- Read subcripts
-  public: class GGS_M_5F_processor_2E_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
+  public: class GGS_M_5F_processor_2D_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) const ;
 
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 //--------------------------------- Friend
   friend class UpEnumerator_M_5F_processor ;
   friend class DownEnumerator_M_5F_processor ;
@@ -208,14 +181,10 @@ class GGS_M_5F_processor final : public AC_GALGAS_root {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_processor ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @M_processor.element struct
+// Phase 1: @M_processor-element struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_M_5F_processor_2E_element final : public AC_GALGAS_root {
+class GGS_M_5F_processor_2D_element final {
 //--------------------------------- Properties
   public: GGS_lstring mProperty_lkey ;
   public: inline GGS_lstring readProperty_lkey (void) const {
@@ -233,11 +202,11 @@ class GGS_M_5F_processor_2E_element final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_M_5F_processor_2E_element (void) ;
+  public: GGS_M_5F_processor_2D_element (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -256,27 +225,28 @@ class GGS_M_5F_processor_2E_element final : public AC_GALGAS_root {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_M_5F_processor_2E_element (const GGS_lstring & in_lkey,
+  public: GGS_M_5F_processor_2D_element (const GGS_lstring & in_lkey,
                                          const GGS_u_33__32_ & in_mIndex,
                                          const GGS_lu_33__32_ & in_mStep) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_M_5F_processor_2E_element (const GGS_M_5F_processor_2E_element & inSource) ;
+  public: GGS_M_5F_processor_2D_element (const GGS_M_5F_processor_2D_element & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_M_5F_processor_2E_element & operator = (const GGS_M_5F_processor_2E_element & inSource) ;
+  public: GGS_M_5F_processor_2D_element & operator = (const GGS_M_5F_processor_2D_element & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_M_5F_processor_2E_element init_21__21__21_ (const class GGS_lstring & inOperand0,
+  public: static GGS_M_5F_processor_2D_element init_21__21__21_ (const class GGS_lstring & inOperand0,
                                                                  const class GGS_u_33__32_ & inOperand1,
                                                                  const class GGS_lu_33__32_ & inOperand2,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 
 //--------------------------------- Setters
 
@@ -290,38 +260,30 @@ class GGS_M_5F_processor_2E_element final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_processor_2E_element ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: M_processor.element? optional
+// Phase 1: M_processor-element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_M_5F_processor_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_M_5F_processor_2D_element_3F_ {
 //--------------------------------- Private property
-  private: GGS_M_5F_processor_2E_element mValue ;
+  private: GGS_M_5F_processor_2D_element mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_M_5F_processor_2E_element_3F_ (void) ;
+  public: GGS_M_5F_processor_2D_element_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_M_5F_processor_2E_element_3F_ (const GGS_M_5F_processor_2E_element & inSource) ;
+  public: GGS_M_5F_processor_2D_element_3F_ (const GGS_M_5F_processor_2D_element & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_M_5F_processor_2E_element_3F_ init_nil (void) ;
+  public: static GGS_M_5F_processor_2D_element_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_M_5F_processor_2E_element unwrappedValue (void) const {
+  public: inline GGS_M_5F_processor_2D_element unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -336,16 +298,16 @@ class GGS_M_5F_processor_2E_element_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 
 //--------------------------------- Setters
 
@@ -359,15 +321,7 @@ class GGS_M_5F_processor_2E_element_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_processor_2E_element_3F_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @M_5F_network map
@@ -395,9 +349,9 @@ class DownEnumerator_M_5F_network final {
 
   public: class GGS_lu_33__32_ current_mScalingFactor (LOCATION_ARGS) const ;
 
-  public: class GGS_M_5F_network_2E_element current (LOCATION_ARGS) const ;
+  public: class GGS_M_5F_network_2D_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_network_2E_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_network_2D_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: DownEnumerator_M_5F_network (const DownEnumerator_M_5F_network &) = delete ;
@@ -421,9 +375,9 @@ class UpEnumerator_M_5F_network final {
   public: class GGS_u_33__32_ current_mIndex (LOCATION_ARGS) const ;
   public: class GGS_bool current_mCANnetwork (LOCATION_ARGS) const ;
   public: class GGS_lu_33__32_ current_mScalingFactor (LOCATION_ARGS) const ;
-  public: class GGS_M_5F_network_2E_element current (LOCATION_ARGS) const ;
+  public: class GGS_M_5F_network_2D_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_network_2E_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_network_2D_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: UpEnumerator_M_5F_network (const UpEnumerator_M_5F_network &) = delete ;
@@ -432,16 +386,16 @@ class UpEnumerator_M_5F_network final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_M_5F_network final : public AC_GALGAS_root {
+class GGS_M_5F_network final {
 
 //--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_M_5F_network_2E_element>> mSharedRoot ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_M_5F_network_2D_element>> mSharedRoot ;
 
 //--- Default constructor
   public: GGS_M_5F_network (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_M_5F_network (void) ;
+//--- Destructor
+  public: ~ GGS_M_5F_network (void) ;
 
 //--- Handle copy
   public: GGS_M_5F_network (const GGS_M_5F_network & inSource) ;
@@ -451,32 +405,28 @@ class GGS_M_5F_network final : public AC_GALGAS_root {
   protected: void build (LOCATION_ARGS) ;
 
 //--- isValid
-  public: bool isValid (void) const override ;
+  public: bool isValid (void) const ;
 
 //--- Drop
-  public: void drop (void) override ;
-
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: void drop (void) ;
 
 
 
 //--- performInsert
-  protected: void performInsert (const class GGS_M_5F_network_2E_element & inElement,
+  protected: void performInsert (const class GGS_M_5F_network_2D_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_M_5F_network_2E_element> infoForKey (const String & inKey) const ;
+  protected: const SharedGenericPtrWithValueSemantics <GGS_M_5F_network_2D_element> infoForKey (const String & inKey) const ;
 
 //--- Count
   public: int32_t count (void) const ;
 
 //--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_network_2E_element>> sortedInfoArray (void) const ;
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_network_2D_element>> sortedInfoArray (void) const ;
 
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
@@ -485,11 +435,10 @@ class GGS_M_5F_network final : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_M_5F_network init (Compiler * inCompiler
-                                        COMMA_LOCATION_ARGS) ;
-//--------------------------------- GALGAS class functions
-  public: static class GGS_M_5F_network class_func_mapWithMapToOverride (const class GGS_M_5F_network & inOperand0
-                                                                         COMMA_LOCATION_ARGS) ;
+  public: static GGS_M_5F_network init (LOCATION_ARGS) ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -532,50 +481,24 @@ class GGS_M_5F_network final : public AC_GALGAS_root {
 
   public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_hasKeyAtLevel (const class GGS_string & constinOperand0,
-                                               const class GGS_u_33__32_ & constinOperand1
-                                               COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS__5B_lstring_5D_ getter_keyList (Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) const ;
+  public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
   public: class GGS_stringset getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_u_33__32_ getter_levels (LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_mCANnetworkForKey (const class GGS_string & constinOperand0,
-                                                   Compiler * inCompiler
-                                                   COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_u_33__32_ getter_mIndexForKey (const class GGS_string & constinOperand0,
-                                                   Compiler * inCompiler
-                                                   COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_lu_33__32_ getter_mScalingFactorForKey (const class GGS_string & constinOperand0,
-                                                            Compiler * inCompiler
-                                                            COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_M_5F_network getter_overriddenMap (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const ;
-
 
 //--------------------------------- Read subcripts
-  public: class GGS_M_5F_network_2E_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
+  public: class GGS_M_5F_network_2D_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) const ;
 
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 //--------------------------------- Friend
   friend class UpEnumerator_M_5F_network ;
   friend class DownEnumerator_M_5F_network ;
@@ -583,14 +506,10 @@ class GGS_M_5F_network final : public AC_GALGAS_root {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_network ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @M_network.element struct
+// Phase 1: @M_network-element struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_M_5F_network_2E_element final : public AC_GALGAS_root {
+class GGS_M_5F_network_2D_element final {
 //--------------------------------- Properties
   public: GGS_lstring mProperty_lkey ;
   public: inline GGS_lstring readProperty_lkey (void) const {
@@ -613,11 +532,11 @@ class GGS_M_5F_network_2E_element final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_M_5F_network_2E_element (void) ;
+  public: GGS_M_5F_network_2D_element (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -640,29 +559,30 @@ class GGS_M_5F_network_2E_element final : public AC_GALGAS_root {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_M_5F_network_2E_element (const GGS_lstring & in_lkey,
+  public: GGS_M_5F_network_2D_element (const GGS_lstring & in_lkey,
                                        const GGS_u_33__32_ & in_mIndex,
                                        const GGS_bool & in_mCANnetwork,
                                        const GGS_lu_33__32_ & in_mScalingFactor) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_M_5F_network_2E_element (const GGS_M_5F_network_2E_element & inSource) ;
+  public: GGS_M_5F_network_2D_element (const GGS_M_5F_network_2D_element & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_M_5F_network_2E_element & operator = (const GGS_M_5F_network_2E_element & inSource) ;
+  public: GGS_M_5F_network_2D_element & operator = (const GGS_M_5F_network_2D_element & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_M_5F_network_2E_element init_21__21__21__21_ (const class GGS_lstring & inOperand0,
+  public: static GGS_M_5F_network_2D_element init_21__21__21__21_ (const class GGS_lstring & inOperand0,
                                                                    const class GGS_u_33__32_ & inOperand1,
                                                                    const class GGS_bool & inOperand2,
                                                                    const class GGS_lu_33__32_ & inOperand3,
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 
 //--------------------------------- Setters
 
@@ -676,38 +596,30 @@ class GGS_M_5F_network_2E_element final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_network_2E_element ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: M_network.element? optional
+// Phase 1: M_network-element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_M_5F_network_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_M_5F_network_2D_element_3F_ {
 //--------------------------------- Private property
-  private: GGS_M_5F_network_2E_element mValue ;
+  private: GGS_M_5F_network_2D_element mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_M_5F_network_2E_element_3F_ (void) ;
+  public: GGS_M_5F_network_2D_element_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_M_5F_network_2E_element_3F_ (const GGS_M_5F_network_2E_element & inSource) ;
+  public: GGS_M_5F_network_2D_element_3F_ (const GGS_M_5F_network_2D_element & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_M_5F_network_2E_element_3F_ init_nil (void) ;
+  public: static GGS_M_5F_network_2D_element_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_M_5F_network_2E_element unwrappedValue (void) const {
+  public: inline GGS_M_5F_network_2D_element unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -722,16 +634,16 @@ class GGS_M_5F_network_2E_element_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 
 //--------------------------------- Setters
 
@@ -745,15 +657,7 @@ class GGS_M_5F_network_2E_element_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_network_2E_element_3F_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @AC_5F_canMessage reference class
@@ -774,6 +678,7 @@ class GGS_AC_5F_canMessage : public AC_GALGAS_reference_class {
 //--------------------------------- Initializers
   public: static GGS_AC_5F_canMessage init (Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_AC_5F_canMessage & inOperand) const ;
 
@@ -789,15 +694,7 @@ class GGS_AC_5F_canMessage : public AC_GALGAS_reference_class {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AC_5F_canMessage ;
 
 #include "separateHeaderFor_AC_5F_canMessage.h"
 
@@ -820,6 +717,7 @@ class GGS_C_5F_canIndependantMessage : public GGS_AC_5F_canMessage {
 //--------------------------------- Initializers
   public: static GGS_C_5F_canIndependantMessage init (Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_canIndependantMessage & inOperand) const ;
 
@@ -835,15 +733,7 @@ class GGS_C_5F_canIndependantMessage : public GGS_AC_5F_canMessage {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_canIndependantMessage ;
 
 #include "separateHeaderFor_C_5F_canIndependantMessage.h"
 
@@ -870,6 +760,7 @@ class GGS_C_5F_canMessageFromMessage : public GGS_AC_5F_canMessage {
   public: static GGS_C_5F_canMessageFromMessage init_21_ (const class GGS_u_33__32_ & inOperand0,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_canMessageFromMessage & inOperand) const ;
 
@@ -885,15 +776,7 @@ class GGS_C_5F_canMessageFromMessage : public GGS_AC_5F_canMessage {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_canMessageFromMessage ;
 
 #include "separateHeaderFor_C_5F_canMessageFromMessage.h"
 
@@ -920,6 +803,7 @@ class GGS_C_5F_canMessageFromTask : public GGS_AC_5F_canMessage {
   public: static GGS_C_5F_canMessageFromTask init_21_ (const class GGS_u_33__32_ & inOperand0,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_canMessageFromTask & inOperand) const ;
 
@@ -935,15 +819,7 @@ class GGS_C_5F_canMessageFromTask : public GGS_AC_5F_canMessage {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_canMessageFromTask ;
 
 #include "separateHeaderFor_C_5F_canMessageFromTask.h"
 
@@ -985,9 +861,9 @@ class DownEnumerator_M_5F_messages final {
 
   public: class GGS_AC_5F_canMessage current_mMessageKind (LOCATION_ARGS) const ;
 
-  public: class GGS_M_5F_messages_2E_element current (LOCATION_ARGS) const ;
+  public: class GGS_M_5F_messages_2D_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_messages_2E_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_messages_2D_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: DownEnumerator_M_5F_messages (const DownEnumerator_M_5F_messages &) = delete ;
@@ -1017,9 +893,9 @@ class UpEnumerator_M_5F_messages final {
   public: class GGS_lu_33__32_ current_mDeadline (LOCATION_ARGS) const ;
   public: class GGS_lu_33__32_ current_mPeriod (LOCATION_ARGS) const ;
   public: class GGS_AC_5F_canMessage current_mMessageKind (LOCATION_ARGS) const ;
-  public: class GGS_M_5F_messages_2E_element current (LOCATION_ARGS) const ;
+  public: class GGS_M_5F_messages_2D_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_messages_2E_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_messages_2D_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: UpEnumerator_M_5F_messages (const UpEnumerator_M_5F_messages &) = delete ;
@@ -1028,16 +904,16 @@ class UpEnumerator_M_5F_messages final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_M_5F_messages final : public AC_GALGAS_root {
+class GGS_M_5F_messages final {
 
 //--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_M_5F_messages_2E_element>> mSharedRoot ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_M_5F_messages_2D_element>> mSharedRoot ;
 
 //--- Default constructor
   public: GGS_M_5F_messages (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_M_5F_messages (void) ;
+//--- Destructor
+  public: ~ GGS_M_5F_messages (void) ;
 
 //--- Handle copy
   public: GGS_M_5F_messages (const GGS_M_5F_messages & inSource) ;
@@ -1047,32 +923,28 @@ class GGS_M_5F_messages final : public AC_GALGAS_root {
   protected: void build (LOCATION_ARGS) ;
 
 //--- isValid
-  public: bool isValid (void) const override ;
+  public: bool isValid (void) const ;
 
 //--- Drop
-  public: void drop (void) override ;
-
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: void drop (void) ;
 
 
 
 //--- performInsert
-  protected: void performInsert (const class GGS_M_5F_messages_2E_element & inElement,
+  protected: void performInsert (const class GGS_M_5F_messages_2D_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_M_5F_messages_2E_element> infoForKey (const String & inKey) const ;
+  protected: const SharedGenericPtrWithValueSemantics <GGS_M_5F_messages_2D_element> infoForKey (const String & inKey) const ;
 
 //--- Count
   public: int32_t count (void) const ;
 
 //--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_messages_2E_element>> sortedInfoArray (void) const ;
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_messages_2D_element>> sortedInfoArray (void) const ;
 
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
@@ -1081,11 +953,10 @@ class GGS_M_5F_messages final : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_M_5F_messages init (Compiler * inCompiler
-                                         COMMA_LOCATION_ARGS) ;
-//--------------------------------- GALGAS class functions
-  public: static class GGS_M_5F_messages class_func_mapWithMapToOverride (const class GGS_M_5F_messages & inOperand0
-                                                                          COMMA_LOCATION_ARGS) ;
+  public: static GGS_M_5F_messages init (LOCATION_ARGS) ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -1170,74 +1041,24 @@ class GGS_M_5F_messages final : public AC_GALGAS_root {
 
   public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_hasKeyAtLevel (const class GGS_string & constinOperand0,
-                                               const class GGS_u_33__32_ & constinOperand1
-                                               COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS__5B_lstring_5D_ getter_keyList (Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) const ;
+  public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
   public: class GGS_stringset getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_u_33__32_ getter_levels (LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_lu_33__32_ getter_mBytesCountForKey (const class GGS_string & constinOperand0,
-                                                         Compiler * inCompiler
-                                                         COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_lu_33__32_ getter_mClassForKey (const class GGS_string & constinOperand0,
-                                                    Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_lu_33__32_ getter_mDeadlineForKey (const class GGS_string & constinOperand0,
-                                                       Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_u_33__32_ getter_mIndexForKey (const class GGS_string & constinOperand0,
-                                                   Compiler * inCompiler
-                                                   COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_AC_5F_canMessage getter_mMessageKindForKey (const class GGS_string & constinOperand0,
-                                                                Compiler * inCompiler
-                                                                COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_u_33__32_ getter_mNetworkIndexForKey (const class GGS_string & constinOperand0,
-                                                          Compiler * inCompiler
-                                                          COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_lu_33__32_ getter_mOffsetForKey (const class GGS_string & constinOperand0,
-                                                     Compiler * inCompiler
-                                                     COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_lu_33__32_ getter_mPeriodForKey (const class GGS_string & constinOperand0,
-                                                     Compiler * inCompiler
-                                                     COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_lu_33__32_ getter_mPriorityForKey (const class GGS_string & constinOperand0,
-                                                       Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_M_5F_messages getter_overriddenMap (Compiler * inCompiler
-                                                        COMMA_LOCATION_ARGS) const ;
-
 
 //--------------------------------- Read subcripts
-  public: class GGS_M_5F_messages_2E_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
+  public: class GGS_M_5F_messages_2D_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) const ;
 
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 //--------------------------------- Friend
   friend class UpEnumerator_M_5F_messages ;
   friend class DownEnumerator_M_5F_messages ;
@@ -1245,14 +1066,10 @@ class GGS_M_5F_messages final : public AC_GALGAS_root {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_messages ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @M_messages.element struct
+// Phase 1: @M_messages-element struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_M_5F_messages_2E_element final : public AC_GALGAS_root {
+class GGS_M_5F_messages_2D_element final {
 //--------------------------------- Properties
   public: GGS_lstring mProperty_lkey ;
   public: inline GGS_lstring readProperty_lkey (void) const {
@@ -1305,11 +1122,11 @@ class GGS_M_5F_messages_2E_element final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_M_5F_messages_2E_element (void) ;
+  public: GGS_M_5F_messages_2D_element (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -1356,7 +1173,7 @@ class GGS_M_5F_messages_2E_element final : public AC_GALGAS_root {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_M_5F_messages_2E_element (const GGS_lstring & in_lkey,
+  public: GGS_M_5F_messages_2D_element (const GGS_lstring & in_lkey,
                                         const GGS_u_33__32_ & in_mIndex,
                                         const GGS_lu_33__32_ & in_mClass,
                                         const GGS_u_33__32_ & in_mNetworkIndex,
@@ -1368,15 +1185,15 @@ class GGS_M_5F_messages_2E_element final : public AC_GALGAS_root {
                                         const GGS_AC_5F_canMessage & in_mMessageKind) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_M_5F_messages_2E_element (const GGS_M_5F_messages_2E_element & inSource) ;
+  public: GGS_M_5F_messages_2D_element (const GGS_M_5F_messages_2D_element & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_M_5F_messages_2E_element & operator = (const GGS_M_5F_messages_2E_element & inSource) ;
+  public: GGS_M_5F_messages_2D_element & operator = (const GGS_M_5F_messages_2D_element & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_M_5F_messages_2E_element init_21__21__21__21__21__21__21__21__21__21_ (const class GGS_lstring & inOperand0,
+  public: static GGS_M_5F_messages_2D_element init_21__21__21__21__21__21__21__21__21__21_ (const class GGS_lstring & inOperand0,
                                                                                             const class GGS_u_33__32_ & inOperand1,
                                                                                             const class GGS_lu_33__32_ & inOperand2,
                                                                                             const class GGS_u_33__32_ & inOperand3,
@@ -1388,9 +1205,10 @@ class GGS_M_5F_messages_2E_element final : public AC_GALGAS_root {
                                                                                             const class GGS_AC_5F_canMessage & inOperand9,
                                                                                             Compiler * inCompiler
                                                                                             COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 
 //--------------------------------- Setters
 
@@ -1404,38 +1222,30 @@ class GGS_M_5F_messages_2E_element final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_messages_2E_element ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: M_messages.element? optional
+// Phase 1: M_messages-element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_M_5F_messages_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_M_5F_messages_2D_element_3F_ {
 //--------------------------------- Private property
-  private: GGS_M_5F_messages_2E_element mValue ;
+  private: GGS_M_5F_messages_2D_element mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_M_5F_messages_2E_element_3F_ (void) ;
+  public: GGS_M_5F_messages_2D_element_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_M_5F_messages_2E_element_3F_ (const GGS_M_5F_messages_2E_element & inSource) ;
+  public: GGS_M_5F_messages_2D_element_3F_ (const GGS_M_5F_messages_2D_element & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_M_5F_messages_2E_element_3F_ init_nil (void) ;
+  public: static GGS_M_5F_messages_2D_element_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_M_5F_messages_2E_element unwrappedValue (void) const {
+  public: inline GGS_M_5F_messages_2D_element unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -1450,16 +1260,16 @@ class GGS_M_5F_messages_2E_element_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 
 //--------------------------------- Setters
 
@@ -1473,15 +1283,7 @@ class GGS_M_5F_messages_2E_element_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_messages_2E_element_3F_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @AC_5F_task reference class
@@ -1502,6 +1304,7 @@ class GGS_AC_5F_task : public AC_GALGAS_reference_class {
 //--------------------------------- Initializers
   public: static GGS_AC_5F_task init (Compiler * inCompiler
                                       COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_AC_5F_task & inOperand) const ;
 
@@ -1517,15 +1320,7 @@ class GGS_AC_5F_task : public AC_GALGAS_reference_class {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AC_5F_task ;
 
 #include "separateHeaderFor_AC_5F_task.h"
 
@@ -1548,6 +1343,7 @@ class GGS_C_5F_independantTask : public GGS_AC_5F_task {
 //--------------------------------- Initializers
   public: static GGS_C_5F_independantTask init (Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_independantTask & inOperand) const ;
 
@@ -1563,15 +1359,7 @@ class GGS_C_5F_independantTask : public GGS_AC_5F_task {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_independantTask ;
 
 #include "separateHeaderFor_C_5F_independantTask.h"
 
@@ -1602,6 +1390,7 @@ class GGS_C_5F_taskDependsFromTask : public GGS_AC_5F_task {
                                                             const class GGS_lu_33__32_ & inOperand1,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_taskDependsFromTask & inOperand) const ;
 
@@ -1617,15 +1406,7 @@ class GGS_C_5F_taskDependsFromTask : public GGS_AC_5F_task {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_taskDependsFromTask ;
 
 #include "separateHeaderFor_C_5F_taskDependsFromTask.h"
 
@@ -1656,6 +1437,7 @@ class GGS_C_5F_taskDependsFromMessage : public GGS_AC_5F_task {
                                                                const class GGS_lu_33__32_ & inOperand1,
                                                                Compiler * inCompiler
                                                                COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_taskDependsFromMessage & inOperand) const ;
 
@@ -1671,15 +1453,7 @@ class GGS_C_5F_taskDependsFromMessage : public GGS_AC_5F_task {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_taskDependsFromMessage ;
 
 #include "separateHeaderFor_C_5F_taskDependsFromMessage.h"
 
@@ -1721,9 +1495,9 @@ class DownEnumerator_M_5F_tasks final {
 
   public: class GGS_AC_5F_task current_mTaskKind (LOCATION_ARGS) const ;
 
-  public: class GGS_M_5F_tasks_2E_element current (LOCATION_ARGS) const ;
+  public: class GGS_M_5F_tasks_2D_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_tasks_2E_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_tasks_2D_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: DownEnumerator_M_5F_tasks (const DownEnumerator_M_5F_tasks &) = delete ;
@@ -1753,9 +1527,9 @@ class UpEnumerator_M_5F_tasks final {
   public: class GGS_u_33__32_ current_mProcessor (LOCATION_ARGS) const ;
   public: class GGS_lu_33__32_ current_mPeriod (LOCATION_ARGS) const ;
   public: class GGS_AC_5F_task current_mTaskKind (LOCATION_ARGS) const ;
-  public: class GGS_M_5F_tasks_2E_element current (LOCATION_ARGS) const ;
+  public: class GGS_M_5F_tasks_2D_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_tasks_2E_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_tasks_2D_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: UpEnumerator_M_5F_tasks (const UpEnumerator_M_5F_tasks &) = delete ;
@@ -1764,16 +1538,16 @@ class UpEnumerator_M_5F_tasks final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_M_5F_tasks final : public AC_GALGAS_root {
+class GGS_M_5F_tasks final {
 
 //--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_M_5F_tasks_2E_element>> mSharedRoot ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_M_5F_tasks_2D_element>> mSharedRoot ;
 
 //--- Default constructor
   public: GGS_M_5F_tasks (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_M_5F_tasks (void) ;
+//--- Destructor
+  public: ~ GGS_M_5F_tasks (void) ;
 
 //--- Handle copy
   public: GGS_M_5F_tasks (const GGS_M_5F_tasks & inSource) ;
@@ -1783,32 +1557,28 @@ class GGS_M_5F_tasks final : public AC_GALGAS_root {
   protected: void build (LOCATION_ARGS) ;
 
 //--- isValid
-  public: bool isValid (void) const override ;
+  public: bool isValid (void) const ;
 
 //--- Drop
-  public: void drop (void) override ;
-
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: void drop (void) ;
 
 
 
 //--- performInsert
-  protected: void performInsert (const class GGS_M_5F_tasks_2E_element & inElement,
+  protected: void performInsert (const class GGS_M_5F_tasks_2D_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_M_5F_tasks_2E_element> infoForKey (const String & inKey) const ;
+  protected: const SharedGenericPtrWithValueSemantics <GGS_M_5F_tasks_2D_element> infoForKey (const String & inKey) const ;
 
 //--- Count
   public: int32_t count (void) const ;
 
 //--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_tasks_2E_element>> sortedInfoArray (void) const ;
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_tasks_2D_element>> sortedInfoArray (void) const ;
 
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
@@ -1817,11 +1587,10 @@ class GGS_M_5F_tasks final : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_M_5F_tasks init (Compiler * inCompiler
-                                      COMMA_LOCATION_ARGS) ;
-//--------------------------------- GALGAS class functions
-  public: static class GGS_M_5F_tasks class_func_mapWithMapToOverride (const class GGS_M_5F_tasks & inOperand0
-                                                                       COMMA_LOCATION_ARGS) ;
+  public: static GGS_M_5F_tasks init (LOCATION_ARGS) ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -1906,74 +1675,24 @@ class GGS_M_5F_tasks final : public AC_GALGAS_root {
 
   public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_hasKeyAtLevel (const class GGS_string & constinOperand0,
-                                               const class GGS_u_33__32_ & constinOperand1
-                                               COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS__5B_lstring_5D_ getter_keyList (Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) const ;
+  public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
   public: class GGS_stringset getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_u_33__32_ getter_levels (LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_lu_33__32_ getter_mDeadlineForKey (const class GGS_string & constinOperand0,
-                                                       Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_lu_33__32_ getter_mDurationMaxForKey (const class GGS_string & constinOperand0,
-                                                          Compiler * inCompiler
-                                                          COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_lu_33__32_ getter_mDurationMinForKey (const class GGS_string & constinOperand0,
-                                                          Compiler * inCompiler
-                                                          COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_u_33__32_ getter_mIndexForKey (const class GGS_string & constinOperand0,
-                                                   Compiler * inCompiler
-                                                   COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_lu_33__32_ getter_mOffsetForKey (const class GGS_string & constinOperand0,
-                                                     Compiler * inCompiler
-                                                     COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_lu_33__32_ getter_mPeriodForKey (const class GGS_string & constinOperand0,
-                                                     Compiler * inCompiler
-                                                     COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_lu_33__32_ getter_mPriorityForKey (const class GGS_string & constinOperand0,
-                                                       Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_u_33__32_ getter_mProcessorForKey (const class GGS_string & constinOperand0,
-                                                       Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_AC_5F_task getter_mTaskKindForKey (const class GGS_string & constinOperand0,
-                                                       Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_M_5F_tasks getter_overriddenMap (Compiler * inCompiler
-                                                     COMMA_LOCATION_ARGS) const ;
-
 
 //--------------------------------- Read subcripts
-  public: class GGS_M_5F_tasks_2E_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
+  public: class GGS_M_5F_tasks_2D_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) const ;
 
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 //--------------------------------- Friend
   friend class UpEnumerator_M_5F_tasks ;
   friend class DownEnumerator_M_5F_tasks ;
@@ -1981,14 +1700,10 @@ class GGS_M_5F_tasks final : public AC_GALGAS_root {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_tasks ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @M_tasks.element struct
+// Phase 1: @M_tasks-element struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_M_5F_tasks_2E_element final : public AC_GALGAS_root {
+class GGS_M_5F_tasks_2D_element final {
 //--------------------------------- Properties
   public: GGS_lstring mProperty_lkey ;
   public: inline GGS_lstring readProperty_lkey (void) const {
@@ -2041,11 +1756,11 @@ class GGS_M_5F_tasks_2E_element final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_M_5F_tasks_2E_element (void) ;
+  public: GGS_M_5F_tasks_2D_element (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -2092,7 +1807,7 @@ class GGS_M_5F_tasks_2E_element final : public AC_GALGAS_root {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_M_5F_tasks_2E_element (const GGS_lstring & in_lkey,
+  public: GGS_M_5F_tasks_2D_element (const GGS_lstring & in_lkey,
                                      const GGS_u_33__32_ & in_mIndex,
                                      const GGS_lu_33__32_ & in_mPriority,
                                      const GGS_lu_33__32_ & in_mOffset,
@@ -2104,15 +1819,15 @@ class GGS_M_5F_tasks_2E_element final : public AC_GALGAS_root {
                                      const GGS_AC_5F_task & in_mTaskKind) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_M_5F_tasks_2E_element (const GGS_M_5F_tasks_2E_element & inSource) ;
+  public: GGS_M_5F_tasks_2D_element (const GGS_M_5F_tasks_2D_element & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_M_5F_tasks_2E_element & operator = (const GGS_M_5F_tasks_2E_element & inSource) ;
+  public: GGS_M_5F_tasks_2D_element & operator = (const GGS_M_5F_tasks_2D_element & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_M_5F_tasks_2E_element init_21__21__21__21__21__21__21__21__21__21_ (const class GGS_lstring & inOperand0,
+  public: static GGS_M_5F_tasks_2D_element init_21__21__21__21__21__21__21__21__21__21_ (const class GGS_lstring & inOperand0,
                                                                                          const class GGS_u_33__32_ & inOperand1,
                                                                                          const class GGS_lu_33__32_ & inOperand2,
                                                                                          const class GGS_lu_33__32_ & inOperand3,
@@ -2124,9 +1839,10 @@ class GGS_M_5F_tasks_2E_element final : public AC_GALGAS_root {
                                                                                          const class GGS_AC_5F_task & inOperand9,
                                                                                          Compiler * inCompiler
                                                                                          COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 
 //--------------------------------- Setters
 
@@ -2140,38 +1856,30 @@ class GGS_M_5F_tasks_2E_element final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_tasks_2E_element ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: M_tasks.element? optional
+// Phase 1: M_tasks-element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_M_5F_tasks_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_M_5F_tasks_2D_element_3F_ {
 //--------------------------------- Private property
-  private: GGS_M_5F_tasks_2E_element mValue ;
+  private: GGS_M_5F_tasks_2D_element mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_M_5F_tasks_2E_element_3F_ (void) ;
+  public: GGS_M_5F_tasks_2D_element_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_M_5F_tasks_2E_element_3F_ (const GGS_M_5F_tasks_2E_element & inSource) ;
+  public: GGS_M_5F_tasks_2D_element_3F_ (const GGS_M_5F_tasks_2D_element & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_M_5F_tasks_2E_element_3F_ init_nil (void) ;
+  public: static GGS_M_5F_tasks_2D_element_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_M_5F_tasks_2E_element unwrappedValue (void) const {
+  public: inline GGS_M_5F_tasks_2D_element unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -2186,16 +1894,16 @@ class GGS_M_5F_tasks_2E_element_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 
 //--------------------------------- Setters
 
@@ -2209,15 +1917,7 @@ class GGS_M_5F_tasks_2E_element_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_tasks_2E_element_3F_ ;
 
 //--------------------------------------------------------------------------------------------------
 //   LEXIQUE  oa_5F_scanner
@@ -2409,9 +2109,9 @@ class cGrammar_oa_5F_grammar : public cParser_oa_5F_parser {
   public: virtual void nt_axiome_ (Lexique_oa_5F_scanner * inCompiler) ;
 
 //--- Start symbol
-  public: static void _performSourceFileParsing_ (Compiler * inCompiler,
-                                                  GGS_lstring inFileName
-                                                  COMMA_LOCATION_ARGS) ;
+  public: static void performSourceFileParsing_ (Compiler * inCompiler,
+                                                 GGS_lstring inFileName
+                                                 COMMA_LOCATION_ARGS) ;
 
   public: static void _performSourceStringParsing_ (Compiler * inCompiler,
                                                     GGS_string inSourceString,
@@ -2478,4 +2178,12 @@ void routine_println_3F_ (const class GGS_string constinArgument0,
 void routine_print_3F_ (const class GGS_string constinArgument0,
                         Compiler * inCompiler
                         COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Routine buildProject?sourceFilePath
+//--------------------------------------------------------------------------------------------------
+
+void routine_buildProject_3F_sourceFilePath (const class GGS_string constinArgument0,
+                                             Compiler * inCompiler
+                                             COMMA_LOCATION_ARGS) ;
 

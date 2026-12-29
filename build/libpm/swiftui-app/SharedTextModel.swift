@@ -10,13 +10,13 @@ let ISSUE_MARK_WIDTH = 5.0
 
 //--------------------------------------------------------------------------------------------------
 
-@Observable final class SharedTextModel : NSObject, Identifiable, NSTextStorageDelegate {
+@Observable final class SharedTextModel : NSObject, NSTextStorageDelegate {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  private var mScanner : AbstractScanner?
-  let mFileURL : URL
-  private let mTextStorage = NSTextStorage ()
+  private var mScanner : AbstractScanner? = nil
+  private var mSourceExtension : String? = nil
+  private var mTextStorage = NSTextStorage ()
 
   var documentString : String { self.mTextStorage.string }
 
@@ -31,25 +31,18 @@ let ISSUE_MARK_WIDTH = 5.0
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   var mBottomViewIsVisible = false
+  private var mTextDidChangeCallBack : (() -> Void)? = nil
   private var mWriteFileCallback : ((String) -> Void)? = nil
+  private(set) var mFileURLGetter : (() -> URL?)? = nil
   private var mPopUpMenuItems = [IdentifiableAttributedString] ()
+  var mIssues : [CompilationIssue] = []
 
   var mTopViewSelection = NSRange ()
   var mBottomViewSelection = NSRange ()
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  var mIssues : [CompilationIssue]
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  init (scanner inScanner : AbstractScanner?,
-        initialString inString : String,
-        fileURL inFileURL : URL,
-        issues inIssues : [CompilationIssue]) {
-    self.mScanner = inScanner
-    self.mIssues = inIssues
-    self.mFileURL = inFileURL
+  override init () {
     super.init ()
     noteObjectAllocation (self)
  //--- Add UndoManager observers
@@ -80,16 +73,6 @@ let ISSUE_MARK_WIDTH = 5.0
     )
   //---
     self.mTextStorage.delegate = self // NSTextStorageDelegate
-    self.mScanner?.performLexicalColoringAfterUserDefaultChange (textStorage: self.mTextStorage)
-    let attributedStr = NSMutableAttributedString (string: inString)
-    attributedStr.addAttribute (
-      .font,
-      value: NSFont (name: "Menlo", size: 16.0)!,
-      range: NSRange (location: 0, length: attributedStr.length)
-    )
-    self.mTextStorage.setAttributedString (attributedStr)
-  //--- Inutile d'en faire plus, la méthode textStorage (_:didProcessEditing:range:changeInLength)
-  //  va être appelée, la classe courante est le délégué du self.mTextStorage (NSTextStorageDelegate)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -122,8 +105,74 @@ let ISSUE_MARK_WIDTH = 5.0
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  func setScannerFromSourceExtension (_ inExtension : String?) {
+    if self.mSourceExtension != inExtension {
+      // print ("Scanner for \(inExtension, default: "<nil>")")
+      self.mSourceExtension = inExtension
+      if let sourceExtension = self.mSourceExtension {
+        self.mScanner = scannerFor (extension: sourceExtension)
+      }else{
+        self.mScanner = nil
+      }
+      self.mScanner?.performLexicalAnalysisAndColoring (
+        textStorage: self.mTextStorage,
+        editedRange: NSRange (location: 0, length: (self.mTextStorage.string as NSString).length),
+        changeInLength: (self.mTextStorage.string as NSString).length,
+        popMenuItems: &self.mPopUpMenuItems
+      )
+    }
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  func setScanner (_ inScanner : AbstractScanner?) {
+    // print ("setScanner \(inScanner, default: "<nil>")")
+    self.mScanner = inScanner
+    self.mScanner?.performLexicalAnalysisAndColoring (
+      textStorage: self.mTextStorage,
+      editedRange: NSRange (location: 0, length: (self.mTextStorage.string as NSString).length),
+      changeInLength: (self.mTextStorage.string as NSString).length,
+      popMenuItems: &self.mPopUpMenuItems
+    )
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  func setString (_ inString : String) {
+    if inString != self.mTextStorage.string {
+      // print ("setString \((inString as NSString).length)")
+      let attributedStr = NSMutableAttributedString (string: inString)
+      attributedStr.addAttribute (
+        .font,
+        value: NSFont (name: "Menlo", size: 16.0)!,
+        range: NSRange (location: 0, length: attributedStr.length)
+      )
+      self.mTextStorage.setAttributedString (attributedStr)
+    }
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  func setTextDidChangeCallBack (_ inTextDidChangeCallBack : (() -> Void)?) {
+    self.mTextDidChangeCallBack = inTextDidChangeCallBack
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
   func setWriteFileCallback (_ inWriteFileCallback : ((String) -> Void)?) {
     self.mWriteFileCallback = inWriteFileCallback
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  func setIssues (_ inIssues : [CompilationIssue]) {
+    self.mIssues = inIssues
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  func setFileURLGetter (_ inFileURLGetter : @escaping (() -> URL?)) {
+    self.mFileURLGetter = inFileURLGetter
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -140,6 +189,49 @@ let ISSUE_MARK_WIDTH = 5.0
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  func textStorage (_ textStorage: NSTextStorage,
+                    didProcessEditing inEditedMask : NSTextStorageEditActions,
+                    range inEditedRange : NSRange,
+                    changeInLength inDelta : Int) { // NSTextStorageDelegate
+//    let start = Date ()
+    // print ("didProcessEditing \(inEditedRange), \(inDelta), \(self.mScanner, default: "nil")")
+    if inEditedMask.contains (.editedCharacters) {
+      self.mWriteFileCallback? (self.mTextStorage.string)
+      self.mTextDidChangeCallBack? ()
+      self.mScanner?.performLexicalAnalysisAndColoring (
+        textStorage: self.mTextStorage,
+        editedRange: inEditedRange,
+        changeInLength: inDelta,
+        popMenuItems: &self.mPopUpMenuItems
+      )
+    //--- Update pop up menu items
+      for layoutManager in self.mTextStorage.layoutManagers {
+        for textContainer in layoutManager.textContainers {
+          if let textView = textContainer.textView as? InternalNSTextView {
+            textView.populatePopupMenuItems (self.mPopUpMenuItems)
+          }
+        }
+      }
+    //--- Update issues
+      Task { @MainActor in
+        for idx in 0 ..< self.mIssues.count {
+          let issue = self.mIssues [idx]
+          if issue.mIsValid, issue.fileURL == self.mFileURLGetter? () {
+            self.mIssues [idx].updateLocationForPreviousRange (
+              editedRange: inEditedRange,
+              changeInLength: inDelta,
+              updatedString: self.mTextStorage.string
+            )
+          }
+        }
+      }
+    }
+//    let durationMS = Int (Date ().timeIntervalSince (start) * 1000.0)
+//    print ("\(durationMS) ms")
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
   var lineCount : Int {
     let str = self.mTextStorage.string as NSString
     var n = 0
@@ -147,6 +239,63 @@ let ISSUE_MARK_WIDTH = 5.0
       n += 1
     }
     return n
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  // TextView
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  fileprivate func
+  createAndConfigureTextView (installScrollToLineNotificationObserver inFlag : Bool,
+                              popupMenuItemsBinding inPopUpMenuItemsBinding : Binding <[IdentifiableAttributedString]>) -> InternalNSTextView {
+    Task { @MainActor in
+      inPopUpMenuItemsBinding.wrappedValue = self.mPopUpMenuItems
+    }
+  //--- Création du layout manager
+    let layoutManager = InternalLayoutManager ()
+    layoutManager.allowsNonContiguousLayout = true
+    self.mTextStorage.addLayoutManager (layoutManager)
+  //-- Création du container relié
+    let greatestSize = NSSize (
+      width: CGFloat.greatestFiniteMagnitude,
+      height: CGFloat.greatestFiniteMagnitude
+    )
+    let textContainer = InternalTextContainer (size: greatestSize)
+    layoutManager.addTextContainer (textContainer)
+  //--- Création de la NSTextView reliée au container
+    let textView = InternalNSTextView (
+      textContainer: textContainer,
+      sharedTextModel: self,
+      undoManager: self.mSharedUndoManager,
+      installScrollToLineNotificationObserver: inFlag
+    )
+  //---
+    return textView
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  //  Undo / Redo
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  @objc private func updateUndoRedoStatus () {
+    if self.mCanUndo != self.mSharedUndoManager.canUndo {
+      self.mCanUndo = self.mSharedUndoManager.canUndo
+    }
+    if self.mCanRedo != self.mSharedUndoManager.canRedo {
+      self.mCanRedo = self.mSharedUndoManager.canRedo
+    }
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  func undo () {
+    self.mSharedUndoManager.undo ()
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  func redo () {
+    self.mSharedUndoManager.redo ()
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -393,74 +542,6 @@ let ISSUE_MARK_WIDTH = 5.0
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  // TextView
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  fileprivate func
-  createAndConfigureTextView (installScrollToLineNotificationObserver inFlag : Bool,
-                              popupMenuItemsBinding inPopUpMenuItemsBinding : Binding <[IdentifiableAttributedString]>) -> InternalNSTextView {
-    Task { @MainActor in
-      inPopUpMenuItemsBinding.wrappedValue = self.mPopUpMenuItems
-    }
-  //--- Création du layout manager
-    let layoutManager = InternalLayoutManager ()
-    layoutManager.allowsNonContiguousLayout = true
-    self.mTextStorage.addLayoutManager (layoutManager)
-  //-- Création du container relié
-    let greatestSize = NSSize (
-      width: CGFloat.greatestFiniteMagnitude,
-      height: CGFloat.greatestFiniteMagnitude
-    )
-    let textContainer = InternalTextContainer (size: greatestSize)
-    layoutManager.addTextContainer (textContainer)
-  //--- Création de la NSTextView reliée au container
-    let textView = InternalNSTextView (
-      textContainer: textContainer,
-      sharedTextModel: self,
-      undoManager: self.mSharedUndoManager,
-      installScrollToLineNotificationObserver: inFlag
-    )
-  //---
-    return textView
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  fileprivate func textViewIsDeiniting (_ inTextView : InternalNSTextView) {
-    if let lm = inTextView.layoutManager {
-      while lm.textContainers.count > 0 {
-        lm.removeTextContainer (at: 0)
-      }
-      self.mTextStorage.removeLayoutManager (lm)
-    }
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  //  Undo / Redo
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  @objc private func updateUndoRedoStatus () {
-    if self.mCanUndo != self.mSharedUndoManager.canUndo {
-      self.mCanUndo = self.mSharedUndoManager.canUndo
-    }
-    if self.mCanRedo != self.mSharedUndoManager.canRedo {
-      self.mCanRedo = self.mSharedUndoManager.canRedo
-    }
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  func undo () {
-    self.mSharedUndoManager.undo ()
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  func redo () {
-    self.mSharedUndoManager.redo ()
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   func selectionRange (forProposedRange inProposedSelectionRange : NSRange,
                        granularity inGranularity : NSSelectionGranularity,
@@ -482,48 +563,6 @@ let ISSUE_MARK_WIDTH = 5.0
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func textStorage (_ textStorage: NSTextStorage,
-                    didProcessEditing inEditedMask : NSTextStorageEditActions,
-                    range inEditedRange : NSRange,
-                    changeInLength inDelta : Int) { // NSTextStorageDelegate
-    if inEditedMask.contains (.editedCharacters) {
-      self.mWriteFileCallback? (self.mTextStorage.string)
-      self.mScanner?.performLexicalAnalysisAndColoring (
-        textStorage: self.mTextStorage,
-        editedRange: inEditedRange,
-        changeInLength: inDelta,
-        popMenuItems: &self.mPopUpMenuItems
-      )
-
-//      if self.mDocumentString != self.mTextStorage.string {
-//        self.mDocumentString = self.mTextStorage.string
-//      }
-    //--- Update pop up menu items
-      for layoutManager in self.mTextStorage.layoutManagers {
-        for textContainer in layoutManager.textContainers {
-          if let textView = textContainer.textView as? InternalNSTextView {
-            textView.didProcessEditing (self.mPopUpMenuItems)
-          }
-        }
-      }
-    //--- Update issues
-      Task { @MainActor in
-        for idx in 0 ..< self.mIssues.count {
-          let issue = self.mIssues [idx]
-          if issue.mIsValid, issue.fileURL == self.mFileURL {
-            self.mIssues [idx].updateLocationForPreviousRange (
-              editedRange: inEditedRange,
-              changeInLength: inDelta,
-              updatedString: self.mTextStorage.string
-            )
-          }
-        }
-      }
-    }
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -536,7 +575,7 @@ struct LexicalHilitingTextEditor : NSViewRepresentable {
   private let mInstallScrollToLineNotificationObserver : Bool
   private let mPopulateContextualMenuCallBack : (NSMenu, String, [String]) -> Void
 
-  @State private var mSharedTextModel : SharedTextModel
+  private var mSharedTextModel : SharedTextModel
 
   @Binding private var mSelection : NSRange
   @Binding private var mPopUpMenuItems : [IdentifiableAttributedString]
@@ -751,7 +790,6 @@ fileprivate final class InternalNSTextView : NSTextView, NSTextFinderClient {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   @MainActor deinit {
-    self.mSharedTextModel?.textViewIsDeiniting (self)
     noteObjectDeallocation (self)
   }
 
@@ -823,7 +861,7 @@ fileprivate final class InternalNSTextView : NSTextView, NSTextFinderClient {
    }
   //--- Underline issues
     for issue in self.mSharedTextModel?.mIssues ?? [] {
-      if issue.mIsValid, issue.fileURL == self.mSharedTextModel?.mFileURL {
+      if issue.mIsValid, issue.fileURL == self.mSharedTextModel?.mFileURLGetter? () {
         let startIndex = issue.mStartLocation
         let endIndex = startIndex + issue.length
         if let startRect = self.rectForCharacter (atIndex: startIndex),
@@ -871,7 +909,7 @@ fileprivate final class InternalNSTextView : NSTextView, NSTextFinderClient {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func didProcessEditing (_ inPopupMenuItems : [IdentifiableAttributedString]) {
+  func populatePopupMenuItems (_ inPopupMenuItems : [IdentifiableAttributedString]) {
     self.mPopUpMenuItemsCallBack? (inPopupMenuItems)
   }
 
