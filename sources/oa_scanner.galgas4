@@ -5,8 +5,8 @@
 //---------------------------------------------------------------------------*
 
 lexique oa_scanner {
-  var @string identifierString
-  var @u32 ulongValue
+  var @String identifierString
+  var @U32 ulongValue
 
 // -------------------------- identifier or key word --------------------
 // keywords can be written in lower

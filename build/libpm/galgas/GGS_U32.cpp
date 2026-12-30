@@ -1,0 +1,662 @@
+//--------------------------------------------------------------------------------------------------
+//
+//  Copyright (C) 2009, ..., 2024 Pierre Molinaro.
+//
+//--------------------------------------------------------------------------------------------------
+
+#include "all-predefined-types.h"
+#include "galgas-input-output.h"
+#include "utf32.h"
+#include "galgas-random.h"
+
+//--------------------------------------------------------------------------------------------------
+
+#ifdef PRAGMA_MARK_ALLOWED
+  #pragma mark C++ constructors
+#endif
+
+//--------------------------------------------------------------------------------------------------
+//
+//       C++ Constructors                                                                        
+//
+//--------------------------------------------------------------------------------------------------
+
+GGS_U_33__32_::GGS_U_33__32_ (void) :
+mIsValid (false),
+mU32 (0) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_U_33__32_::GGS_U_33__32_ (const uint32_t inValue) :
+mIsValid (true),
+mU32 (inValue) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_U_33__32_::GGS_U_33__32_ (const bool inValid, const uint32_t inValue) :
+mIsValid (inValid),
+mU32 (inValue) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+#ifdef PRAGMA_MARK_ALLOWED
+  #pragma mark GALGAS Class methods
+#endif
+
+//--------------------------------------------------------------------------------------------------
+//
+//       Class methods                                                                           
+//
+//--------------------------------------------------------------------------------------------------
+
+void GGS_U_33__32_::class_method_setRandomSeed (GGS_U_33__32_ inSeed
+                                           COMMA_UNUSED_LOCATION_ARGS) {
+  if (inSeed.isValid  ()) {
+    #if (COMPILE_FOR_WINDOWS == 1) || defined(__CYGWIN__)
+      srand (inSeed.u32 ()) ;
+    #else
+      srandom (inSeed.u32 ()) ;
+    #endif
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+#ifdef PRAGMA_MARK_ALLOWED
+  #pragma mark GALGAS constructors
+#endif
+
+//--------------------------------------------------------------------------------------------------
+//
+//       GALGAS Constructors                                                                     
+//
+//--------------------------------------------------------------------------------------------------
+
+GGS_U_33__32_ GGS_U_33__32_::class_func_random (UNUSED_LOCATION_ARGS) {
+  return GGS_U_33__32_ (uint32_t (galgas_random ())) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_U_33__32_ GGS_U_33__32_::class_func_max (UNUSED_LOCATION_ARGS) {
+  return GGS_U_33__32_ (UINT32_MAX) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_U_33__32_ GGS_U_33__32_::class_func_valueWithMask (const GGS_U_33__32_ & inLowerIndex,
+                                             const GGS_U_33__32_ & inUpperIndex,
+                                             Compiler * inCompiler
+                                             COMMA_LOCATION_ARGS) {
+  GGS_U_33__32_ result ;
+  if (inLowerIndex.isValid () && inUpperIndex.isValid ()) {
+    const uint32_t lowerIndex = inLowerIndex.mU32 ;
+    const uint32_t upperIndex = inUpperIndex.mU32 ;
+    if (lowerIndex > upperIndex) {
+      inCompiler->onTheFlyRunTimeError ("lower index greater than upper index" COMMA_THERE) ;
+    }else if (upperIndex > 31) {
+      inCompiler->onTheFlyRunTimeError ("upper index greater than 31" COMMA_THERE) ;
+    }else{
+      const uint32_t value = uint32_t (((1 << (upperIndex + 1)) - 1) & ~ ((1 << lowerIndex) - 1)) ;
+      result = GGS_U_33__32_ (value) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+#ifdef PRAGMA_MARK_ALLOWED
+  #pragma mark Operators
+#endif
+
+//--------------------------------------------------------------------------------------------------
+//
+//       Operators                                                                               
+//
+//--------------------------------------------------------------------------------------------------
+
+GGS_U_33__32_ GGS_U_33__32_::operator_and (const GGS_U_33__32_ & inOperand
+                                 COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
+  if (isValid () && inOperand.isValid ()) {
+    result = GGS_U_33__32_ (mU32 & inOperand.mU32) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_U_33__32_ GGS_U_33__32_::operator_or (const GGS_U_33__32_ & inOperand
+                                COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
+  if (isValid () && inOperand.isValid ()) {
+    result = GGS_U_33__32_ (mU32 | inOperand.mU32) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_U_33__32_ GGS_U_33__32_::operator_xor (const GGS_U_33__32_ & inOperand
+                                 COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
+  if (isValid () && inOperand.isValid ()) {
+    result = GGS_U_33__32_ (mU32 ^ inOperand.mU32) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_U_33__32_ GGS_U_33__32_::operator_tilde (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
+  if (isValid ()) {
+    result = GGS_U_33__32_ (~ mU32) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_U_33__32_::objectCompare (const GGS_U_33__32_ & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    if (mU32 < inOperand.mU32) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (mU32 > inOperand.mU32) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+#ifdef PRAGMA_MARK_ALLOWED
+  #pragma mark Getters
+#endif
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_S_33__32_ GGS_U_33__32_::getter_s_33__32_ (Compiler * inCompiler
+                                          COMMA_LOCATION_ARGS) const {
+  GGS_S_33__32_ result ;
+  if (mU32 > (uint32_t (INT32_MAX))) {
+    inCompiler->onTheFlyRunTimeError ("@u32 to signed value conversion overflow" COMMA_THERE) ;
+  }else{
+    result = GGS_S_33__32_ ((int32_t) mU32) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_S_36__34_ GGS_U_33__32_::getter_s_36__34_ (UNUSED_LOCATION_ARGS) const {
+  GGS_S_36__34_ result ;
+  if (isValid ()) {
+    result = GGS_S_36__34_ (int64_t (mU32)) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_U_36__34_ GGS_U_33__32_::getter_u_36__34_ (UNUSED_LOCATION_ARGS) const {
+  GGS_U_36__34_ result ;
+  if (isValid ()) {
+    result = GGS_U_36__34_ (mU32) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_F_36__34_ GGS_U_33__32_::getter_f_36__34_ (UNUSED_LOCATION_ARGS) const {
+  GGS_F_36__34_ result ;
+  if (isValid ()) {
+    result = GGS_F_36__34_ (double (mU32)) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_BigInt GGS_U_33__32_::getter_bigint (UNUSED_LOCATION_ARGS) const {
+  GGS_BigInt result ;
+  if (isValid ()) {
+    result = GGS_BigInt (BigSigned (true, mU32)) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_String GGS_U_33__32_::getter_string (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
+  if (isValid ()) {
+    String s ;
+    s.appendUnsigned (mU32) ;
+    result = GGS_String (s) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_String GGS_U_33__32_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (isValid ()) {
+    s.appendUnsigned (mU32) ;
+  }else{
+    s.appendCString ("<not built>") ;
+  }
+  return GGS_String (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_String GGS_U_33__32_::getter_hexString (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
+  if (isValid ()) {
+    String s ;
+    s.appendCString ("0x") ;
+    s.appendUnsignedHex (mU32) ;
+    result = GGS_String (s) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_String GGS_U_33__32_::getter_hexStringSeparatedBy (const GGS_Char & inSeparator,
+                                                  const GGS_U_33__32_ & inGroup,
+                                                  Compiler * inCompiler
+                                                  COMMA_LOCATION_ARGS) const {
+  GGS_String result ;
+  if (isValid () && inSeparator.isValid () && inGroup.isValid ()) {
+    const int group = (int) inGroup.u32 () ;
+    if (group <= 0) {
+      inCompiler->onTheFlyRunTimeError ("last argument should be > 0" COMMA_THERE) ;
+    }else{
+      String s ;
+      s.appendUnsignedHex (mU32) ;
+      const utf32 separator = inSeparator.charValue() ;
+      for (int i = (int) (s.length () - group) ; i > 0 ; i -= group) {
+        s.insertCharacterAtIndex (separator, i COMMA_HERE) ;
+      }
+      result = GGS_String (String ("0x") + s) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_String GGS_U_33__32_::getter_xString (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
+  if (isValid ()) {
+    String s ;
+    s.appendUnsignedHex (mU32) ;
+    result = GGS_String (s) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_U_33__32_ GGS_U_33__32_::getter_significantBitCount (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
+  if (isValid ()) {
+    uint32_t v = mU32 ;
+    uint32_t idx = 0 ;
+    while (v != 0) {
+      idx += 1 ;
+      v >>= 1 ;
+    }
+    result = GGS_U_33__32_ (idx) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_U_33__32_ GGS_U_33__32_::getter_oneBitCount (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
+  if (isValid ()) {
+    uint32_t v = mU32 ;
+    uint32_t idx = 0 ;
+    while (v != 0) {
+      idx += v & 1 ;
+      v >>= 1 ;
+    }
+    result = GGS_U_33__32_ (idx) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_U_33__32_ GGS_U_33__32_::getter_lsbIndex (Compiler * inCompiler
+                                    COMMA_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
+  uint32_t v = mU32 ;
+  if (v == 0) {
+    inCompiler->onTheFlyRunTimeError ("null receiver for lsbIndex reader" COMMA_THERE) ;
+  }else{
+    uint32_t idx = 0 ;
+    while ((v != 0) && ((v & 1) == 0)) {
+      idx += 1 ;
+      v >>= 1 ;
+    }
+    result = GGS_U_33__32_ (idx) ;
+  }
+  return result ;  
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_Bool GGS_U_33__32_::getter_isUnicodeValueAssigned (UNUSED_LOCATION_ARGS) const {
+  return GGS_Bool (utf32 (mU32).isAssigned ()) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+#ifdef PRAGMA_MARK_ALLOWED
+  #pragma mark Operations
+#endif
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_U_33__32_ GGS_U_33__32_::add_operation (const GGS_U_33__32_ & inOperand,
+                                  Compiler * inCompiler
+                                  COMMA_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
+  if (isValid () && inOperand.isValid ()) {
+    uint32_t r ;
+    const bool ovf = __builtin_add_overflow (mU32, inOperand.mU32, &r) ;
+    if (ovf) {
+      inCompiler->onTheFlyRunTimeError ("@u32 + operation overflow" COMMA_THERE) ;
+    }else{
+      result = GGS_U_33__32_ (r) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_Bool GGS_U_33__32_::getter_canAdd (const GGS_U_33__32_ & inOperand
+                                  COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
+  if (isValid () && inOperand.isValid ()) {
+    uint32_t r ;
+    const bool ovf = __builtin_add_overflow (mU32, inOperand.mU32, &r) ;
+    result = GGS_Bool (!ovf) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_U_33__32_::plusAssignOperation (const GGS_U_33__32_ inOperand,
+                                    Compiler * inCompiler
+                                    COMMA_LOCATION_ARGS) {
+  if (isValid () && inOperand.isValid ()) {
+    const bool ovf = __builtin_add_overflow (mU32, inOperand.mU32, &mU32) ;
+    if (ovf) {
+      inCompiler->onTheFlyRunTimeError ("@u32 += operation overflow" COMMA_THERE) ;
+      mIsValid = false ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_U_33__32_::minusAssignOperation (const GGS_U_33__32_ inOperand,
+                                      Compiler * inCompiler
+                                      COMMA_LOCATION_ARGS) {
+  if (isValid () && inOperand.isValid ()) {
+    const bool ovf = __builtin_sub_overflow (mU32, inOperand.mU32, &mU32) ;
+    if (ovf) {
+      inCompiler->onTheFlyRunTimeError ("@u32 -= operation overflow" COMMA_THERE) ;
+      mIsValid = false ;
+    }
+  }
+}
+
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_U_33__32_::mulAssignOperation (const GGS_U_33__32_ inOperand,
+                                    Compiler * inCompiler
+                                    COMMA_LOCATION_ARGS) {
+  if (isValid () && inOperand.isValid ()) {
+    const bool ovf = __builtin_mul_overflow (mU32, inOperand.mU32, &mU32) ;
+    if (ovf) {
+      inCompiler->onTheFlyRunTimeError ("@u32 *= operation overflow" COMMA_THERE) ;
+      mIsValid = false ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_U_33__32_::divAssignOperation (const GGS_U_33__32_ inOperand,
+                                    Compiler * inCompiler
+                                    COMMA_LOCATION_ARGS) {
+  if (isValid () && inOperand.isValid ()) {
+    if (inOperand.mU32 == 0) {
+      inCompiler->onTheFlyRunTimeError ("@u32 /= divide by zero" COMMA_THERE) ;
+      mIsValid = false ;
+    }else{
+      mU32 /= inOperand.mU32 ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_U_33__32_ GGS_U_33__32_::wrapping_add_operation (const GGS_U_33__32_ & inOperand) const {
+  GGS_U_33__32_ result ;
+  if (isValid () && inOperand.isValid ()) {
+    result = GGS_U_33__32_ (mU32 + inOperand.mU32) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_U_33__32_ GGS_U_33__32_::subtract_operation (const GGS_U_33__32_ & inOperand,
+                                        Compiler * inCompiler
+                                        COMMA_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
+  if (isValid () && inOperand.isValid ()) {
+    const uint32_t r = mU32 - inOperand.mU32 ;
+    const bool ovf = mU32 < inOperand.mU32 ;
+    if (ovf) {
+      inCompiler->onTheFlyRunTimeError ("@u32 - operation overflow" COMMA_THERE) ;
+    }else{
+      result = GGS_U_33__32_ (r) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_Bool GGS_U_33__32_::getter_canSubstract (const GGS_U_33__32_ & inOperand
+                                        COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
+  if (isValid () && inOperand.isValid ()) {
+    result = GGS_Bool (mU32 >= inOperand.mU32) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_U_33__32_ GGS_U_33__32_::wrapping_subtract_operation (const GGS_U_33__32_ & inOperand2) const {
+  GGS_U_33__32_ result ;
+  if (isValid () && inOperand2.isValid ()) {
+    result = GGS_U_33__32_ (mU32 - inOperand2.mU32) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_U_33__32_ GGS_U_33__32_::wrapping_multiply_operation (const GGS_U_33__32_ & inOperand2) const {
+  GGS_U_33__32_ result ;
+  if (isValid () && inOperand2.isValid ()) {
+    result = GGS_U_33__32_ (mU32 * inOperand2.mU32) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_U_33__32_ GGS_U_33__32_::multiply_operation (const GGS_U_33__32_ & inOperand,
+                                       Compiler * inCompiler
+                                       COMMA_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
+  if (isValid () && inOperand.isValid ()) {
+    uint32_t r ;
+    const bool ovf = __builtin_mul_overflow (mU32, inOperand.mU32, &r) ;
+    if (ovf) {
+      inCompiler->onTheFlyRunTimeError ("@u32 * operation overflow" COMMA_THERE) ;
+    }else{
+      result = GGS_U_33__32_ (r) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_Bool GGS_U_33__32_::getter_canMultiply (const GGS_U_33__32_ & inOperand
+                                       COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
+  if (isValid () && inOperand.isValid ()) {
+    uint32_t r ;
+    const bool ovf = __builtin_mul_overflow (mU32, inOperand.mU32, &r) ;
+    result = GGS_Bool (!ovf) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_U_33__32_ GGS_U_33__32_::divide_operation (const GGS_U_33__32_ & inOperand,
+                                     Compiler * inCompiler
+                                     COMMA_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
+  if (isValid () && inOperand.isValid ()) {
+    if (inOperand.mU32 == 0) {
+      inCompiler->onTheFlyRunTimeError ("@u32 divide by zero" COMMA_THERE) ;
+    }else{
+      result = GGS_U_33__32_ (mU32 / inOperand.mU32) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_Bool GGS_U_33__32_::getter_canDivide (const GGS_U_33__32_ & inOperand
+                                     COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
+  if (isValid () && inOperand.isValid ()) {
+    result = GGS_Bool (inOperand.mU32 != 0) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_U_33__32_ GGS_U_33__32_::wrapping_divide_operation (const GGS_U_33__32_ & inOperand) const {
+  GGS_U_33__32_ result ;
+  if (isValid () && inOperand.isValid ()) {
+    result = GGS_U_33__32_ ((inOperand.mU32 == 0) ? 0 : (mU32 / inOperand.mU32)) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_U_33__32_ GGS_U_33__32_::modulo_operation (const GGS_U_33__32_ & inOperand,
+                                     Compiler * inCompiler
+                                     COMMA_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
+  if (isValid () && inOperand.isValid ()) {
+    if (inOperand.mU32 == 0) {
+      inCompiler->onTheFlyRunTimeError ("@u32 divide by zero in modulo operation" COMMA_THERE) ;
+    }else{
+      result = GGS_U_33__32_ (mU32 % inOperand.mU32) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_U_33__32_ GGS_U_33__32_::left_shift_operation (const GGS_U_33__32_ inOperand,
+                                         class Compiler * /* inCompiler*/
+                                         COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
+  if (isValid () && inOperand.isValid ()) {
+    result = GGS_U_33__32_ (mU32 << (inOperand.mU32 & 31)) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_U_33__32_ GGS_U_33__32_::left_shift_operation (const GGS_BigInt inShiftOperand,
+                                         Compiler * inCompiler
+                                         COMMA_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
+  if (isValid () && inShiftOperand.isValid ()) {
+    if (inShiftOperand.bigintValue().isStrictlyNegative ()) {
+      inCompiler->onTheFlyRunTimeError ("@u32 left shift by a negative amount" COMMA_THERE) ;
+    }else{
+      result = GGS_U_33__32_ (mU32 << (inShiftOperand.bigintValue().u32 () & 31)) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_U_33__32_ GGS_U_33__32_::right_shift_operation (const GGS_U_33__32_ inOperand,
+                                                    Compiler * /* inCompiler*/
+                                                    COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
+  if (isValid () && inOperand.isValid ()) {
+    result = GGS_U_33__32_ (mU32 >> (inOperand.mU32 & 31)) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_U_33__32_ GGS_U_33__32_::right_shift_operation (const GGS_BigInt inShiftOperand,
+                                                    Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
+  if (isValid () && inShiftOperand.isValid ()) {
+    if (inShiftOperand.bigintValue().isStrictlyNegative ()) {
+      inCompiler->onTheFlyRunTimeError ("@u32 right shift by a negative amount" COMMA_THERE) ;
+    }else{
+      result = GGS_U_33__32_ (mU32 >> (inShiftOperand.bigintValue().u32 () & 31)) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------

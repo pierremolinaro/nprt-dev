@@ -88,7 +88,7 @@ template <typename INFO> class GenericMapNode final : public SharedObject {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   private: static void populateKeyList (const OptionalSharedRef <GenericMapNode> & inNode,
-                                        GGS__5B_lstring_5D_ & ioList) {
+                                        GGS__5B_LocatedString_5D_ & ioList) {
     if (inNode.isNotNil ()) {
       populateKeyList (inNode->mInfPtr, ioList) ;
       ioList.plusPlusAssignOperation (inNode->mSharedInfo->mProperty_lkey COMMA_HERE) ;
@@ -100,7 +100,7 @@ template <typename INFO> class GenericMapNode final : public SharedObject {
 
   private: static void populateKeySetFromNode (const OptionalSharedRef <GenericMapNode <INFO>> & inNode,
                                                Compiler * inCompiler,
-                                               GGS_stringset & ioSet) {
+                                               GGS_StringSet & ioSet) {
     if (inNode.isNotNil ()) {
       populateKeySetFromNode (inNode->mInfPtr, inCompiler, ioSet) ;
       ioSet.setter_insert (inNode->mSharedInfo->mProperty_lkey.mProperty_string, inCompiler COMMA_HERE) ;
@@ -226,13 +226,13 @@ template <typename INFO> class GenericMapRoot final : public SharedObject {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  public: void populateKeyList (GGS__5B_lstring_5D_ & ioList) const {
+  public: void populateKeyList (GGS__5B_LocatedString_5D_ & ioList) const {
     GenericMapNode <INFO>::populateKeyList (mRootNode, ioList) ;
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  public: void populateKeySet (GGS_stringset & ioSet,
+  public: void populateKeySet (GGS_StringSet & ioSet,
                                   Compiler * inCompiler) const {
     GenericMapNode <INFO>::populateKeySetFromNode (mRootNode, inCompiler, ioSet) ;
   }

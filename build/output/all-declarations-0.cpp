@@ -41,7 +41,7 @@ GGS_M_5F_processor GGS_M_5F_processor::init (LOCATION_ARGS) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_M_5F_processor::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_M_5F_processor::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -53,36 +53,36 @@ GGS_string GGS_M_5F_processor::getter_description (UNUSED_LOCATION_ARGS) const {
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_M_5F_processor::getter_contains (const GGS_string & inKey
+GGS_Bool GGS_M_5F_processor::getter_contains (const GGS_String & inKey
                                               COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
+    result = GGS_Bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_M_5F_processor::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS_M_5F_processor::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedRoot->count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedRoot->count ())) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_M_5F_processor::getter_locationForKey (const GGS_string & inKey,
+GGS_Location GGS_M_5F_processor::getter_locationForKey (const GGS_String & inKey,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
     const SharedGenericPtrWithValueSemantics <GGS_M_5F_processor_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
@@ -99,10 +99,10 @@ GGS_location GGS_M_5F_processor::getter_locationForKey (const GGS_string & inKey
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ GGS_M_5F_processor::getter_keyList (LOCATION_ARGS) const {
-  GGS__5B_lstring_5D_ result ;
+GGS__5B_LocatedString_5D_ GGS_M_5F_processor::getter_keyList (LOCATION_ARGS) const {
+  GGS__5B_LocatedString_5D_ result ;
   if (isValid ()) {
-    result = GGS__5B_lstring_5D_::init (THERE) ;
+    result = GGS__5B_LocatedString_5D_::init (THERE) ;
     mSharedRoot->populateKeyList (result) ;
   }
   return result ;
@@ -143,14 +143,14 @@ void GGS_M_5F_processor::performInsert (const GGS_M_5F_processor_2D_element & in
       existingNode
       COMMA_THERE
     ) ;
-    const GGS_lstring lkey = inElement.mProperty_lkey ;
+    const GGS_LocatedString lkey = inElement.mProperty_lkey ;
     if (existingNode.isNotNil ()) {
-      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
+      const GGS_Location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
       inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
     }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
       const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
       if (existingInfo.isNotNil ()) {
-        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
+        const GGS_Location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
         inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
       }
     }
@@ -191,11 +191,11 @@ GGS_M_5F_processor::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_M_5F_processor::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_M_5F_processor::getter_keySet (Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -210,7 +210,7 @@ void GGS_M_5F_processor::findNearestKey (const String & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_processor_2D_element_3F_ GGS_M_5F_processor::readSubscript__3F_ (const class GGS_string & inKey,
+GGS_M_5F_processor_2D_element_3F_ GGS_M_5F_processor::readSubscript__3F_ (const class GGS_String & inKey,
                       Compiler * /* inCompiler */
                       COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_M_5F_processor_2D_element_3F_ result ;
@@ -231,9 +231,9 @@ GGS_M_5F_processor_2D_element_3F_ GGS_M_5F_processor::readSubscript__3F_ (const 
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_processor::setter_insertKey (GGS_lstring inLKey,
-                                           GGS_u_33__32_ inArgument0,
-                                           GGS_lu_33__32_ inArgument1,
+void GGS_M_5F_processor::setter_insertKey (GGS_LocatedString inLKey,
+                                           GGS_U_33__32_ inArgument0,
+                                           GGS_LocatedU_33__32_ inArgument1,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) {
   const GGS_M_5F_processor_2D_element element (inLKey, inArgument0, inArgument1) ;
@@ -244,9 +244,9 @@ void GGS_M_5F_processor::setter_insertKey (GGS_lstring inLKey,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_processor::method_searchKey (GGS_lstring inLKey,
-                                           GGS_u_33__32_ & outArgument0,
-                                           GGS_lu_33__32_ & outArgument1,
+void GGS_M_5F_processor::method_searchKey (GGS_LocatedString inLKey,
+                                           GGS_U_33__32_ & outArgument0,
+                                           GGS_LocatedU_33__32_ & outArgument1,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) const {
   SharedGenericPtrWithValueSemantics <GGS_M_5F_processor_2D_element> info ;
@@ -270,8 +270,8 @@ void GGS_M_5F_processor::method_searchKey (GGS_lstring inLKey,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_processor::setter_setMIndexForKey (GGS_u_33__32_ inValue,
-                                                 GGS_string inKey,
+void GGS_M_5F_processor::setter_setMIndexForKey (GGS_U_33__32_ inValue,
+                                                 GGS_String inKey,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -290,8 +290,8 @@ void GGS_M_5F_processor::setter_setMIndexForKey (GGS_u_33__32_ inValue,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_processor::setter_setMStepForKey (GGS_lu_33__32_ inValue,
-                                                GGS_string inKey,
+void GGS_M_5F_processor::setter_setMStepForKey (GGS_LocatedU_33__32_ inValue,
+                                                GGS_String inKey,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -326,19 +326,19 @@ GGS_M_5F_processor_2D_element DownEnumerator_M_5F_processor::current (LOCATION_A
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring DownEnumerator_M_5F_processor::current_lkey (LOCATION_ARGS) const {
+GGS_LocatedString DownEnumerator_M_5F_processor::current_lkey (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ DownEnumerator_M_5F_processor::current_mIndex (LOCATION_ARGS) const {
+GGS_U_33__32_ DownEnumerator_M_5F_processor::current_mIndex (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mIndex ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ DownEnumerator_M_5F_processor::current_mStep (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ DownEnumerator_M_5F_processor::current_mStep (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mStep ;
 }
 
@@ -359,19 +359,19 @@ GGS_M_5F_processor_2D_element UpEnumerator_M_5F_processor::current (LOCATION_ARG
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring UpEnumerator_M_5F_processor::current_lkey (LOCATION_ARGS) const {
+GGS_LocatedString UpEnumerator_M_5F_processor::current_lkey (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ UpEnumerator_M_5F_processor::current_mIndex (LOCATION_ARGS) const {
+GGS_U_33__32_ UpEnumerator_M_5F_processor::current_mIndex (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mIndex ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ UpEnumerator_M_5F_processor::current_mStep (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ UpEnumerator_M_5F_processor::current_mStep (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mStep ;
 }
 
@@ -418,7 +418,7 @@ GGS_M_5F_network GGS_M_5F_network::init (LOCATION_ARGS) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_M_5F_network::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_M_5F_network::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -430,36 +430,36 @@ GGS_string GGS_M_5F_network::getter_description (UNUSED_LOCATION_ARGS) const {
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_M_5F_network::getter_contains (const GGS_string & inKey
+GGS_Bool GGS_M_5F_network::getter_contains (const GGS_String & inKey
                                             COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
+    result = GGS_Bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_M_5F_network::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS_M_5F_network::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedRoot->count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedRoot->count ())) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_M_5F_network::getter_locationForKey (const GGS_string & inKey,
+GGS_Location GGS_M_5F_network::getter_locationForKey (const GGS_String & inKey,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
     const SharedGenericPtrWithValueSemantics <GGS_M_5F_network_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
@@ -476,10 +476,10 @@ GGS_location GGS_M_5F_network::getter_locationForKey (const GGS_string & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ GGS_M_5F_network::getter_keyList (LOCATION_ARGS) const {
-  GGS__5B_lstring_5D_ result ;
+GGS__5B_LocatedString_5D_ GGS_M_5F_network::getter_keyList (LOCATION_ARGS) const {
+  GGS__5B_LocatedString_5D_ result ;
   if (isValid ()) {
-    result = GGS__5B_lstring_5D_::init (THERE) ;
+    result = GGS__5B_LocatedString_5D_::init (THERE) ;
     mSharedRoot->populateKeyList (result) ;
   }
   return result ;
@@ -520,14 +520,14 @@ void GGS_M_5F_network::performInsert (const GGS_M_5F_network_2D_element & inElem
       existingNode
       COMMA_THERE
     ) ;
-    const GGS_lstring lkey = inElement.mProperty_lkey ;
+    const GGS_LocatedString lkey = inElement.mProperty_lkey ;
     if (existingNode.isNotNil ()) {
-      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
+      const GGS_Location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
       inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
     }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
       const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
       if (existingInfo.isNotNil ()) {
-        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
+        const GGS_Location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
         inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
       }
     }
@@ -568,11 +568,11 @@ GGS_M_5F_network::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_M_5F_network::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_M_5F_network::getter_keySet (Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -587,7 +587,7 @@ void GGS_M_5F_network::findNearestKey (const String & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_network_2D_element_3F_ GGS_M_5F_network::readSubscript__3F_ (const class GGS_string & inKey,
+GGS_M_5F_network_2D_element_3F_ GGS_M_5F_network::readSubscript__3F_ (const class GGS_String & inKey,
                       Compiler * /* inCompiler */
                       COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_M_5F_network_2D_element_3F_ result ;
@@ -609,10 +609,10 @@ GGS_M_5F_network_2D_element_3F_ GGS_M_5F_network::readSubscript__3F_ (const clas
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_network::setter_insertKey (GGS_lstring inLKey,
-                                         GGS_u_33__32_ inArgument0,
-                                         GGS_bool inArgument1,
-                                         GGS_lu_33__32_ inArgument2,
+void GGS_M_5F_network::setter_insertKey (GGS_LocatedString inLKey,
+                                         GGS_U_33__32_ inArgument0,
+                                         GGS_Bool inArgument1,
+                                         GGS_LocatedU_33__32_ inArgument2,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) {
   const GGS_M_5F_network_2D_element element (inLKey, inArgument0, inArgument1, inArgument2) ;
@@ -623,10 +623,10 @@ void GGS_M_5F_network::setter_insertKey (GGS_lstring inLKey,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_network::method_searchKey (GGS_lstring inLKey,
-                                         GGS_u_33__32_ & outArgument0,
-                                         GGS_bool & outArgument1,
-                                         GGS_lu_33__32_ & outArgument2,
+void GGS_M_5F_network::method_searchKey (GGS_LocatedString inLKey,
+                                         GGS_U_33__32_ & outArgument0,
+                                         GGS_Bool & outArgument1,
+                                         GGS_LocatedU_33__32_ & outArgument2,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) const {
   SharedGenericPtrWithValueSemantics <GGS_M_5F_network_2D_element> info ;
@@ -652,8 +652,8 @@ void GGS_M_5F_network::method_searchKey (GGS_lstring inLKey,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_network::setter_setMIndexForKey (GGS_u_33__32_ inValue,
-                                               GGS_string inKey,
+void GGS_M_5F_network::setter_setMIndexForKey (GGS_U_33__32_ inValue,
+                                               GGS_String inKey,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -672,8 +672,8 @@ void GGS_M_5F_network::setter_setMIndexForKey (GGS_u_33__32_ inValue,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_network::setter_setMCANnetworkForKey (GGS_bool inValue,
-                                                    GGS_string inKey,
+void GGS_M_5F_network::setter_setMCANnetworkForKey (GGS_Bool inValue,
+                                                    GGS_String inKey,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -692,8 +692,8 @@ void GGS_M_5F_network::setter_setMCANnetworkForKey (GGS_bool inValue,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_network::setter_setMScalingFactorForKey (GGS_lu_33__32_ inValue,
-                                                       GGS_string inKey,
+void GGS_M_5F_network::setter_setMScalingFactorForKey (GGS_LocatedU_33__32_ inValue,
+                                                       GGS_String inKey,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -728,25 +728,25 @@ GGS_M_5F_network_2D_element DownEnumerator_M_5F_network::current (LOCATION_ARGS)
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring DownEnumerator_M_5F_network::current_lkey (LOCATION_ARGS) const {
+GGS_LocatedString DownEnumerator_M_5F_network::current_lkey (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ DownEnumerator_M_5F_network::current_mIndex (LOCATION_ARGS) const {
+GGS_U_33__32_ DownEnumerator_M_5F_network::current_mIndex (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mIndex ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool DownEnumerator_M_5F_network::current_mCANnetwork (LOCATION_ARGS) const {
+GGS_Bool DownEnumerator_M_5F_network::current_mCANnetwork (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mCANnetwork ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ DownEnumerator_M_5F_network::current_mScalingFactor (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ DownEnumerator_M_5F_network::current_mScalingFactor (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mScalingFactor ;
 }
 
@@ -767,25 +767,25 @@ GGS_M_5F_network_2D_element UpEnumerator_M_5F_network::current (LOCATION_ARGS) c
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring UpEnumerator_M_5F_network::current_lkey (LOCATION_ARGS) const {
+GGS_LocatedString UpEnumerator_M_5F_network::current_lkey (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ UpEnumerator_M_5F_network::current_mIndex (LOCATION_ARGS) const {
+GGS_U_33__32_ UpEnumerator_M_5F_network::current_mIndex (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mIndex ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool UpEnumerator_M_5F_network::current_mCANnetwork (LOCATION_ARGS) const {
+GGS_Bool UpEnumerator_M_5F_network::current_mCANnetwork (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mCANnetwork ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ UpEnumerator_M_5F_network::current_mScalingFactor (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ UpEnumerator_M_5F_network::current_mScalingFactor (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mScalingFactor ;
 }
 
@@ -941,7 +941,7 @@ GGS_AC_5F_canMessage () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_C_5F_canMessageFromMessage GGS_C_5F_canMessageFromMessage::
-init_21_ (const GGS_u_33__32_ & in_mMessageIndex,
+init_21_ (const GGS_U_33__32_ & in_mMessageIndex,
           Compiler * inCompiler
           COMMA_LOCATION_ARGS) {
   cPtr_C_5F_canMessageFromMessage * object = nullptr ;
@@ -955,7 +955,7 @@ init_21_ (const GGS_u_33__32_ & in_mMessageIndex,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_C_5F_canMessageFromMessage::
-C_5F_canMessageFromMessage_init_21_ (const GGS_u_33__32_ & in_mMessageIndex,
+C_5F_canMessageFromMessage_init_21_ (const GGS_U_33__32_ & in_mMessageIndex,
                                      Compiler * /* inCompiler */) {
   mProperty_mMessageIndex = in_mMessageIndex ;
 }
@@ -968,9 +968,9 @@ GGS_AC_5F_canMessage (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_C_5F_canMessageFromMessage::readProperty_mMessageIndex (void) const {
+GGS_U_33__32_ GGS_C_5F_canMessageFromMessage::readProperty_mMessageIndex (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_u_33__32_ () ;
+    return GGS_U_33__32_ () ;
   }else{
     cPtr_C_5F_canMessageFromMessage * p = (cPtr_C_5F_canMessageFromMessage *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_C_5F_canMessageFromMessage) ;
@@ -980,7 +980,7 @@ GGS_u_33__32_ GGS_C_5F_canMessageFromMessage::readProperty_mMessageIndex (void) 
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_C_5F_canMessageFromMessage::setProperty_mMessageIndex (const GGS_u_33__32_ & inValue) {
+void GGS_C_5F_canMessageFromMessage::setProperty_mMessageIndex (const GGS_U_33__32_ & inValue) {
   if (nullptr != mObjectPtr) {
     cPtr_C_5F_canMessageFromMessage * p = (cPtr_C_5F_canMessageFromMessage *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_C_5F_canMessageFromMessage) ;
@@ -999,7 +999,7 @@ mProperty_mMessageIndex () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_C_5F_canMessageFromMessage::cPtr_C_5F_canMessageFromMessage (const GGS_u_33__32_ & in_mMessageIndex,
+cPtr_C_5F_canMessageFromMessage::cPtr_C_5F_canMessageFromMessage (const GGS_U_33__32_ & in_mMessageIndex,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) :
 cPtr_AC_5F_canMessage (inCompiler COMMA_THERE),
@@ -1044,7 +1044,7 @@ GGS_AC_5F_canMessage () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_C_5F_canMessageFromTask GGS_C_5F_canMessageFromTask::
-init_21_ (const GGS_u_33__32_ & in_mTaskIndex,
+init_21_ (const GGS_U_33__32_ & in_mTaskIndex,
           Compiler * inCompiler
           COMMA_LOCATION_ARGS) {
   cPtr_C_5F_canMessageFromTask * object = nullptr ;
@@ -1058,7 +1058,7 @@ init_21_ (const GGS_u_33__32_ & in_mTaskIndex,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_C_5F_canMessageFromTask::
-C_5F_canMessageFromTask_init_21_ (const GGS_u_33__32_ & in_mTaskIndex,
+C_5F_canMessageFromTask_init_21_ (const GGS_U_33__32_ & in_mTaskIndex,
                                   Compiler * /* inCompiler */) {
   mProperty_mTaskIndex = in_mTaskIndex ;
 }
@@ -1071,9 +1071,9 @@ GGS_AC_5F_canMessage (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_C_5F_canMessageFromTask::readProperty_mTaskIndex (void) const {
+GGS_U_33__32_ GGS_C_5F_canMessageFromTask::readProperty_mTaskIndex (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_u_33__32_ () ;
+    return GGS_U_33__32_ () ;
   }else{
     cPtr_C_5F_canMessageFromTask * p = (cPtr_C_5F_canMessageFromTask *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_C_5F_canMessageFromTask) ;
@@ -1083,7 +1083,7 @@ GGS_u_33__32_ GGS_C_5F_canMessageFromTask::readProperty_mTaskIndex (void) const 
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_C_5F_canMessageFromTask::setProperty_mTaskIndex (const GGS_u_33__32_ & inValue) {
+void GGS_C_5F_canMessageFromTask::setProperty_mTaskIndex (const GGS_U_33__32_ & inValue) {
   if (nullptr != mObjectPtr) {
     cPtr_C_5F_canMessageFromTask * p = (cPtr_C_5F_canMessageFromTask *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_C_5F_canMessageFromTask) ;
@@ -1102,7 +1102,7 @@ mProperty_mTaskIndex () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_C_5F_canMessageFromTask::cPtr_C_5F_canMessageFromTask (const GGS_u_33__32_ & in_mTaskIndex,
+cPtr_C_5F_canMessageFromTask::cPtr_C_5F_canMessageFromTask (const GGS_U_33__32_ & in_mTaskIndex,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) :
 cPtr_AC_5F_canMessage (inCompiler COMMA_THERE),
@@ -1159,7 +1159,7 @@ GGS_M_5F_messages GGS_M_5F_messages::init (LOCATION_ARGS) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_M_5F_messages::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_M_5F_messages::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -1171,36 +1171,36 @@ GGS_string GGS_M_5F_messages::getter_description (UNUSED_LOCATION_ARGS) const {
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_M_5F_messages::getter_contains (const GGS_string & inKey
+GGS_Bool GGS_M_5F_messages::getter_contains (const GGS_String & inKey
                                              COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
+    result = GGS_Bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_M_5F_messages::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS_M_5F_messages::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedRoot->count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedRoot->count ())) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_M_5F_messages::getter_locationForKey (const GGS_string & inKey,
+GGS_Location GGS_M_5F_messages::getter_locationForKey (const GGS_String & inKey,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
     const SharedGenericPtrWithValueSemantics <GGS_M_5F_messages_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
@@ -1217,10 +1217,10 @@ GGS_location GGS_M_5F_messages::getter_locationForKey (const GGS_string & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ GGS_M_5F_messages::getter_keyList (LOCATION_ARGS) const {
-  GGS__5B_lstring_5D_ result ;
+GGS__5B_LocatedString_5D_ GGS_M_5F_messages::getter_keyList (LOCATION_ARGS) const {
+  GGS__5B_LocatedString_5D_ result ;
   if (isValid ()) {
-    result = GGS__5B_lstring_5D_::init (THERE) ;
+    result = GGS__5B_LocatedString_5D_::init (THERE) ;
     mSharedRoot->populateKeyList (result) ;
   }
   return result ;
@@ -1261,14 +1261,14 @@ void GGS_M_5F_messages::performInsert (const GGS_M_5F_messages_2D_element & inEl
       existingNode
       COMMA_THERE
     ) ;
-    const GGS_lstring lkey = inElement.mProperty_lkey ;
+    const GGS_LocatedString lkey = inElement.mProperty_lkey ;
     if (existingNode.isNotNil ()) {
-      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
+      const GGS_Location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
       inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
     }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
       const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
       if (existingInfo.isNotNil ()) {
-        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
+        const GGS_Location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
         inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
       }
     }
@@ -1309,11 +1309,11 @@ GGS_M_5F_messages::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_M_5F_messages::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_M_5F_messages::getter_keySet (Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -1328,7 +1328,7 @@ void GGS_M_5F_messages::findNearestKey (const String & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_messages_2D_element_3F_ GGS_M_5F_messages::readSubscript__3F_ (const class GGS_string & inKey,
+GGS_M_5F_messages_2D_element_3F_ GGS_M_5F_messages::readSubscript__3F_ (const class GGS_String & inKey,
                       Compiler * /* inCompiler */
                       COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_M_5F_messages_2D_element_3F_ result ;
@@ -1356,15 +1356,15 @@ GGS_M_5F_messages_2D_element_3F_ GGS_M_5F_messages::readSubscript__3F_ (const cl
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_messages::setter_insertKey (GGS_lstring inLKey,
-                                          GGS_u_33__32_ inArgument0,
-                                          GGS_lu_33__32_ inArgument1,
-                                          GGS_u_33__32_ inArgument2,
-                                          GGS_lu_33__32_ inArgument3,
-                                          GGS_lu_33__32_ inArgument4,
-                                          GGS_lu_33__32_ inArgument5,
-                                          GGS_lu_33__32_ inArgument6,
-                                          GGS_lu_33__32_ inArgument7,
+void GGS_M_5F_messages::setter_insertKey (GGS_LocatedString inLKey,
+                                          GGS_U_33__32_ inArgument0,
+                                          GGS_LocatedU_33__32_ inArgument1,
+                                          GGS_U_33__32_ inArgument2,
+                                          GGS_LocatedU_33__32_ inArgument3,
+                                          GGS_LocatedU_33__32_ inArgument4,
+                                          GGS_LocatedU_33__32_ inArgument5,
+                                          GGS_LocatedU_33__32_ inArgument6,
+                                          GGS_LocatedU_33__32_ inArgument7,
                                           GGS_AC_5F_canMessage inArgument8,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) {
@@ -1376,15 +1376,15 @@ void GGS_M_5F_messages::setter_insertKey (GGS_lstring inLKey,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_messages::method_searchKey (GGS_lstring inLKey,
-                                          GGS_u_33__32_ & outArgument0,
-                                          GGS_lu_33__32_ & outArgument1,
-                                          GGS_u_33__32_ & outArgument2,
-                                          GGS_lu_33__32_ & outArgument3,
-                                          GGS_lu_33__32_ & outArgument4,
-                                          GGS_lu_33__32_ & outArgument5,
-                                          GGS_lu_33__32_ & outArgument6,
-                                          GGS_lu_33__32_ & outArgument7,
+void GGS_M_5F_messages::method_searchKey (GGS_LocatedString inLKey,
+                                          GGS_U_33__32_ & outArgument0,
+                                          GGS_LocatedU_33__32_ & outArgument1,
+                                          GGS_U_33__32_ & outArgument2,
+                                          GGS_LocatedU_33__32_ & outArgument3,
+                                          GGS_LocatedU_33__32_ & outArgument4,
+                                          GGS_LocatedU_33__32_ & outArgument5,
+                                          GGS_LocatedU_33__32_ & outArgument6,
+                                          GGS_LocatedU_33__32_ & outArgument7,
                                           GGS_AC_5F_canMessage & outArgument8,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) const {
@@ -1423,8 +1423,8 @@ void GGS_M_5F_messages::method_searchKey (GGS_lstring inLKey,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_messages::setter_setMIndexForKey (GGS_u_33__32_ inValue,
-                                                GGS_string inKey,
+void GGS_M_5F_messages::setter_setMIndexForKey (GGS_U_33__32_ inValue,
+                                                GGS_String inKey,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -1443,8 +1443,8 @@ void GGS_M_5F_messages::setter_setMIndexForKey (GGS_u_33__32_ inValue,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_messages::setter_setMClassForKey (GGS_lu_33__32_ inValue,
-                                                GGS_string inKey,
+void GGS_M_5F_messages::setter_setMClassForKey (GGS_LocatedU_33__32_ inValue,
+                                                GGS_String inKey,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -1463,8 +1463,8 @@ void GGS_M_5F_messages::setter_setMClassForKey (GGS_lu_33__32_ inValue,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_messages::setter_setMNetworkIndexForKey (GGS_u_33__32_ inValue,
-                                                       GGS_string inKey,
+void GGS_M_5F_messages::setter_setMNetworkIndexForKey (GGS_U_33__32_ inValue,
+                                                       GGS_String inKey,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -1483,8 +1483,8 @@ void GGS_M_5F_messages::setter_setMNetworkIndexForKey (GGS_u_33__32_ inValue,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_messages::setter_setMBytesCountForKey (GGS_lu_33__32_ inValue,
-                                                     GGS_string inKey,
+void GGS_M_5F_messages::setter_setMBytesCountForKey (GGS_LocatedU_33__32_ inValue,
+                                                     GGS_String inKey,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -1503,8 +1503,8 @@ void GGS_M_5F_messages::setter_setMBytesCountForKey (GGS_lu_33__32_ inValue,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_messages::setter_setMPriorityForKey (GGS_lu_33__32_ inValue,
-                                                   GGS_string inKey,
+void GGS_M_5F_messages::setter_setMPriorityForKey (GGS_LocatedU_33__32_ inValue,
+                                                   GGS_String inKey,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -1523,8 +1523,8 @@ void GGS_M_5F_messages::setter_setMPriorityForKey (GGS_lu_33__32_ inValue,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_messages::setter_setMOffsetForKey (GGS_lu_33__32_ inValue,
-                                                 GGS_string inKey,
+void GGS_M_5F_messages::setter_setMOffsetForKey (GGS_LocatedU_33__32_ inValue,
+                                                 GGS_String inKey,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -1543,8 +1543,8 @@ void GGS_M_5F_messages::setter_setMOffsetForKey (GGS_lu_33__32_ inValue,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_messages::setter_setMDeadlineForKey (GGS_lu_33__32_ inValue,
-                                                   GGS_string inKey,
+void GGS_M_5F_messages::setter_setMDeadlineForKey (GGS_LocatedU_33__32_ inValue,
+                                                   GGS_String inKey,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -1563,8 +1563,8 @@ void GGS_M_5F_messages::setter_setMDeadlineForKey (GGS_lu_33__32_ inValue,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_messages::setter_setMPeriodForKey (GGS_lu_33__32_ inValue,
-                                                 GGS_string inKey,
+void GGS_M_5F_messages::setter_setMPeriodForKey (GGS_LocatedU_33__32_ inValue,
+                                                 GGS_String inKey,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -1584,7 +1584,7 @@ void GGS_M_5F_messages::setter_setMPeriodForKey (GGS_lu_33__32_ inValue,
 //--------------------------------------------------------------------------------------------------
 
 void GGS_M_5F_messages::setter_setMMessageKindForKey (GGS_AC_5F_canMessage inValue,
-                                                      GGS_string inKey,
+                                                      GGS_String inKey,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -1619,55 +1619,55 @@ GGS_M_5F_messages_2D_element DownEnumerator_M_5F_messages::current (LOCATION_ARG
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring DownEnumerator_M_5F_messages::current_lkey (LOCATION_ARGS) const {
+GGS_LocatedString DownEnumerator_M_5F_messages::current_lkey (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ DownEnumerator_M_5F_messages::current_mIndex (LOCATION_ARGS) const {
+GGS_U_33__32_ DownEnumerator_M_5F_messages::current_mIndex (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mIndex ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ DownEnumerator_M_5F_messages::current_mClass (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ DownEnumerator_M_5F_messages::current_mClass (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mClass ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ DownEnumerator_M_5F_messages::current_mNetworkIndex (LOCATION_ARGS) const {
+GGS_U_33__32_ DownEnumerator_M_5F_messages::current_mNetworkIndex (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mNetworkIndex ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ DownEnumerator_M_5F_messages::current_mBytesCount (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ DownEnumerator_M_5F_messages::current_mBytesCount (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mBytesCount ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ DownEnumerator_M_5F_messages::current_mPriority (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ DownEnumerator_M_5F_messages::current_mPriority (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mPriority ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ DownEnumerator_M_5F_messages::current_mOffset (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ DownEnumerator_M_5F_messages::current_mOffset (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mOffset ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ DownEnumerator_M_5F_messages::current_mDeadline (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ DownEnumerator_M_5F_messages::current_mDeadline (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mDeadline ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ DownEnumerator_M_5F_messages::current_mPeriod (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ DownEnumerator_M_5F_messages::current_mPeriod (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mPeriod ;
 }
 
@@ -1694,55 +1694,55 @@ GGS_M_5F_messages_2D_element UpEnumerator_M_5F_messages::current (LOCATION_ARGS)
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring UpEnumerator_M_5F_messages::current_lkey (LOCATION_ARGS) const {
+GGS_LocatedString UpEnumerator_M_5F_messages::current_lkey (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ UpEnumerator_M_5F_messages::current_mIndex (LOCATION_ARGS) const {
+GGS_U_33__32_ UpEnumerator_M_5F_messages::current_mIndex (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mIndex ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ UpEnumerator_M_5F_messages::current_mClass (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ UpEnumerator_M_5F_messages::current_mClass (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mClass ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ UpEnumerator_M_5F_messages::current_mNetworkIndex (LOCATION_ARGS) const {
+GGS_U_33__32_ UpEnumerator_M_5F_messages::current_mNetworkIndex (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mNetworkIndex ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ UpEnumerator_M_5F_messages::current_mBytesCount (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ UpEnumerator_M_5F_messages::current_mBytesCount (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mBytesCount ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ UpEnumerator_M_5F_messages::current_mPriority (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ UpEnumerator_M_5F_messages::current_mPriority (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mPriority ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ UpEnumerator_M_5F_messages::current_mOffset (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ UpEnumerator_M_5F_messages::current_mOffset (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mOffset ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ UpEnumerator_M_5F_messages::current_mDeadline (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ UpEnumerator_M_5F_messages::current_mDeadline (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mDeadline ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ UpEnumerator_M_5F_messages::current_mPeriod (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ UpEnumerator_M_5F_messages::current_mPeriod (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mPeriod ;
 }
 
@@ -1904,8 +1904,8 @@ GGS_AC_5F_task () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_C_5F_taskDependsFromTask GGS_C_5F_taskDependsFromTask::
-init_21__21_ (const GGS_u_33__32_ & in_mTask,
-              const GGS_lu_33__32_ & in_mEvery,
+init_21__21_ (const GGS_U_33__32_ & in_mTask,
+              const GGS_LocatedU_33__32_ & in_mEvery,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
   cPtr_C_5F_taskDependsFromTask * object = nullptr ;
@@ -1919,8 +1919,8 @@ init_21__21_ (const GGS_u_33__32_ & in_mTask,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_C_5F_taskDependsFromTask::
-C_5F_taskDependsFromTask_init_21__21_ (const GGS_u_33__32_ & in_mTask,
-                                       const GGS_lu_33__32_ & in_mEvery,
+C_5F_taskDependsFromTask_init_21__21_ (const GGS_U_33__32_ & in_mTask,
+                                       const GGS_LocatedU_33__32_ & in_mEvery,
                                        Compiler * /* inCompiler */) {
   mProperty_mTask = in_mTask ;
   mProperty_mEvery = in_mEvery ;
@@ -1934,9 +1934,9 @@ GGS_AC_5F_task (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_C_5F_taskDependsFromTask::readProperty_mTask (void) const {
+GGS_U_33__32_ GGS_C_5F_taskDependsFromTask::readProperty_mTask (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_u_33__32_ () ;
+    return GGS_U_33__32_ () ;
   }else{
     cPtr_C_5F_taskDependsFromTask * p = (cPtr_C_5F_taskDependsFromTask *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_C_5F_taskDependsFromTask) ;
@@ -1946,7 +1946,7 @@ GGS_u_33__32_ GGS_C_5F_taskDependsFromTask::readProperty_mTask (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_C_5F_taskDependsFromTask::setProperty_mTask (const GGS_u_33__32_ & inValue) {
+void GGS_C_5F_taskDependsFromTask::setProperty_mTask (const GGS_U_33__32_ & inValue) {
   if (nullptr != mObjectPtr) {
     cPtr_C_5F_taskDependsFromTask * p = (cPtr_C_5F_taskDependsFromTask *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_C_5F_taskDependsFromTask) ;
@@ -1956,9 +1956,9 @@ void GGS_C_5F_taskDependsFromTask::setProperty_mTask (const GGS_u_33__32_ & inVa
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ GGS_C_5F_taskDependsFromTask::readProperty_mEvery (void) const {
+GGS_LocatedU_33__32_ GGS_C_5F_taskDependsFromTask::readProperty_mEvery (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lu_33__32_ () ;
+    return GGS_LocatedU_33__32_ () ;
   }else{
     cPtr_C_5F_taskDependsFromTask * p = (cPtr_C_5F_taskDependsFromTask *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_C_5F_taskDependsFromTask) ;
@@ -1968,7 +1968,7 @@ GGS_lu_33__32_ GGS_C_5F_taskDependsFromTask::readProperty_mEvery (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_C_5F_taskDependsFromTask::setProperty_mEvery (const GGS_lu_33__32_ & inValue) {
+void GGS_C_5F_taskDependsFromTask::setProperty_mEvery (const GGS_LocatedU_33__32_ & inValue) {
   if (nullptr != mObjectPtr) {
     cPtr_C_5F_taskDependsFromTask * p = (cPtr_C_5F_taskDependsFromTask *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_C_5F_taskDependsFromTask) ;
@@ -1988,8 +1988,8 @@ mProperty_mEvery () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_C_5F_taskDependsFromTask::cPtr_C_5F_taskDependsFromTask (const GGS_u_33__32_ & in_mTask,
-                                                              const GGS_lu_33__32_ & in_mEvery,
+cPtr_C_5F_taskDependsFromTask::cPtr_C_5F_taskDependsFromTask (const GGS_U_33__32_ & in_mTask,
+                                                              const GGS_LocatedU_33__32_ & in_mEvery,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) :
 cPtr_AC_5F_task (inCompiler COMMA_THERE),
@@ -2036,8 +2036,8 @@ GGS_AC_5F_task () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_C_5F_taskDependsFromMessage GGS_C_5F_taskDependsFromMessage::
-init_21__21_ (const GGS_u_33__32_ & in_mMessage,
-              const GGS_lu_33__32_ & in_mEvery,
+init_21__21_ (const GGS_U_33__32_ & in_mMessage,
+              const GGS_LocatedU_33__32_ & in_mEvery,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
   cPtr_C_5F_taskDependsFromMessage * object = nullptr ;
@@ -2051,8 +2051,8 @@ init_21__21_ (const GGS_u_33__32_ & in_mMessage,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_C_5F_taskDependsFromMessage::
-C_5F_taskDependsFromMessage_init_21__21_ (const GGS_u_33__32_ & in_mMessage,
-                                          const GGS_lu_33__32_ & in_mEvery,
+C_5F_taskDependsFromMessage_init_21__21_ (const GGS_U_33__32_ & in_mMessage,
+                                          const GGS_LocatedU_33__32_ & in_mEvery,
                                           Compiler * /* inCompiler */) {
   mProperty_mMessage = in_mMessage ;
   mProperty_mEvery = in_mEvery ;
@@ -2066,9 +2066,9 @@ GGS_AC_5F_task (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_C_5F_taskDependsFromMessage::readProperty_mMessage (void) const {
+GGS_U_33__32_ GGS_C_5F_taskDependsFromMessage::readProperty_mMessage (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_u_33__32_ () ;
+    return GGS_U_33__32_ () ;
   }else{
     cPtr_C_5F_taskDependsFromMessage * p = (cPtr_C_5F_taskDependsFromMessage *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_C_5F_taskDependsFromMessage) ;
@@ -2078,7 +2078,7 @@ GGS_u_33__32_ GGS_C_5F_taskDependsFromMessage::readProperty_mMessage (void) cons
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_C_5F_taskDependsFromMessage::setProperty_mMessage (const GGS_u_33__32_ & inValue) {
+void GGS_C_5F_taskDependsFromMessage::setProperty_mMessage (const GGS_U_33__32_ & inValue) {
   if (nullptr != mObjectPtr) {
     cPtr_C_5F_taskDependsFromMessage * p = (cPtr_C_5F_taskDependsFromMessage *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_C_5F_taskDependsFromMessage) ;
@@ -2088,9 +2088,9 @@ void GGS_C_5F_taskDependsFromMessage::setProperty_mMessage (const GGS_u_33__32_ 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ GGS_C_5F_taskDependsFromMessage::readProperty_mEvery (void) const {
+GGS_LocatedU_33__32_ GGS_C_5F_taskDependsFromMessage::readProperty_mEvery (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lu_33__32_ () ;
+    return GGS_LocatedU_33__32_ () ;
   }else{
     cPtr_C_5F_taskDependsFromMessage * p = (cPtr_C_5F_taskDependsFromMessage *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_C_5F_taskDependsFromMessage) ;
@@ -2100,7 +2100,7 @@ GGS_lu_33__32_ GGS_C_5F_taskDependsFromMessage::readProperty_mEvery (void) const
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_C_5F_taskDependsFromMessage::setProperty_mEvery (const GGS_lu_33__32_ & inValue) {
+void GGS_C_5F_taskDependsFromMessage::setProperty_mEvery (const GGS_LocatedU_33__32_ & inValue) {
   if (nullptr != mObjectPtr) {
     cPtr_C_5F_taskDependsFromMessage * p = (cPtr_C_5F_taskDependsFromMessage *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_C_5F_taskDependsFromMessage) ;
@@ -2120,8 +2120,8 @@ mProperty_mEvery () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_C_5F_taskDependsFromMessage::cPtr_C_5F_taskDependsFromMessage (const GGS_u_33__32_ & in_mMessage,
-                                                                    const GGS_lu_33__32_ & in_mEvery,
+cPtr_C_5F_taskDependsFromMessage::cPtr_C_5F_taskDependsFromMessage (const GGS_U_33__32_ & in_mMessage,
+                                                                    const GGS_LocatedU_33__32_ & in_mEvery,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) :
 cPtr_AC_5F_task (inCompiler COMMA_THERE),
@@ -2180,7 +2180,7 @@ GGS_M_5F_tasks GGS_M_5F_tasks::init (LOCATION_ARGS) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_M_5F_tasks::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_M_5F_tasks::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -2192,36 +2192,36 @@ GGS_string GGS_M_5F_tasks::getter_description (UNUSED_LOCATION_ARGS) const {
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_M_5F_tasks::getter_contains (const GGS_string & inKey
+GGS_Bool GGS_M_5F_tasks::getter_contains (const GGS_String & inKey
                                           COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
+    result = GGS_Bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_M_5F_tasks::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS_M_5F_tasks::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedRoot->count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedRoot->count ())) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_M_5F_tasks::getter_locationForKey (const GGS_string & inKey,
+GGS_Location GGS_M_5F_tasks::getter_locationForKey (const GGS_String & inKey,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
     const SharedGenericPtrWithValueSemantics <GGS_M_5F_tasks_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
@@ -2238,10 +2238,10 @@ GGS_location GGS_M_5F_tasks::getter_locationForKey (const GGS_string & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ GGS_M_5F_tasks::getter_keyList (LOCATION_ARGS) const {
-  GGS__5B_lstring_5D_ result ;
+GGS__5B_LocatedString_5D_ GGS_M_5F_tasks::getter_keyList (LOCATION_ARGS) const {
+  GGS__5B_LocatedString_5D_ result ;
   if (isValid ()) {
-    result = GGS__5B_lstring_5D_::init (THERE) ;
+    result = GGS__5B_LocatedString_5D_::init (THERE) ;
     mSharedRoot->populateKeyList (result) ;
   }
   return result ;
@@ -2282,14 +2282,14 @@ void GGS_M_5F_tasks::performInsert (const GGS_M_5F_tasks_2D_element & inElement,
       existingNode
       COMMA_THERE
     ) ;
-    const GGS_lstring lkey = inElement.mProperty_lkey ;
+    const GGS_LocatedString lkey = inElement.mProperty_lkey ;
     if (existingNode.isNotNil ()) {
-      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
+      const GGS_Location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
       inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
     }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
       const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
       if (existingInfo.isNotNil ()) {
-        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
+        const GGS_Location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
         inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
       }
     }
@@ -2330,11 +2330,11 @@ GGS_M_5F_tasks::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_M_5F_tasks::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_M_5F_tasks::getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -2349,7 +2349,7 @@ void GGS_M_5F_tasks::findNearestKey (const String & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_tasks_2D_element_3F_ GGS_M_5F_tasks::readSubscript__3F_ (const class GGS_string & inKey,
+GGS_M_5F_tasks_2D_element_3F_ GGS_M_5F_tasks::readSubscript__3F_ (const class GGS_String & inKey,
                       Compiler * /* inCompiler */
                       COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_M_5F_tasks_2D_element_3F_ result ;
@@ -2377,15 +2377,15 @@ GGS_M_5F_tasks_2D_element_3F_ GGS_M_5F_tasks::readSubscript__3F_ (const class GG
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_tasks::setter_insertKey (GGS_lstring inLKey,
-                                       GGS_u_33__32_ inArgument0,
-                                       GGS_lu_33__32_ inArgument1,
-                                       GGS_lu_33__32_ inArgument2,
-                                       GGS_lu_33__32_ inArgument3,
-                                       GGS_lu_33__32_ inArgument4,
-                                       GGS_lu_33__32_ inArgument5,
-                                       GGS_u_33__32_ inArgument6,
-                                       GGS_lu_33__32_ inArgument7,
+void GGS_M_5F_tasks::setter_insertKey (GGS_LocatedString inLKey,
+                                       GGS_U_33__32_ inArgument0,
+                                       GGS_LocatedU_33__32_ inArgument1,
+                                       GGS_LocatedU_33__32_ inArgument2,
+                                       GGS_LocatedU_33__32_ inArgument3,
+                                       GGS_LocatedU_33__32_ inArgument4,
+                                       GGS_LocatedU_33__32_ inArgument5,
+                                       GGS_U_33__32_ inArgument6,
+                                       GGS_LocatedU_33__32_ inArgument7,
                                        GGS_AC_5F_task inArgument8,
                                        Compiler * inCompiler
                                        COMMA_LOCATION_ARGS) {
@@ -2397,15 +2397,15 @@ void GGS_M_5F_tasks::setter_insertKey (GGS_lstring inLKey,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_tasks::method_searchKey (GGS_lstring inLKey,
-                                       GGS_u_33__32_ & outArgument0,
-                                       GGS_lu_33__32_ & outArgument1,
-                                       GGS_lu_33__32_ & outArgument2,
-                                       GGS_lu_33__32_ & outArgument3,
-                                       GGS_lu_33__32_ & outArgument4,
-                                       GGS_lu_33__32_ & outArgument5,
-                                       GGS_u_33__32_ & outArgument6,
-                                       GGS_lu_33__32_ & outArgument7,
+void GGS_M_5F_tasks::method_searchKey (GGS_LocatedString inLKey,
+                                       GGS_U_33__32_ & outArgument0,
+                                       GGS_LocatedU_33__32_ & outArgument1,
+                                       GGS_LocatedU_33__32_ & outArgument2,
+                                       GGS_LocatedU_33__32_ & outArgument3,
+                                       GGS_LocatedU_33__32_ & outArgument4,
+                                       GGS_LocatedU_33__32_ & outArgument5,
+                                       GGS_U_33__32_ & outArgument6,
+                                       GGS_LocatedU_33__32_ & outArgument7,
                                        GGS_AC_5F_task & outArgument8,
                                        Compiler * inCompiler
                                        COMMA_LOCATION_ARGS) const {
@@ -2444,8 +2444,8 @@ void GGS_M_5F_tasks::method_searchKey (GGS_lstring inLKey,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_tasks::setter_setMIndexForKey (GGS_u_33__32_ inValue,
-                                             GGS_string inKey,
+void GGS_M_5F_tasks::setter_setMIndexForKey (GGS_U_33__32_ inValue,
+                                             GGS_String inKey,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -2464,8 +2464,8 @@ void GGS_M_5F_tasks::setter_setMIndexForKey (GGS_u_33__32_ inValue,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_tasks::setter_setMPriorityForKey (GGS_lu_33__32_ inValue,
-                                                GGS_string inKey,
+void GGS_M_5F_tasks::setter_setMPriorityForKey (GGS_LocatedU_33__32_ inValue,
+                                                GGS_String inKey,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -2484,8 +2484,8 @@ void GGS_M_5F_tasks::setter_setMPriorityForKey (GGS_lu_33__32_ inValue,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_tasks::setter_setMOffsetForKey (GGS_lu_33__32_ inValue,
-                                              GGS_string inKey,
+void GGS_M_5F_tasks::setter_setMOffsetForKey (GGS_LocatedU_33__32_ inValue,
+                                              GGS_String inKey,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -2504,8 +2504,8 @@ void GGS_M_5F_tasks::setter_setMOffsetForKey (GGS_lu_33__32_ inValue,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_tasks::setter_setMDeadlineForKey (GGS_lu_33__32_ inValue,
-                                                GGS_string inKey,
+void GGS_M_5F_tasks::setter_setMDeadlineForKey (GGS_LocatedU_33__32_ inValue,
+                                                GGS_String inKey,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -2524,8 +2524,8 @@ void GGS_M_5F_tasks::setter_setMDeadlineForKey (GGS_lu_33__32_ inValue,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_tasks::setter_setMDurationMinForKey (GGS_lu_33__32_ inValue,
-                                                   GGS_string inKey,
+void GGS_M_5F_tasks::setter_setMDurationMinForKey (GGS_LocatedU_33__32_ inValue,
+                                                   GGS_String inKey,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -2544,8 +2544,8 @@ void GGS_M_5F_tasks::setter_setMDurationMinForKey (GGS_lu_33__32_ inValue,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_tasks::setter_setMDurationMaxForKey (GGS_lu_33__32_ inValue,
-                                                   GGS_string inKey,
+void GGS_M_5F_tasks::setter_setMDurationMaxForKey (GGS_LocatedU_33__32_ inValue,
+                                                   GGS_String inKey,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -2564,8 +2564,8 @@ void GGS_M_5F_tasks::setter_setMDurationMaxForKey (GGS_lu_33__32_ inValue,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_tasks::setter_setMProcessorForKey (GGS_u_33__32_ inValue,
-                                                 GGS_string inKey,
+void GGS_M_5F_tasks::setter_setMProcessorForKey (GGS_U_33__32_ inValue,
+                                                 GGS_String inKey,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -2584,8 +2584,8 @@ void GGS_M_5F_tasks::setter_setMProcessorForKey (GGS_u_33__32_ inValue,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_tasks::setter_setMPeriodForKey (GGS_lu_33__32_ inValue,
-                                              GGS_string inKey,
+void GGS_M_5F_tasks::setter_setMPeriodForKey (GGS_LocatedU_33__32_ inValue,
+                                              GGS_String inKey,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -2605,7 +2605,7 @@ void GGS_M_5F_tasks::setter_setMPeriodForKey (GGS_lu_33__32_ inValue,
 //--------------------------------------------------------------------------------------------------
 
 void GGS_M_5F_tasks::setter_setMTaskKindForKey (GGS_AC_5F_task inValue,
-                                                GGS_string inKey,
+                                                GGS_String inKey,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -2640,55 +2640,55 @@ GGS_M_5F_tasks_2D_element DownEnumerator_M_5F_tasks::current (LOCATION_ARGS) con
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring DownEnumerator_M_5F_tasks::current_lkey (LOCATION_ARGS) const {
+GGS_LocatedString DownEnumerator_M_5F_tasks::current_lkey (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ DownEnumerator_M_5F_tasks::current_mIndex (LOCATION_ARGS) const {
+GGS_U_33__32_ DownEnumerator_M_5F_tasks::current_mIndex (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mIndex ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ DownEnumerator_M_5F_tasks::current_mPriority (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ DownEnumerator_M_5F_tasks::current_mPriority (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mPriority ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ DownEnumerator_M_5F_tasks::current_mOffset (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ DownEnumerator_M_5F_tasks::current_mOffset (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mOffset ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ DownEnumerator_M_5F_tasks::current_mDeadline (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ DownEnumerator_M_5F_tasks::current_mDeadline (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mDeadline ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ DownEnumerator_M_5F_tasks::current_mDurationMin (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ DownEnumerator_M_5F_tasks::current_mDurationMin (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mDurationMin ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ DownEnumerator_M_5F_tasks::current_mDurationMax (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ DownEnumerator_M_5F_tasks::current_mDurationMax (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mDurationMax ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ DownEnumerator_M_5F_tasks::current_mProcessor (LOCATION_ARGS) const {
+GGS_U_33__32_ DownEnumerator_M_5F_tasks::current_mProcessor (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mProcessor ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ DownEnumerator_M_5F_tasks::current_mPeriod (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ DownEnumerator_M_5F_tasks::current_mPeriod (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mPeriod ;
 }
 
@@ -2715,55 +2715,55 @@ GGS_M_5F_tasks_2D_element UpEnumerator_M_5F_tasks::current (LOCATION_ARGS) const
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring UpEnumerator_M_5F_tasks::current_lkey (LOCATION_ARGS) const {
+GGS_LocatedString UpEnumerator_M_5F_tasks::current_lkey (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ UpEnumerator_M_5F_tasks::current_mIndex (LOCATION_ARGS) const {
+GGS_U_33__32_ UpEnumerator_M_5F_tasks::current_mIndex (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mIndex ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ UpEnumerator_M_5F_tasks::current_mPriority (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ UpEnumerator_M_5F_tasks::current_mPriority (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mPriority ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ UpEnumerator_M_5F_tasks::current_mOffset (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ UpEnumerator_M_5F_tasks::current_mOffset (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mOffset ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ UpEnumerator_M_5F_tasks::current_mDeadline (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ UpEnumerator_M_5F_tasks::current_mDeadline (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mDeadline ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ UpEnumerator_M_5F_tasks::current_mDurationMin (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ UpEnumerator_M_5F_tasks::current_mDurationMin (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mDurationMin ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ UpEnumerator_M_5F_tasks::current_mDurationMax (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ UpEnumerator_M_5F_tasks::current_mDurationMax (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mDurationMax ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ UpEnumerator_M_5F_tasks::current_mProcessor (LOCATION_ARGS) const {
+GGS_U_33__32_ UpEnumerator_M_5F_tasks::current_mProcessor (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mProcessor ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ UpEnumerator_M_5F_tasks::current_mPeriod (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ UpEnumerator_M_5F_tasks::current_mPeriod (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mPeriod ;
 }
 
@@ -3391,23 +3391,23 @@ uint32_t Lexique_oa_5F_scanner::attributeValue_ulongValue (void) const {
 //         A S S I G N    F R O M    A T T R I B U T E
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring Lexique_oa_5F_scanner::synthetizedAttribute_identifierString (void) const {
+GGS_LocatedString Lexique_oa_5F_scanner::synthetizedAttribute_identifierString (void) const {
   cTokenFor_oa_5F_scanner * ptr = (cTokenFor_oa_5F_scanner *) currentTokenPtr (HERE) ;
   macroValidSharedObject (ptr, cTokenFor_oa_5F_scanner) ;
-  GGS_location currentLocation (ptr->mStartLocation, ptr->mEndLocation, sourceText ()) ;
-  GGS_string value (ptr->mLexicalAttribute_identifierString) ;
-  GGS_lstring result (value, currentLocation) ;
+  GGS_Location currentLocation (ptr->mStartLocation, ptr->mEndLocation, sourceText ()) ;
+  GGS_String value (ptr->mLexicalAttribute_identifierString) ;
+  GGS_LocatedString result (value, currentLocation) ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ Lexique_oa_5F_scanner::synthetizedAttribute_ulongValue (void) const {
+GGS_LocatedU_33__32_ Lexique_oa_5F_scanner::synthetizedAttribute_ulongValue (void) const {
   cTokenFor_oa_5F_scanner * ptr = (cTokenFor_oa_5F_scanner *) currentTokenPtr (HERE) ;
   macroValidSharedObject (ptr, cTokenFor_oa_5F_scanner) ;
-  GGS_location currentLocation (ptr->mStartLocation, ptr->mEndLocation, sourceText ()) ;
-  GGS_u_33__32_ value (ptr->mLexicalAttribute_ulongValue) ;
-  GGS_lu_33__32_ result (value, currentLocation) ;
+  GGS_Location currentLocation (ptr->mStartLocation, ptr->mEndLocation, sourceText ()) ;
+  GGS_U_33__32_ value (ptr->mLexicalAttribute_ulongValue) ;
+  GGS_LocatedU_33__32_ result (value, currentLocation) ;
   return result ;
 }
 
@@ -3415,32 +3415,32 @@ GGS_lu_33__32_ Lexique_oa_5F_scanner::synthetizedAttribute_ulongValue (void) con
 //                         I N T R O S P E C T I O N
 //--------------------------------------------------------------------------------------------------
 
- GGS__5B_string_5D_ Lexique_oa_5F_scanner::symbols (LOCATION_ARGS) {
-  GGS__5B_string_5D_ result = GGS__5B_string_5D_::init (THERE) ;
-  result.plusPlusAssignOperation (GGS_string ("identifier") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("literal_integer") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("system") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("end") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("task") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("standard") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("extended") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("message") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("length") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("priority") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("period") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("offset") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("on") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("deadline") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("duration") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("processor") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("can") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("van") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("network") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("scalingfactor") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("every") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string (",") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string (";") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("..") COMMA_HERE) ;
+ GGS__5B_String_5D_ Lexique_oa_5F_scanner::symbols (LOCATION_ARGS) {
+  GGS__5B_String_5D_ result = GGS__5B_String_5D_::init (THERE) ;
+  result.plusPlusAssignOperation (GGS_String ("identifier") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("literal_integer") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("system") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("end") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("task") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("standard") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("extended") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("message") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("length") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("priority") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("period") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("offset") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("on") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("deadline") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("duration") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("processor") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("can") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("van") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("network") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("scalingfactor") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("every") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String (",") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String (";") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("..") COMMA_HERE) ;
   return result ;
 }
 
@@ -3554,9 +3554,9 @@ GGS_M_5F_processor_2D_element & GGS_M_5F_processor_2D_element::operator = (const
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_M_5F_processor_2D_element GGS_M_5F_processor_2D_element::init_21__21__21_ (const GGS_lstring & in_lkey,
-                                                                               const GGS_u_33__32_ & in_mIndex,
-                                                                               const GGS_lu_33__32_ & in_mStep,
+GGS_M_5F_processor_2D_element GGS_M_5F_processor_2D_element::init_21__21__21_ (const GGS_LocatedString & in_lkey,
+                                                                               const GGS_U_33__32_ & in_mIndex,
+                                                                               const GGS_LocatedU_33__32_ & in_mStep,
                                                                                Compiler * inCompiler
                                                                                COMMA_UNUSED_LOCATION_ARGS) {
   GGS_M_5F_processor_2D_element result ;
@@ -3574,9 +3574,9 @@ void GGS_M_5F_processor_2D_element::setInitializedProperties (Compiler * /* inCo
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_processor_2D_element::GGS_M_5F_processor_2D_element (const GGS_lstring & inOperand0,
-                                                              const GGS_u_33__32_ & inOperand1,
-                                                              const GGS_lu_33__32_ & inOperand2) :
+GGS_M_5F_processor_2D_element::GGS_M_5F_processor_2D_element (const GGS_LocatedString & inOperand0,
+                                                              const GGS_U_33__32_ & inOperand1,
+                                                              const GGS_LocatedU_33__32_ & inOperand2) :
 mProperty_lkey (inOperand0),
 mProperty_mIndex (inOperand1),
 mProperty_mStep (inOperand2) {
@@ -3598,14 +3598,14 @@ void GGS_M_5F_processor_2D_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_M_5F_processor_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_M_5F_processor_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@M_processor-element" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3664,14 +3664,14 @@ void GGS_M_5F_processor_2D_element_3F_::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_M_5F_processor_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+GGS_String GGS_M_5F_processor_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
-    result = GGS_string ("<not built>") ;
+    result = GGS_String ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    result = GGS_string ("<nil>") ;
+    result = GGS_String ("<nil>") ;
     break ;
   case OptionalState::valuated :
     result = mValue.getter_description (HERE) ;
@@ -3710,10 +3710,10 @@ GGS_M_5F_network_2D_element & GGS_M_5F_network_2D_element::operator = (const GGS
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_M_5F_network_2D_element GGS_M_5F_network_2D_element::init_21__21__21__21_ (const GGS_lstring & in_lkey,
-                                                                               const GGS_u_33__32_ & in_mIndex,
-                                                                               const GGS_bool & in_mCANnetwork,
-                                                                               const GGS_lu_33__32_ & in_mScalingFactor,
+GGS_M_5F_network_2D_element GGS_M_5F_network_2D_element::init_21__21__21__21_ (const GGS_LocatedString & in_lkey,
+                                                                               const GGS_U_33__32_ & in_mIndex,
+                                                                               const GGS_Bool & in_mCANnetwork,
+                                                                               const GGS_LocatedU_33__32_ & in_mScalingFactor,
                                                                                Compiler * inCompiler
                                                                                COMMA_UNUSED_LOCATION_ARGS) {
   GGS_M_5F_network_2D_element result ;
@@ -3732,10 +3732,10 @@ void GGS_M_5F_network_2D_element::setInitializedProperties (Compiler * /* inComp
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_network_2D_element::GGS_M_5F_network_2D_element (const GGS_lstring & inOperand0,
-                                                          const GGS_u_33__32_ & inOperand1,
-                                                          const GGS_bool & inOperand2,
-                                                          const GGS_lu_33__32_ & inOperand3) :
+GGS_M_5F_network_2D_element::GGS_M_5F_network_2D_element (const GGS_LocatedString & inOperand0,
+                                                          const GGS_U_33__32_ & inOperand1,
+                                                          const GGS_Bool & inOperand2,
+                                                          const GGS_LocatedU_33__32_ & inOperand3) :
 mProperty_lkey (inOperand0),
 mProperty_mIndex (inOperand1),
 mProperty_mCANnetwork (inOperand2),
@@ -3759,14 +3759,14 @@ void GGS_M_5F_network_2D_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_M_5F_network_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_M_5F_network_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@M_network-element" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3825,14 +3825,14 @@ void GGS_M_5F_network_2D_element_3F_::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_M_5F_network_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+GGS_String GGS_M_5F_network_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
-    result = GGS_string ("<not built>") ;
+    result = GGS_String ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    result = GGS_string ("<nil>") ;
+    result = GGS_String ("<nil>") ;
     break ;
   case OptionalState::valuated :
     result = mValue.getter_description (HERE) ;
@@ -3889,15 +3889,15 @@ GGS_M_5F_messages_2D_element & GGS_M_5F_messages_2D_element::operator = (const G
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_M_5F_messages_2D_element GGS_M_5F_messages_2D_element::init_21__21__21__21__21__21__21__21__21__21_ (const GGS_lstring & in_lkey,
-                                                                                                         const GGS_u_33__32_ & in_mIndex,
-                                                                                                         const GGS_lu_33__32_ & in_mClass,
-                                                                                                         const GGS_u_33__32_ & in_mNetworkIndex,
-                                                                                                         const GGS_lu_33__32_ & in_mBytesCount,
-                                                                                                         const GGS_lu_33__32_ & in_mPriority,
-                                                                                                         const GGS_lu_33__32_ & in_mOffset,
-                                                                                                         const GGS_lu_33__32_ & in_mDeadline,
-                                                                                                         const GGS_lu_33__32_ & in_mPeriod,
+GGS_M_5F_messages_2D_element GGS_M_5F_messages_2D_element::init_21__21__21__21__21__21__21__21__21__21_ (const GGS_LocatedString & in_lkey,
+                                                                                                         const GGS_U_33__32_ & in_mIndex,
+                                                                                                         const GGS_LocatedU_33__32_ & in_mClass,
+                                                                                                         const GGS_U_33__32_ & in_mNetworkIndex,
+                                                                                                         const GGS_LocatedU_33__32_ & in_mBytesCount,
+                                                                                                         const GGS_LocatedU_33__32_ & in_mPriority,
+                                                                                                         const GGS_LocatedU_33__32_ & in_mOffset,
+                                                                                                         const GGS_LocatedU_33__32_ & in_mDeadline,
+                                                                                                         const GGS_LocatedU_33__32_ & in_mPeriod,
                                                                                                          const GGS_AC_5F_canMessage & in_mMessageKind,
                                                                                                          Compiler * inCompiler
                                                                                                          COMMA_UNUSED_LOCATION_ARGS) {
@@ -3923,15 +3923,15 @@ void GGS_M_5F_messages_2D_element::setInitializedProperties (Compiler * /* inCom
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_messages_2D_element::GGS_M_5F_messages_2D_element (const GGS_lstring & inOperand0,
-                                                            const GGS_u_33__32_ & inOperand1,
-                                                            const GGS_lu_33__32_ & inOperand2,
-                                                            const GGS_u_33__32_ & inOperand3,
-                                                            const GGS_lu_33__32_ & inOperand4,
-                                                            const GGS_lu_33__32_ & inOperand5,
-                                                            const GGS_lu_33__32_ & inOperand6,
-                                                            const GGS_lu_33__32_ & inOperand7,
-                                                            const GGS_lu_33__32_ & inOperand8,
+GGS_M_5F_messages_2D_element::GGS_M_5F_messages_2D_element (const GGS_LocatedString & inOperand0,
+                                                            const GGS_U_33__32_ & inOperand1,
+                                                            const GGS_LocatedU_33__32_ & inOperand2,
+                                                            const GGS_U_33__32_ & inOperand3,
+                                                            const GGS_LocatedU_33__32_ & inOperand4,
+                                                            const GGS_LocatedU_33__32_ & inOperand5,
+                                                            const GGS_LocatedU_33__32_ & inOperand6,
+                                                            const GGS_LocatedU_33__32_ & inOperand7,
+                                                            const GGS_LocatedU_33__32_ & inOperand8,
                                                             const GGS_AC_5F_canMessage & inOperand9) :
 mProperty_lkey (inOperand0),
 mProperty_mIndex (inOperand1),
@@ -3968,14 +3968,14 @@ void GGS_M_5F_messages_2D_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_M_5F_messages_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_M_5F_messages_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@M_messages-element" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -4034,14 +4034,14 @@ void GGS_M_5F_messages_2D_element_3F_::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_M_5F_messages_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+GGS_String GGS_M_5F_messages_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
-    result = GGS_string ("<not built>") ;
+    result = GGS_String ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    result = GGS_string ("<nil>") ;
+    result = GGS_String ("<nil>") ;
     break ;
   case OptionalState::valuated :
     result = mValue.getter_description (HERE) ;
@@ -4098,15 +4098,15 @@ GGS_M_5F_tasks_2D_element & GGS_M_5F_tasks_2D_element::operator = (const GGS_M_5
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_M_5F_tasks_2D_element GGS_M_5F_tasks_2D_element::init_21__21__21__21__21__21__21__21__21__21_ (const GGS_lstring & in_lkey,
-                                                                                                   const GGS_u_33__32_ & in_mIndex,
-                                                                                                   const GGS_lu_33__32_ & in_mPriority,
-                                                                                                   const GGS_lu_33__32_ & in_mOffset,
-                                                                                                   const GGS_lu_33__32_ & in_mDeadline,
-                                                                                                   const GGS_lu_33__32_ & in_mDurationMin,
-                                                                                                   const GGS_lu_33__32_ & in_mDurationMax,
-                                                                                                   const GGS_u_33__32_ & in_mProcessor,
-                                                                                                   const GGS_lu_33__32_ & in_mPeriod,
+GGS_M_5F_tasks_2D_element GGS_M_5F_tasks_2D_element::init_21__21__21__21__21__21__21__21__21__21_ (const GGS_LocatedString & in_lkey,
+                                                                                                   const GGS_U_33__32_ & in_mIndex,
+                                                                                                   const GGS_LocatedU_33__32_ & in_mPriority,
+                                                                                                   const GGS_LocatedU_33__32_ & in_mOffset,
+                                                                                                   const GGS_LocatedU_33__32_ & in_mDeadline,
+                                                                                                   const GGS_LocatedU_33__32_ & in_mDurationMin,
+                                                                                                   const GGS_LocatedU_33__32_ & in_mDurationMax,
+                                                                                                   const GGS_U_33__32_ & in_mProcessor,
+                                                                                                   const GGS_LocatedU_33__32_ & in_mPeriod,
                                                                                                    const GGS_AC_5F_task & in_mTaskKind,
                                                                                                    Compiler * inCompiler
                                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
@@ -4132,15 +4132,15 @@ void GGS_M_5F_tasks_2D_element::setInitializedProperties (Compiler * /* inCompil
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_tasks_2D_element::GGS_M_5F_tasks_2D_element (const GGS_lstring & inOperand0,
-                                                      const GGS_u_33__32_ & inOperand1,
-                                                      const GGS_lu_33__32_ & inOperand2,
-                                                      const GGS_lu_33__32_ & inOperand3,
-                                                      const GGS_lu_33__32_ & inOperand4,
-                                                      const GGS_lu_33__32_ & inOperand5,
-                                                      const GGS_lu_33__32_ & inOperand6,
-                                                      const GGS_u_33__32_ & inOperand7,
-                                                      const GGS_lu_33__32_ & inOperand8,
+GGS_M_5F_tasks_2D_element::GGS_M_5F_tasks_2D_element (const GGS_LocatedString & inOperand0,
+                                                      const GGS_U_33__32_ & inOperand1,
+                                                      const GGS_LocatedU_33__32_ & inOperand2,
+                                                      const GGS_LocatedU_33__32_ & inOperand3,
+                                                      const GGS_LocatedU_33__32_ & inOperand4,
+                                                      const GGS_LocatedU_33__32_ & inOperand5,
+                                                      const GGS_LocatedU_33__32_ & inOperand6,
+                                                      const GGS_U_33__32_ & inOperand7,
+                                                      const GGS_LocatedU_33__32_ & inOperand8,
                                                       const GGS_AC_5F_task & inOperand9) :
 mProperty_lkey (inOperand0),
 mProperty_mIndex (inOperand1),
@@ -4177,14 +4177,14 @@ void GGS_M_5F_tasks_2D_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_M_5F_tasks_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_M_5F_tasks_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@M_tasks-element" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -4243,14 +4243,14 @@ void GGS_M_5F_tasks_2D_element_3F_::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_M_5F_tasks_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+GGS_String GGS_M_5F_tasks_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
   switch (mState) {
   case OptionalState::invalid :
-    result = GGS_string ("<not built>") ;
+    result = GGS_String ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    result = GGS_string ("<nil>") ;
+    result = GGS_String ("<nil>") ;
     break ;
   case OptionalState::valuated :
     result = mValue.getter_description (HERE) ;
@@ -4272,23 +4272,23 @@ void cParser_oa_5F_parser::rule_oa_5F_parser_axiome_i0_ (Lexique_oa_5F_scanner *
     switch (select_oa_5F_parser_0 (inCompiler)) {
     case 2: {
       inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_processor COMMA_SOURCE_FILE ("oa_parser.galgas4", 19)) ;
-      GGS_lstring var_processorName_723 = inCompiler->synthetizedAttribute_identifierString () ;
+      GGS_LocatedString var_processorName_723 = inCompiler->synthetizedAttribute_identifierString () ;
       inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_identifier COMMA_SOURCE_FILE ("oa_parser.galgas4", 20)) ;
-      GGS_lu_33__32_ var_step_752 ;
+      GGS_LocatedU_33__32_ var_step_758 ;
       switch (select_oa_5F_parser_1 (inCompiler)) {
       case 1: {
-        var_step_752 = GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (1U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("oa_parser.galgas4", 23)), inCompiler COMMA_HERE) ;
+        var_step_758 = GGS_LocatedU_33__32_::init_21__21_ (GGS_U_33__32_ (uint32_t (1U)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("oa_parser.galgas4", 23)), inCompiler COMMA_HERE) ;
       } break ;
       case 2: {
         inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_scalingfactor COMMA_SOURCE_FILE ("oa_parser.galgas4", 25)) ;
-        var_step_752 = inCompiler->synthetizedAttribute_ulongValue () ;
+        var_step_758 = inCompiler->synthetizedAttribute_ulongValue () ;
         inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_literal_5F_integer COMMA_SOURCE_FILE ("oa_parser.galgas4", 26)) ;
         GalgasBool test_1 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_1) {
-          test_1 = GGS_bool (ComparisonKind::equal, var_step_752.readProperty_u_33__32_ ().objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+          test_1 = GGS_Bool (ComparisonKind::equal, var_step_758.readProperty_u_33__32_ ().objectCompare (GGS_U_33__32_ (uint32_t (0U)))).boolEnum () ;
           if (GalgasBool::boolTrue == test_1) {
             GenericArray <FixItDescription> fixItArray2 ;
-            inCompiler->emitSemanticError (var_step_752.readProperty_location (), GGS_string ("the step value must be > 0"), fixItArray2  COMMA_SOURCE_FILE ("oa_parser.galgas4", 28)) ;
+            inCompiler->emitSemanticError (var_step_758.readProperty_location (), GGS_String ("the step value must be > 0"), fixItArray2  COMMA_SOURCE_FILE ("oa_parser.galgas4", 28)) ;
           }
         }
       } break ;
@@ -4296,42 +4296,42 @@ void cParser_oa_5F_parser::rule_oa_5F_parser_axiome_i0_ (Lexique_oa_5F_scanner *
         break ;
       }
       {
-      var_outProcessorMap_485.setter_insertKey (var_processorName_723, var_outProcessorMap_485.getter_count (SOURCE_FILE ("oa_parser.galgas4", 31)), var_step_752, inCompiler COMMA_SOURCE_FILE ("oa_parser.galgas4", 31)) ;
+      var_outProcessorMap_485.setter_insertKey (var_processorName_723, var_outProcessorMap_485.getter_count (SOURCE_FILE ("oa_parser.galgas4", 31)), var_step_758, inCompiler COMMA_SOURCE_FILE ("oa_parser.galgas4", 31)) ;
       }
       inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken__3B_ COMMA_SOURCE_FILE ("oa_parser.galgas4", 32)) ;
     } break ;
     case 3: {
-      GGS_bool var_network_1072 ;
+      GGS_Bool var_network_1084 ;
       switch (select_oa_5F_parser_2 (inCompiler)) {
       case 1: {
         inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_can COMMA_SOURCE_FILE ("oa_parser.galgas4", 36)) ;
-        var_network_1072 = GGS_bool (true) ;
+        var_network_1084 = GGS_Bool (true) ;
       } break ;
       case 2: {
         inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_van COMMA_SOURCE_FILE ("oa_parser.galgas4", 39)) ;
-        var_network_1072 = GGS_bool (false) ;
+        var_network_1084 = GGS_Bool (false) ;
       } break ;
       default:
         break ;
       }
       inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_network COMMA_SOURCE_FILE ("oa_parser.galgas4", 42)) ;
-      GGS_lstring var_networkName_1210 = inCompiler->synthetizedAttribute_identifierString () ;
+      GGS_LocatedString var_networkName_1222 = inCompiler->synthetizedAttribute_identifierString () ;
       inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_identifier COMMA_SOURCE_FILE ("oa_parser.galgas4", 43)) ;
-      GGS_lu_33__32_ var_factor_1237 ;
+      GGS_LocatedU_33__32_ var_factor_1255 ;
       switch (select_oa_5F_parser_3 (inCompiler)) {
       case 1: {
-        var_factor_1237 = GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (1U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("oa_parser.galgas4", 46)), inCompiler COMMA_HERE) ;
+        var_factor_1255 = GGS_LocatedU_33__32_::init_21__21_ (GGS_U_33__32_ (uint32_t (1U)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("oa_parser.galgas4", 46)), inCompiler COMMA_HERE) ;
       } break ;
       case 2: {
         inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_scalingfactor COMMA_SOURCE_FILE ("oa_parser.galgas4", 48)) ;
-        var_factor_1237 = inCompiler->synthetizedAttribute_ulongValue () ;
+        var_factor_1255 = inCompiler->synthetizedAttribute_ulongValue () ;
         inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_literal_5F_integer COMMA_SOURCE_FILE ("oa_parser.galgas4", 49)) ;
         GalgasBool test_3 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_3) {
-          test_3 = GGS_bool (ComparisonKind::equal, var_factor_1237.readProperty_u_33__32_ ().objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+          test_3 = GGS_Bool (ComparisonKind::equal, var_factor_1255.readProperty_u_33__32_ ().objectCompare (GGS_U_33__32_ (uint32_t (0U)))).boolEnum () ;
           if (GalgasBool::boolTrue == test_3) {
             GenericArray <FixItDescription> fixItArray4 ;
-            inCompiler->emitSemanticError (var_factor_1237.readProperty_location (), GGS_string ("the factor value must be > 0"), fixItArray4  COMMA_SOURCE_FILE ("oa_parser.galgas4", 51)) ;
+            inCompiler->emitSemanticError (var_factor_1255.readProperty_location (), GGS_String ("the factor value must be > 0"), fixItArray4  COMMA_SOURCE_FILE ("oa_parser.galgas4", 51)) ;
           }
         }
       } break ;
@@ -4339,137 +4339,137 @@ void cParser_oa_5F_parser::rule_oa_5F_parser_axiome_i0_ (Lexique_oa_5F_scanner *
         break ;
       }
       {
-      var_outNetworkMap_536.setter_insertKey (var_networkName_1210, var_outNetworkMap_536.getter_count (SOURCE_FILE ("oa_parser.galgas4", 54)), var_network_1072, var_factor_1237, inCompiler COMMA_SOURCE_FILE ("oa_parser.galgas4", 54)) ;
+      var_outNetworkMap_536.setter_insertKey (var_networkName_1222, var_outNetworkMap_536.getter_count (SOURCE_FILE ("oa_parser.galgas4", 54)), var_network_1084, var_factor_1255, inCompiler COMMA_SOURCE_FILE ("oa_parser.galgas4", 54)) ;
       }
       inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken__3B_ COMMA_SOURCE_FILE ("oa_parser.galgas4", 55)) ;
     } break ;
     case 4: {
       inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_task COMMA_SOURCE_FILE ("oa_parser.galgas4", 57)) ;
-      GGS_lstring var_taskName_1593 = inCompiler->synthetizedAttribute_identifierString () ;
+      GGS_LocatedString var_taskName_1617 = inCompiler->synthetizedAttribute_identifierString () ;
       inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_identifier COMMA_SOURCE_FILE ("oa_parser.galgas4", 58)) ;
       inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_priority COMMA_SOURCE_FILE ("oa_parser.galgas4", 59)) ;
-      GGS_lu_33__32_ var_taskPriority_1646 = inCompiler->synthetizedAttribute_ulongValue () ;
+      GGS_LocatedU_33__32_ var_taskPriority_1670 = inCompiler->synthetizedAttribute_ulongValue () ;
       inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_literal_5F_integer COMMA_SOURCE_FILE ("oa_parser.galgas4", 60)) ;
       inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_duration COMMA_SOURCE_FILE ("oa_parser.galgas4", 61)) ;
-      GGS_lu_33__32_ var_taskDurationMin_1703 = inCompiler->synthetizedAttribute_ulongValue () ;
+      GGS_LocatedU_33__32_ var_taskDurationMin_1727 = inCompiler->synthetizedAttribute_ulongValue () ;
       inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_literal_5F_integer COMMA_SOURCE_FILE ("oa_parser.galgas4", 62)) ;
       inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken__2E__2E_ COMMA_SOURCE_FILE ("oa_parser.galgas4", 63)) ;
-      GGS_lu_33__32_ var_taskDurationMax_1757 = inCompiler->synthetizedAttribute_ulongValue () ;
+      GGS_LocatedU_33__32_ var_taskDurationMax_1781 = inCompiler->synthetizedAttribute_ulongValue () ;
       inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_literal_5F_integer COMMA_SOURCE_FILE ("oa_parser.galgas4", 64)) ;
-      GGS_lu_33__32_ var_taskOffset_1788 ;
-      GGS_bool var_explicitOffset_1813 ;
+      GGS_LocatedU_33__32_ var_taskOffset_1818 ;
+      GGS_Bool var_explicitOffset_1843 ;
       switch (select_oa_5F_parser_4 (inCompiler)) {
       case 1: {
         inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_offset COMMA_SOURCE_FILE ("oa_parser.galgas4", 68)) ;
-        var_taskOffset_1788 = inCompiler->synthetizedAttribute_ulongValue () ;
+        var_taskOffset_1818 = inCompiler->synthetizedAttribute_ulongValue () ;
         inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_literal_5F_integer COMMA_SOURCE_FILE ("oa_parser.galgas4", 69)) ;
-        var_explicitOffset_1813 = GGS_bool (true) ;
+        var_explicitOffset_1843 = GGS_Bool (true) ;
       } break ;
       case 2: {
-        var_taskOffset_1788 = GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("oa_parser.galgas4", 72)), inCompiler COMMA_HERE) ;
-        var_explicitOffset_1813 = GGS_bool (false) ;
+        var_taskOffset_1818 = GGS_LocatedU_33__32_::init_21__21_ (GGS_U_33__32_ (uint32_t (0U)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("oa_parser.galgas4", 72)), inCompiler COMMA_HERE) ;
+        var_explicitOffset_1843 = GGS_Bool (false) ;
       } break ;
       default:
         break ;
       }
-      GGS_lu_33__32_ var_taskDeadline_2026 ;
+      GGS_LocatedU_33__32_ var_taskDeadline_2068 ;
       switch (select_oa_5F_parser_5 (inCompiler)) {
       case 1: {
         inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_deadline COMMA_SOURCE_FILE ("oa_parser.galgas4", 77)) ;
-        var_taskDeadline_2026 = inCompiler->synthetizedAttribute_ulongValue () ;
+        var_taskDeadline_2068 = inCompiler->synthetizedAttribute_ulongValue () ;
         inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_literal_5F_integer COMMA_SOURCE_FILE ("oa_parser.galgas4", 78)) ;
       } break ;
       case 2: {
-        var_taskDeadline_2026 = GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (4294967295U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("oa_parser.galgas4", 80)), inCompiler COMMA_HERE) ;
+        var_taskDeadline_2068 = GGS_LocatedU_33__32_::init_21__21_ (GGS_U_33__32_ (uint32_t (4294967295U)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("oa_parser.galgas4", 80)), inCompiler COMMA_HERE) ;
       } break ;
       default:
         break ;
       }
-      GGS_AC_5F_task var_taskKind_2197 ;
-      GGS_u_33__32_ var_taskProcessorIndex_2219 ;
-      GGS_lu_33__32_ var_taskPeriod_2252 ;
+      GGS_AC_5F_task var_taskKind_2245 ;
+      GGS_U_33__32_ var_taskProcessorIndex_2267 ;
+      GGS_LocatedU_33__32_ var_taskPeriod_2306 ;
       switch (select_oa_5F_parser_6 (inCompiler)) {
       case 1: {
         inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_period COMMA_SOURCE_FILE ("oa_parser.galgas4", 86)) ;
-        var_taskPeriod_2252 = inCompiler->synthetizedAttribute_ulongValue () ;
+        var_taskPeriod_2306 = inCompiler->synthetizedAttribute_ulongValue () ;
         inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_literal_5F_integer COMMA_SOURCE_FILE ("oa_parser.galgas4", 87)) ;
         inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_processor COMMA_SOURCE_FILE ("oa_parser.galgas4", 88)) ;
-        GGS_lstring var_taskProcessorName_2371 = inCompiler->synthetizedAttribute_identifierString () ;
+        GGS_LocatedString var_taskProcessorName_2425 = inCompiler->synthetizedAttribute_identifierString () ;
         inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_identifier COMMA_SOURCE_FILE ("oa_parser.galgas4", 89)) ;
-        GGS_lu_33__32_ joker_2463 ; // Joker input parameter
-        var_outProcessorMap_485.method_searchKey (var_taskProcessorName_2371, var_taskProcessorIndex_2219, joker_2463, inCompiler COMMA_SOURCE_FILE ("oa_parser.galgas4", 90)) ;
-        var_taskKind_2197 = GGS_C_5F_independantTask::init (inCompiler COMMA_HERE) ;
+        GGS_LocatedU_33__32_ joker_2517 ; // Joker input parameter
+        var_outProcessorMap_485.method_searchKey (var_taskProcessorName_2425, var_taskProcessorIndex_2267, joker_2517, inCompiler COMMA_SOURCE_FILE ("oa_parser.galgas4", 90)) ;
+        var_taskKind_2245 = GGS_C_5F_independantTask::init (inCompiler COMMA_HERE) ;
       } break ;
       case 2: {
         inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_on COMMA_SOURCE_FILE ("oa_parser.galgas4", 93)) ;
         GalgasBool test_5 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_5) {
-          test_5 = var_explicitOffset_1813.boolEnum () ;
+          test_5 = var_explicitOffset_1843.boolEnum () ;
           if (GalgasBool::boolTrue == test_5) {
             GenericArray <FixItDescription> fixItArray6 ;
-            inCompiler->emitSemanticError (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("oa_parser.galgas4", 95)), GGS_string ("A dependant task cannot have an offset"), fixItArray6  COMMA_SOURCE_FILE ("oa_parser.galgas4", 95)) ;
+            inCompiler->emitSemanticError (GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("oa_parser.galgas4", 95)), GGS_String ("A dependant task cannot have an offset"), fixItArray6  COMMA_SOURCE_FILE ("oa_parser.galgas4", 95)) ;
           }
         }
         switch (select_oa_5F_parser_7 (inCompiler)) {
         case 1: {
           inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_task COMMA_SOURCE_FILE ("oa_parser.galgas4", 98)) ;
-          GGS_lstring var_masterTaskName_2689 = inCompiler->synthetizedAttribute_identifierString () ;
+          GGS_LocatedString var_masterTaskName_2743 = inCompiler->synthetizedAttribute_identifierString () ;
           inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_identifier COMMA_SOURCE_FILE ("oa_parser.galgas4", 99)) ;
-          GGS_lu_33__32_ var_every_2723 ;
+          GGS_LocatedU_33__32_ var_every_2783 ;
           switch (select_oa_5F_parser_8 (inCompiler)) {
           case 1: {
-            var_every_2723 = GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (1U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("oa_parser.galgas4", 102)), inCompiler COMMA_HERE) ;
+            var_every_2783 = GGS_LocatedU_33__32_::init_21__21_ (GGS_U_33__32_ (uint32_t (1U)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("oa_parser.galgas4", 102)), inCompiler COMMA_HERE) ;
           } break ;
           case 2: {
             inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_every COMMA_SOURCE_FILE ("oa_parser.galgas4", 104)) ;
-            var_every_2723 = inCompiler->synthetizedAttribute_ulongValue () ;
+            var_every_2783 = inCompiler->synthetizedAttribute_ulongValue () ;
             inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_literal_5F_integer COMMA_SOURCE_FILE ("oa_parser.galgas4", 105)) ;
           } break ;
           default:
             break ;
           }
-          GGS_u_33__32_ var_masterTaskIndex_2919 ;
-          GGS_lu_33__32_ joker_2936 ; // Joker input parameter
-          GGS_lu_33__32_ joker_2940 ; // Joker input parameter
-          GGS_lu_33__32_ joker_2944 ; // Joker input parameter
-          GGS_lu_33__32_ joker_2948 ; // Joker input parameter
-          GGS_lu_33__32_ joker_2952 ; // Joker input parameter
-          GGS_AC_5F_task joker_2990 ; // Joker input parameter
-          var_outTaskMap_631.method_searchKey (var_masterTaskName_2689, var_masterTaskIndex_2919, joker_2936, joker_2940, joker_2944, joker_2948, joker_2952, var_taskProcessorIndex_2219, var_taskPeriod_2252, joker_2990, inCompiler COMMA_SOURCE_FILE ("oa_parser.galgas4", 107)) ;
-          var_taskKind_2197 = GGS_C_5F_taskDependsFromTask::init_21__21_ (var_masterTaskIndex_2919, var_every_2723, inCompiler COMMA_HERE) ;
+          GGS_U_33__32_ var_masterTaskIndex_2985 ;
+          GGS_LocatedU_33__32_ joker_3002 ; // Joker input parameter
+          GGS_LocatedU_33__32_ joker_3006 ; // Joker input parameter
+          GGS_LocatedU_33__32_ joker_3010 ; // Joker input parameter
+          GGS_LocatedU_33__32_ joker_3014 ; // Joker input parameter
+          GGS_LocatedU_33__32_ joker_3018 ; // Joker input parameter
+          GGS_AC_5F_task joker_3056 ; // Joker input parameter
+          var_outTaskMap_631.method_searchKey (var_masterTaskName_2743, var_masterTaskIndex_2985, joker_3002, joker_3006, joker_3010, joker_3014, joker_3018, var_taskProcessorIndex_2267, var_taskPeriod_2306, joker_3056, inCompiler COMMA_SOURCE_FILE ("oa_parser.galgas4", 107)) ;
+          var_taskKind_2245 = GGS_C_5F_taskDependsFromTask::init_21__21_ (var_masterTaskIndex_2985, var_every_2783, inCompiler COMMA_HERE) ;
         } break ;
         case 2: {
           inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_message COMMA_SOURCE_FILE ("oa_parser.galgas4", 110)) ;
-          GGS_lstring var_masterMessageName_3116 = inCompiler->synthetizedAttribute_identifierString () ;
+          GGS_LocatedString var_masterMessageName_3182 = inCompiler->synthetizedAttribute_identifierString () ;
           inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_identifier COMMA_SOURCE_FILE ("oa_parser.galgas4", 111)) ;
-          GGS_u_33__32_ var_masterMessageIndex_3193 ;
-          GGS_lu_33__32_ joker_3213 ; // Joker input parameter
-          GGS_u_33__32_ joker_3217 ; // Joker input parameter
-          GGS_lu_33__32_ joker_3221 ; // Joker input parameter
-          GGS_lu_33__32_ joker_3225 ; // Joker input parameter
-          GGS_lu_33__32_ joker_3229 ; // Joker input parameter
-          GGS_lu_33__32_ joker_3233 ; // Joker input parameter
-          GGS_AC_5F_canMessage joker_3250 ; // Joker input parameter
-          var_outMessagesMap_584.method_searchKey (var_masterMessageName_3116, var_masterMessageIndex_3193, joker_3213, joker_3217, joker_3221, joker_3225, joker_3229, joker_3233, var_taskPeriod_2252, joker_3250, inCompiler COMMA_SOURCE_FILE ("oa_parser.galgas4", 112)) ;
+          GGS_U_33__32_ var_masterMessageIndex_3259 ;
+          GGS_LocatedU_33__32_ joker_3279 ; // Joker input parameter
+          GGS_U_33__32_ joker_3283 ; // Joker input parameter
+          GGS_LocatedU_33__32_ joker_3287 ; // Joker input parameter
+          GGS_LocatedU_33__32_ joker_3291 ; // Joker input parameter
+          GGS_LocatedU_33__32_ joker_3295 ; // Joker input parameter
+          GGS_LocatedU_33__32_ joker_3299 ; // Joker input parameter
+          GGS_AC_5F_canMessage joker_3316 ; // Joker input parameter
+          var_outMessagesMap_584.method_searchKey (var_masterMessageName_3182, var_masterMessageIndex_3259, joker_3279, joker_3283, joker_3287, joker_3291, joker_3295, joker_3299, var_taskPeriod_2306, joker_3316, inCompiler COMMA_SOURCE_FILE ("oa_parser.galgas4", 112)) ;
           inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_processor COMMA_SOURCE_FILE ("oa_parser.galgas4", 113)) ;
-          GGS_lstring var_taskProcessorName_3301 = inCompiler->synthetizedAttribute_identifierString () ;
+          GGS_LocatedString var_taskProcessorName_3367 = inCompiler->synthetizedAttribute_identifierString () ;
           inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_identifier COMMA_SOURCE_FILE ("oa_parser.galgas4", 114)) ;
-          GGS_lu_33__32_ var_every_3338 ;
+          GGS_LocatedU_33__32_ var_every_3410 ;
           switch (select_oa_5F_parser_9 (inCompiler)) {
           case 1: {
-            var_every_3338 = GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (1U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("oa_parser.galgas4", 117)), inCompiler COMMA_HERE) ;
+            var_every_3410 = GGS_LocatedU_33__32_::init_21__21_ (GGS_U_33__32_ (uint32_t (1U)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("oa_parser.galgas4", 117)), inCompiler COMMA_HERE) ;
           } break ;
           case 2: {
             inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_every COMMA_SOURCE_FILE ("oa_parser.galgas4", 119)) ;
-            var_every_3338 = inCompiler->synthetizedAttribute_ulongValue () ;
+            var_every_3410 = inCompiler->synthetizedAttribute_ulongValue () ;
             inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_literal_5F_integer COMMA_SOURCE_FILE ("oa_parser.galgas4", 120)) ;
           } break ;
           default:
             break ;
           }
-          GGS_lu_33__32_ joker_3558 ; // Joker input parameter
-          var_outProcessorMap_485.method_searchKey (var_taskProcessorName_3301, var_taskProcessorIndex_2219, joker_3558, inCompiler COMMA_SOURCE_FILE ("oa_parser.galgas4", 122)) ;
-          var_taskKind_2197 = GGS_C_5F_taskDependsFromMessage::init_21__21_ (var_masterMessageIndex_3193, var_every_3338, inCompiler COMMA_HERE) ;
+          GGS_LocatedU_33__32_ joker_3636 ; // Joker input parameter
+          var_outProcessorMap_485.method_searchKey (var_taskProcessorName_3367, var_taskProcessorIndex_2267, joker_3636, inCompiler COMMA_SOURCE_FILE ("oa_parser.galgas4", 122)) ;
+          var_taskKind_2245 = GGS_C_5F_taskDependsFromMessage::init_21__21_ (var_masterMessageIndex_3259, var_every_3410, inCompiler COMMA_HERE) ;
         } break ;
         default:
           break ;
@@ -4479,159 +4479,159 @@ void cParser_oa_5F_parser::rule_oa_5F_parser_axiome_i0_ (Lexique_oa_5F_scanner *
         break ;
       }
       {
-      var_outTaskMap_631.setter_insertKey (var_taskName_1593, var_outTaskMap_631.getter_count (SOURCE_FILE ("oa_parser.galgas4", 126)), var_taskPriority_1646, var_taskOffset_1788, var_taskDeadline_2026, var_taskDurationMin_1703, var_taskDurationMax_1757, var_taskProcessorIndex_2219, var_taskPeriod_2252, var_taskKind_2197, inCompiler COMMA_SOURCE_FILE ("oa_parser.galgas4", 126)) ;
+      var_outTaskMap_631.setter_insertKey (var_taskName_1617, var_outTaskMap_631.getter_count (SOURCE_FILE ("oa_parser.galgas4", 126)), var_taskPriority_1670, var_taskOffset_1818, var_taskDeadline_2068, var_taskDurationMin_1727, var_taskDurationMax_1781, var_taskProcessorIndex_2267, var_taskPeriod_2306, var_taskKind_2245, inCompiler COMMA_SOURCE_FILE ("oa_parser.galgas4", 126)) ;
       }
       inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken__3B_ COMMA_SOURCE_FILE ("oa_parser.galgas4", 135)) ;
     } break ;
     case 5: {
-      GGS_lu_33__32_ var_messageClass_4174 ;
+      GGS_LocatedU_33__32_ var_messageClass_4258 ;
       switch (select_oa_5F_parser_10 (inCompiler)) {
       case 1: {
         inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_standard COMMA_SOURCE_FILE ("oa_parser.galgas4", 139)) ;
-        var_messageClass_4174 = GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("oa_parser.galgas4", 140)), inCompiler COMMA_HERE) ;
+        var_messageClass_4258 = GGS_LocatedU_33__32_::init_21__21_ (GGS_U_33__32_ (uint32_t (0U)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("oa_parser.galgas4", 140)), inCompiler COMMA_HERE) ;
         inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_message COMMA_SOURCE_FILE ("oa_parser.galgas4", 141)) ;
       } break ;
       case 2: {
         inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_extended COMMA_SOURCE_FILE ("oa_parser.galgas4", 143)) ;
-        var_messageClass_4174 = GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (1U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("oa_parser.galgas4", 144)), inCompiler COMMA_HERE) ;
+        var_messageClass_4258 = GGS_LocatedU_33__32_::init_21__21_ (GGS_U_33__32_ (uint32_t (1U)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("oa_parser.galgas4", 144)), inCompiler COMMA_HERE) ;
         inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_message COMMA_SOURCE_FILE ("oa_parser.galgas4", 145)) ;
       } break ;
       case 3: {
         inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_message COMMA_SOURCE_FILE ("oa_parser.galgas4", 147)) ;
-        var_messageClass_4174 = GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (2U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("oa_parser.galgas4", 148)), inCompiler COMMA_HERE) ;
+        var_messageClass_4258 = GGS_LocatedU_33__32_::init_21__21_ (GGS_U_33__32_ (uint32_t (2U)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("oa_parser.galgas4", 148)), inCompiler COMMA_HERE) ;
       } break ;
       default:
         break ;
       }
-      GGS_lstring var_messageName_4469 = inCompiler->synthetizedAttribute_identifierString () ;
+      GGS_LocatedString var_messageName_4571 = inCompiler->synthetizedAttribute_identifierString () ;
       inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_identifier COMMA_SOURCE_FILE ("oa_parser.galgas4", 150)) ;
       inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_network COMMA_SOURCE_FILE ("oa_parser.galgas4", 151)) ;
-      GGS_lstring var_networkName_4519 = inCompiler->synthetizedAttribute_identifierString () ;
+      GGS_LocatedString var_networkName_4621 = inCompiler->synthetizedAttribute_identifierString () ;
       inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_identifier COMMA_SOURCE_FILE ("oa_parser.galgas4", 152)) ;
-      GGS_u_33__32_ var_networkIndex_4579 ;
-      GGS_bool var_cannetwork_4598 ;
-      GGS_lu_33__32_ joker_4610 ; // Joker input parameter
-      var_outNetworkMap_536.method_searchKey (var_networkName_4519, var_networkIndex_4579, var_cannetwork_4598, joker_4610, inCompiler COMMA_SOURCE_FILE ("oa_parser.galgas4", 153)) ;
+      GGS_U_33__32_ var_networkIndex_4681 ;
+      GGS_Bool var_cannetwork_4700 ;
+      GGS_LocatedU_33__32_ joker_4712 ; // Joker input parameter
+      var_outNetworkMap_536.method_searchKey (var_networkName_4621, var_networkIndex_4681, var_cannetwork_4700, joker_4712, inCompiler COMMA_SOURCE_FILE ("oa_parser.galgas4", 153)) ;
       GalgasBool test_7 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_7) {
-        test_7 = var_cannetwork_4598.operator_and (GGS_bool (ComparisonKind::equal, var_messageClass_4174.readProperty_u_33__32_ ().objectCompare (GGS_u_33__32_ (uint32_t (2U)))) COMMA_SOURCE_FILE ("oa_parser.galgas4", 154)).boolEnum () ;
+        test_7 = var_cannetwork_4700.operator_and (GGS_Bool (ComparisonKind::equal, var_messageClass_4258.readProperty_u_33__32_ ().objectCompare (GGS_U_33__32_ (uint32_t (2U)))) COMMA_SOURCE_FILE ("oa_parser.galgas4", 154)).boolEnum () ;
         if (GalgasBool::boolTrue == test_7) {
           GenericArray <FixItDescription> fixItArray8 ;
-          inCompiler->emitSemanticError (var_messageClass_4174.readProperty_location (), GGS_string ("a CAN message must be either standard either extended"), fixItArray8  COMMA_SOURCE_FILE ("oa_parser.galgas4", 155)) ;
+          inCompiler->emitSemanticError (var_messageClass_4258.readProperty_location (), GGS_String ("a CAN message must be either standard either extended"), fixItArray8  COMMA_SOURCE_FILE ("oa_parser.galgas4", 155)) ;
         }
       }
       if (GalgasBool::boolFalse == test_7) {
         GalgasBool test_9 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_9) {
-          test_9 = var_cannetwork_4598.operator_not (SOURCE_FILE ("oa_parser.galgas4", 156)).operator_and (GGS_bool (ComparisonKind::notEqual, var_messageClass_4174.readProperty_u_33__32_ ().objectCompare (GGS_u_33__32_ (uint32_t (2U)))) COMMA_SOURCE_FILE ("oa_parser.galgas4", 156)).boolEnum () ;
+          test_9 = var_cannetwork_4700.operator_not (SOURCE_FILE ("oa_parser.galgas4", 156)).operator_and (GGS_Bool (ComparisonKind::notEqual, var_messageClass_4258.readProperty_u_33__32_ ().objectCompare (GGS_U_33__32_ (uint32_t (2U)))) COMMA_SOURCE_FILE ("oa_parser.galgas4", 156)).boolEnum () ;
           if (GalgasBool::boolTrue == test_9) {
             GenericArray <FixItDescription> fixItArray10 ;
-            inCompiler->emitSemanticError (var_messageClass_4174.readProperty_location (), GGS_string ("a VAN message cannot be standard or extended"), fixItArray10  COMMA_SOURCE_FILE ("oa_parser.galgas4", 157)) ;
+            inCompiler->emitSemanticError (var_messageClass_4258.readProperty_location (), GGS_String ("a VAN message cannot be standard or extended"), fixItArray10  COMMA_SOURCE_FILE ("oa_parser.galgas4", 157)) ;
           }
         }
       }
       inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_length COMMA_SOURCE_FILE ("oa_parser.galgas4", 159)) ;
-      GGS_lu_33__32_ var_bytesCount_4925 = inCompiler->synthetizedAttribute_ulongValue () ;
+      GGS_LocatedU_33__32_ var_bytesCount_5027 = inCompiler->synthetizedAttribute_ulongValue () ;
       inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_literal_5F_integer COMMA_SOURCE_FILE ("oa_parser.galgas4", 160)) ;
       GalgasBool test_11 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_11) {
-        test_11 = var_cannetwork_4598.operator_and (GGS_bool (ComparisonKind::greaterThan, var_bytesCount_4925.readProperty_u_33__32_ ().objectCompare (GGS_u_33__32_ (uint32_t (8U)))) COMMA_SOURCE_FILE ("oa_parser.galgas4", 161)).boolEnum () ;
+        test_11 = var_cannetwork_4700.operator_and (GGS_Bool (ComparisonKind::greaterThan, var_bytesCount_5027.readProperty_u_33__32_ ().objectCompare (GGS_U_33__32_ (uint32_t (8U)))) COMMA_SOURCE_FILE ("oa_parser.galgas4", 161)).boolEnum () ;
         if (GalgasBool::boolTrue == test_11) {
           GenericArray <FixItDescription> fixItArray12 ;
-          inCompiler->emitSemanticError (var_bytesCount_4925.readProperty_location (), GGS_string ("CAN message length must be <= 8 bytes"), fixItArray12  COMMA_SOURCE_FILE ("oa_parser.galgas4", 162)) ;
+          inCompiler->emitSemanticError (var_bytesCount_5027.readProperty_location (), GGS_String ("CAN message length must be <= 8 bytes"), fixItArray12  COMMA_SOURCE_FILE ("oa_parser.galgas4", 162)) ;
         }
       }
       if (GalgasBool::boolFalse == test_11) {
         GalgasBool test_13 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_13) {
-          test_13 = var_cannetwork_4598.operator_not (SOURCE_FILE ("oa_parser.galgas4", 163)).operator_and (GGS_bool (ComparisonKind::greaterThan, var_bytesCount_4925.readProperty_u_33__32_ ().objectCompare (GGS_u_33__32_ (uint32_t (28U)))) COMMA_SOURCE_FILE ("oa_parser.galgas4", 163)).boolEnum () ;
+          test_13 = var_cannetwork_4700.operator_not (SOURCE_FILE ("oa_parser.galgas4", 163)).operator_and (GGS_Bool (ComparisonKind::greaterThan, var_bytesCount_5027.readProperty_u_33__32_ ().objectCompare (GGS_U_33__32_ (uint32_t (28U)))) COMMA_SOURCE_FILE ("oa_parser.galgas4", 163)).boolEnum () ;
           if (GalgasBool::boolTrue == test_13) {
             GenericArray <FixItDescription> fixItArray14 ;
-            inCompiler->emitSemanticError (var_bytesCount_4925.readProperty_location (), GGS_string ("VAN message must be <= 28 bytes"), fixItArray14  COMMA_SOURCE_FILE ("oa_parser.galgas4", 164)) ;
+            inCompiler->emitSemanticError (var_bytesCount_5027.readProperty_location (), GGS_String ("VAN message must be <= 28 bytes"), fixItArray14  COMMA_SOURCE_FILE ("oa_parser.galgas4", 164)) ;
           }
         }
       }
       inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_priority COMMA_SOURCE_FILE ("oa_parser.galgas4", 166)) ;
-      GGS_lu_33__32_ var_priority_5214 = inCompiler->synthetizedAttribute_ulongValue () ;
+      GGS_LocatedU_33__32_ var_priority_5316 = inCompiler->synthetizedAttribute_ulongValue () ;
       inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_literal_5F_integer COMMA_SOURCE_FILE ("oa_parser.galgas4", 167)) ;
-      GGS_lu_33__32_ var_offset_5238 ;
-      GGS_bool var_explicitOffset_5259 ;
+      GGS_LocatedU_33__32_ var_offset_5346 ;
+      GGS_Bool var_explicitOffset_5367 ;
       switch (select_oa_5F_parser_11 (inCompiler)) {
       case 1: {
         inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_offset COMMA_SOURCE_FILE ("oa_parser.galgas4", 171)) ;
-        var_offset_5238 = inCompiler->synthetizedAttribute_ulongValue () ;
+        var_offset_5346 = inCompiler->synthetizedAttribute_ulongValue () ;
         inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_literal_5F_integer COMMA_SOURCE_FILE ("oa_parser.galgas4", 172)) ;
-        var_explicitOffset_5259 = GGS_bool (true) ;
+        var_explicitOffset_5367 = GGS_Bool (true) ;
       } break ;
       case 2: {
-        var_offset_5238 = GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("oa_parser.galgas4", 175)), inCompiler COMMA_HERE) ;
-        var_explicitOffset_5259 = GGS_bool (false) ;
+        var_offset_5346 = GGS_LocatedU_33__32_::init_21__21_ (GGS_U_33__32_ (uint32_t (0U)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("oa_parser.galgas4", 175)), inCompiler COMMA_HERE) ;
+        var_explicitOffset_5367 = GGS_Bool (false) ;
       } break ;
       default:
         break ;
       }
-      GGS_lu_33__32_ var_deadline_5463 ;
+      GGS_LocatedU_33__32_ var_deadline_5583 ;
       switch (select_oa_5F_parser_12 (inCompiler)) {
       case 1: {
         inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_deadline COMMA_SOURCE_FILE ("oa_parser.galgas4", 180)) ;
-        var_deadline_5463 = inCompiler->synthetizedAttribute_ulongValue () ;
+        var_deadline_5583 = inCompiler->synthetizedAttribute_ulongValue () ;
         inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_literal_5F_integer COMMA_SOURCE_FILE ("oa_parser.galgas4", 181)) ;
       } break ;
       case 2: {
-        var_deadline_5463 = GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (4294967295U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("oa_parser.galgas4", 183)), inCompiler COMMA_HERE) ;
+        var_deadline_5583 = GGS_LocatedU_33__32_::init_21__21_ (GGS_U_33__32_ (uint32_t (4294967295U)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("oa_parser.galgas4", 183)), inCompiler COMMA_HERE) ;
       } break ;
       default:
         break ;
       }
-      GGS_AC_5F_canMessage var_messageKind_5628 ;
-      GGS_lu_33__32_ var_period_5654 ;
+      GGS_AC_5F_canMessage var_messageKind_5754 ;
+      GGS_LocatedU_33__32_ var_period_5786 ;
       switch (select_oa_5F_parser_13 (inCompiler)) {
       case 1: {
         inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_period COMMA_SOURCE_FILE ("oa_parser.galgas4", 188)) ;
-        var_period_5654 = inCompiler->synthetizedAttribute_ulongValue () ;
+        var_period_5786 = inCompiler->synthetizedAttribute_ulongValue () ;
         inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_literal_5F_integer COMMA_SOURCE_FILE ("oa_parser.galgas4", 189)) ;
-        var_messageKind_5628 = GGS_C_5F_canIndependantMessage::init (inCompiler COMMA_HERE) ;
+        var_messageKind_5754 = GGS_C_5F_canIndependantMessage::init (inCompiler COMMA_HERE) ;
       } break ;
       case 2: {
         inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_on COMMA_SOURCE_FILE ("oa_parser.galgas4", 192)) ;
         GalgasBool test_15 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_15) {
-          test_15 = var_explicitOffset_5259.boolEnum () ;
+          test_15 = var_explicitOffset_5367.boolEnum () ;
           if (GalgasBool::boolTrue == test_15) {
             GenericArray <FixItDescription> fixItArray16 ;
-            inCompiler->emitSemanticError (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("oa_parser.galgas4", 194)), GGS_string ("A dependant task cannot have an offset"), fixItArray16  COMMA_SOURCE_FILE ("oa_parser.galgas4", 194)) ;
+            inCompiler->emitSemanticError (GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("oa_parser.galgas4", 194)), GGS_String ("A dependant task cannot have an offset"), fixItArray16  COMMA_SOURCE_FILE ("oa_parser.galgas4", 194)) ;
           }
         }
         switch (select_oa_5F_parser_14 (inCompiler)) {
         case 1: {
           inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_message COMMA_SOURCE_FILE ("oa_parser.galgas4", 197)) ;
-          GGS_lstring var_name_5957 = inCompiler->synthetizedAttribute_identifierString () ;
+          GGS_LocatedString var_name_6089 = inCompiler->synthetizedAttribute_identifierString () ;
           inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_identifier COMMA_SOURCE_FILE ("oa_parser.galgas4", 198)) ;
-          GGS_u_33__32_ var_messageIndex_6008 ;
-          GGS_lu_33__32_ joker_6022 ; // Joker input parameter
-          GGS_u_33__32_ joker_6026 ; // Joker input parameter
-          GGS_lu_33__32_ joker_6030 ; // Joker input parameter
-          GGS_lu_33__32_ joker_6034 ; // Joker input parameter
-          GGS_lu_33__32_ joker_6038 ; // Joker input parameter
-          GGS_lu_33__32_ joker_6042 ; // Joker input parameter
-          GGS_AC_5F_canMessage joker_6055 ; // Joker input parameter
-          var_outMessagesMap_584.method_searchKey (var_name_5957, var_messageIndex_6008, joker_6022, joker_6026, joker_6030, joker_6034, joker_6038, joker_6042, var_period_5654, joker_6055, inCompiler COMMA_SOURCE_FILE ("oa_parser.galgas4", 199)) ;
-          var_messageKind_5628 = GGS_C_5F_canMessageFromMessage::init_21_ (var_messageIndex_6008, inCompiler COMMA_HERE) ;
+          GGS_U_33__32_ var_messageIndex_6140 ;
+          GGS_LocatedU_33__32_ joker_6154 ; // Joker input parameter
+          GGS_U_33__32_ joker_6158 ; // Joker input parameter
+          GGS_LocatedU_33__32_ joker_6162 ; // Joker input parameter
+          GGS_LocatedU_33__32_ joker_6166 ; // Joker input parameter
+          GGS_LocatedU_33__32_ joker_6170 ; // Joker input parameter
+          GGS_LocatedU_33__32_ joker_6174 ; // Joker input parameter
+          GGS_AC_5F_canMessage joker_6187 ; // Joker input parameter
+          var_outMessagesMap_584.method_searchKey (var_name_6089, var_messageIndex_6140, joker_6154, joker_6158, joker_6162, joker_6166, joker_6170, joker_6174, var_period_5786, joker_6187, inCompiler COMMA_SOURCE_FILE ("oa_parser.galgas4", 199)) ;
+          var_messageKind_5754 = GGS_C_5F_canMessageFromMessage::init_21_ (var_messageIndex_6140, inCompiler COMMA_HERE) ;
         } break ;
         case 2: {
           inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_task COMMA_SOURCE_FILE ("oa_parser.galgas4", 202)) ;
-          GGS_lstring var_taskName_6173 = inCompiler->synthetizedAttribute_identifierString () ;
+          GGS_LocatedString var_taskName_6305 = inCompiler->synthetizedAttribute_identifierString () ;
           inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken_identifier COMMA_SOURCE_FILE ("oa_parser.galgas4", 203)) ;
-          GGS_u_33__32_ var_taskIndex_6228 ;
-          GGS_lu_33__32_ joker_6239 ; // Joker input parameter
-          GGS_lu_33__32_ joker_6243 ; // Joker input parameter
-          GGS_lu_33__32_ joker_6247 ; // Joker input parameter
-          GGS_lu_33__32_ joker_6251 ; // Joker input parameter
-          GGS_lu_33__32_ joker_6255 ; // Joker input parameter
-          GGS_u_33__32_ joker_6259 ; // Joker input parameter
-          GGS_AC_5F_task joker_6272 ; // Joker input parameter
-          var_outTaskMap_631.method_searchKey (var_taskName_6173, var_taskIndex_6228, joker_6239, joker_6243, joker_6247, joker_6251, joker_6255, joker_6259, var_period_5654, joker_6272, inCompiler COMMA_SOURCE_FILE ("oa_parser.galgas4", 204)) ;
-          var_messageKind_5628 = GGS_C_5F_canMessageFromTask::init_21_ (var_taskIndex_6228, inCompiler COMMA_HERE) ;
+          GGS_U_33__32_ var_taskIndex_6360 ;
+          GGS_LocatedU_33__32_ joker_6371 ; // Joker input parameter
+          GGS_LocatedU_33__32_ joker_6375 ; // Joker input parameter
+          GGS_LocatedU_33__32_ joker_6379 ; // Joker input parameter
+          GGS_LocatedU_33__32_ joker_6383 ; // Joker input parameter
+          GGS_LocatedU_33__32_ joker_6387 ; // Joker input parameter
+          GGS_U_33__32_ joker_6391 ; // Joker input parameter
+          GGS_AC_5F_task joker_6404 ; // Joker input parameter
+          var_outTaskMap_631.method_searchKey (var_taskName_6305, var_taskIndex_6360, joker_6371, joker_6375, joker_6379, joker_6383, joker_6387, joker_6391, var_period_5786, joker_6404, inCompiler COMMA_SOURCE_FILE ("oa_parser.galgas4", 204)) ;
+          var_messageKind_5754 = GGS_C_5F_canMessageFromTask::init_21_ (var_taskIndex_6360, inCompiler COMMA_HERE) ;
         } break ;
         default:
           break ;
@@ -4641,7 +4641,7 @@ void cParser_oa_5F_parser::rule_oa_5F_parser_axiome_i0_ (Lexique_oa_5F_scanner *
         break ;
       }
       {
-      var_outMessagesMap_584.setter_insertKey (var_messageName_4469, var_outMessagesMap_584.getter_count (SOURCE_FILE ("oa_parser.galgas4", 208)), var_messageClass_4174, var_networkIndex_4579, var_bytesCount_4925, var_priority_5214, var_offset_5238, var_deadline_5463, var_period_5654, var_messageKind_5628, inCompiler COMMA_SOURCE_FILE ("oa_parser.galgas4", 208)) ;
+      var_outMessagesMap_584.setter_insertKey (var_messageName_4571, var_outMessagesMap_584.getter_count (SOURCE_FILE ("oa_parser.galgas4", 208)), var_messageClass_4258, var_networkIndex_4681, var_bytesCount_5027, var_priority_5316, var_offset_5346, var_deadline_5583, var_period_5786, var_messageKind_5754, inCompiler COMMA_SOURCE_FILE ("oa_parser.galgas4", 208)) ;
       }
       inCompiler->acceptTerminal (Lexique_oa_5F_scanner::kToken__3B_ COMMA_SOURCE_FILE ("oa_parser.galgas4", 210)) ;
     } break ;
@@ -5308,10 +5308,10 @@ void cGrammar_oa_5F_grammar::performOnlySyntaxAnalysis (Compiler * inCompiler,
 //--------------------------------------------------------------------------------------------------
 
 void cGrammar_oa_5F_grammar::performSourceFileParsing_ (Compiler * inCompiler,
-                                GGS_lstring inFilePath
+                                GGS_LocatedString inFilePath
                                 COMMA_LOCATION_ARGS) {
   if (inFilePath.isValid ()) {
-    const GGS_string filePathAsString = inFilePath.readProperty_string () ;
+    const GGS_String filePathAsString = inFilePath.readProperty_string () ;
     String filePath = filePathAsString.stringValue () ;
     if (! FileManager::isAbsolutePath (filePath)) {
       filePath = inCompiler->sourceFilePath ().deletingLastPathComponent ().appendingPathComponent (filePath) ;
@@ -5331,7 +5331,7 @@ void cGrammar_oa_5F_grammar::performSourceFileParsing_ (Compiler * inCompiler,
         message.appendString ("the '") ;
         message.appendString (filePath) ;
         message.appendString ("' file exists, but cannot be read") ;
-        const GGS_location errorLocation (inFilePath.readProperty_location ()) ;
+        const GGS_Location errorLocation (inFilePath.readProperty_location ()) ;
         inCompiler->semanticErrorAtLocation (errorLocation, message, GenericArray <FixItDescription> () COMMA_THERE) ;
       }
       macroDetachSharedObject (scanner) ;
@@ -5340,7 +5340,7 @@ void cGrammar_oa_5F_grammar::performSourceFileParsing_ (Compiler * inCompiler,
       message.appendString ("the '") ;
       message.appendString (filePath) ;
       message.appendString ("' file does not exist") ;
-      const GGS_location errorLocation (inFilePath.readProperty_location ()) ;
+      const GGS_Location errorLocation (inFilePath.readProperty_location ()) ;
       inCompiler->semanticErrorAtLocation (errorLocation, message, GenericArray <FixItDescription> () COMMA_THERE) ;
     }
   }
@@ -5349,8 +5349,8 @@ void cGrammar_oa_5F_grammar::performSourceFileParsing_ (Compiler * inCompiler,
 //--------------------------------------------------------------------------------------------------
 
 void cGrammar_oa_5F_grammar::_performSourceStringParsing_ (Compiler * inCompiler,
-                                GGS_string inSourceString,
-                                GGS_string inNameString
+                                GGS_String inSourceString,
+                                GGS_String inNameString
                                 COMMA_UNUSED_LOCATION_ARGS) {
   if (inSourceString.isValid () && inNameString.isValid ()) {
     const String sourceString = inSourceString.stringValue () ;
@@ -5524,7 +5524,7 @@ int32_t cGrammar_oa_5F_grammar::select_oa_5F_parser_14 (Lexique_oa_5F_scanner * 
 //   Routine buildProject?sourceFilePath
 //--------------------------------------------------------------------------------------------------
 
-void routine_buildProject_3F_sourceFilePath (const GGS_string /* constinArgument__5F_inSourceFile */,
+void routine_buildProject_3F_sourceFilePath (const GGS_String /* constinArgument__5F_inSourceFile */,
                                              Compiler * /* inCompiler */
                                              COMMA_UNUSED_LOCATION_ARGS) {
 }
@@ -5554,7 +5554,7 @@ static const std::initializer_list <const char *> kSourceFileExtensions = {
 
 //--------------------------------------------------------------------------------------------------
 
-static void buildRule_nprt (const GGS_lstring & inSourceFilePath,
+static void buildRule_nprt (const GGS_LocatedString & inSourceFilePath,
                             Compiler * inCompiler
                             COMMA_LOCATION_ARGS) {
   switch (executionMode ()) {
@@ -5623,9 +5623,9 @@ int mainForLIBPM (int inArgc, const char * inArgv []) {
       const bool verboseOptionOn = !gBuildOption_quiet.mValue ;
       for (int32_t i=0 ; i<sourceFilesArray.count () ; i++) {
         const String fileExtension = sourceFilesArray (i COMMA_HERE).pathExtension () ;
-        const GGS_string sfp = GGS_string (sourceFilesArray (i COMMA_HERE)) ;
-        const GGS_location location = commonCompiler->here () ;
-        const GGS_lstring sourceFilePath (sfp, location) ;
+        const GGS_String sfp = GGS_String (sourceFilesArray (i COMMA_HERE)) ;
+        const GGS_Location location = commonCompiler->here () ;
+        const GGS_LocatedString sourceFilePath (sfp, location) ;
         int r = 0 ;
         if (fileExtension == "nprt") {
           buildRule_nprt (sourceFilePath, commonCompiler COMMA_HERE) ;

@@ -14,10 +14,10 @@
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_lstring_5D_ ;
-class GGS__5B_string_5D_ ;
-class GGS_string ;
-class GGS_stringset ;
+class GGS__5B_LocatedString_5D_ ;
+class GGS__5B_String_5D_ ;
+class GGS_String ;
+class GGS_StringSet ;
 
 //--------------------------------------------------------------------------------------------------
 
@@ -68,24 +68,24 @@ class IssueWithFixIt final {
 
 void appendFixItActions (GenericArray <FixItDescription> & ioArray,
                          const EnumFixItKind inKind,
-                         const GGS__5B_lstring_5D_ & inList) ;
+                         const GGS__5B_LocatedString_5D_ & inList) ;
 
 //--------------------------------------------------------------------------------------------------
 
 void appendFixItActions (GenericArray <FixItDescription> & ioArray,
                          const EnumFixItKind inKind,
-                         const GGS__5B_string_5D_ & inList) ;
+                         const GGS__5B_String_5D_ & inList) ;
 
 //--------------------------------------------------------------------------------------------------
 
 void appendFixItActions (GenericArray <FixItDescription> & ioArray,
                          const EnumFixItKind inKind,
-                         const GGS_string & inString) ;
+                         const GGS_String & inString) ;
 
 //--------------------------------------------------------------------------------------------------
 
 void appendFixItActions (GenericArray <FixItDescription> & ioArray,
                          const EnumFixItKind inKind,
-                         const GGS_stringset & inStringSet) ;
+                         const GGS_StringSet & inStringSet) ;
 
 //--------------------------------------------------------------------------------------------------

@@ -22,21 +22,21 @@
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_char::GGS_char (void) :
+GGS_Char::GGS_Char (void) :
 mIsValid (false),
 mCharValue (utf32 (0)) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_char::GGS_char (const utf32 inValue) :
+GGS_Char::GGS_Char (const utf32 inValue) :
 mIsValid (true),
 mCharValue (inValue) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_char::objectCompare (const GGS_char & inOperand) const {
+ComparisonResult GGS_Char::objectCompare (const GGS_Char & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
     const int32_t r = int32_t (mCharValue.u32 ()) - int32_t (inOperand.mCharValue.u32 ()) ;
@@ -53,38 +53,38 @@ ComparisonResult GGS_char::objectCompare (const GGS_char & inOperand) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_char::getter_string (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+GGS_String GGS_Char::getter_string (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
   if (isValid ()) {
     String s ;
     s.appendChar (mCharValue) ;
-    result = GGS_string (s) ;
+    result = GGS_String (s) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_char::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_Char::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (isValid ()) {
     s.appendChar (mCharValue) ;
   }else{
     s.appendCString ("<not built>") ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_char::getter_utf_33__32_CharConstantRepresentation (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+GGS_String GGS_Char::getter_utf_33__32_CharConstantRepresentation (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
   if (isValid ()) {
     String s ;
     s.appendCString ("utf32 (") ;
     s.appendStringAsCLiteralCharConstant (mCharValue) ;
     s.appendCString (")") ;
-    result = GGS_string (s) ;
+    result = GGS_String (s) ;
   }
   return result ;
 
@@ -92,20 +92,20 @@ GGS_string GGS_char::getter_utf_33__32_CharConstantRepresentation (UNUSED_LOCATI
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_char::getter_u_33__32_ (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS_Char::getter_u_33__32_ (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (mCharValue.u32 ()) ;
+    result = GGS_U_33__32_ (mCharValue.u32 ()) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_char::getter_isalnum (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+GGS_Bool GGS_Char::getter_isalnum (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
   if (isValid ()) {
-    result = GGS_bool (
+    result = GGS_Bool (
         ((mCharValue.u32 () >= '0') && (mCharValue.u32 () <= '9'))
      || ((mCharValue.u32 () >= 'a') && (mCharValue.u32 () <= 'z'))
      || ((mCharValue.u32 () >= 'A') && (mCharValue.u32 () <= 'Z'))
@@ -116,10 +116,10 @@ GGS_bool GGS_char::getter_isalnum (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_char::getter_isalpha (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+GGS_Bool GGS_Char::getter_isalpha (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
   if (isValid ()) {
-    result = GGS_bool (
+    result = GGS_Bool (
       ((mCharValue.u32 () >= 'a') && (mCharValue.u32 () <= 'z'))
       || ((mCharValue.u32 () >= 'A') && (mCharValue.u32 () <= 'Z'))
     ) ;
@@ -129,50 +129,50 @@ GGS_bool GGS_char::getter_isalpha (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_char::getter_iscntrl (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+GGS_Bool GGS_Char::getter_iscntrl (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
   if (isValid ()) {
-    result = GGS_bool (((mCharValue.u32 () >= 1) && (mCharValue.u32 () <= 31)) || (mCharValue.u32 () == 127)) ;
+    result = GGS_Bool (((mCharValue.u32 () >= 1) && (mCharValue.u32 () <= 31)) || (mCharValue.u32 () == 127)) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_char::getter_isdigit (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+GGS_Bool GGS_Char::getter_isdigit (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
   if (isValid ()) {
-    result = GGS_bool  (((mCharValue.u32 () >= '0') && (mCharValue.u32 () <= '9'))) ;
+    result = GGS_Bool  (((mCharValue.u32 () >= '0') && (mCharValue.u32 () <= '9'))) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_char::getter_islower (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+GGS_Bool GGS_Char::getter_islower (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
   if (isValid ()) {
-    result = GGS_bool (((mCharValue.u32 () >= 'a') && (mCharValue.u32 () <= 'z'))) ;
+    result = GGS_Bool (((mCharValue.u32 () >= 'a') && (mCharValue.u32 () <= 'z'))) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_char::getter_isupper (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+GGS_Bool GGS_Char::getter_isupper (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
   if (isValid ()) {
-    result = GGS_bool (((mCharValue.u32 () >= 'A') && (mCharValue.u32 () <= 'Z'))) ;
+    result = GGS_Bool (((mCharValue.u32 () >= 'A') && (mCharValue.u32 () <= 'Z'))) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_char::getter_isxdigit (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+GGS_Bool GGS_Char::getter_isxdigit (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
   if (isValid ()) {
-    result = GGS_bool (((mCharValue.u32 () >= '0') && (mCharValue.u32 () <= '9'))
+    result = GGS_Bool (((mCharValue.u32 () >= '0') && (mCharValue.u32 () <= '9'))
                                || ((mCharValue.u32 () >= 'a') && (mCharValue.u32 () <= 'f'))
                                || ((mCharValue.u32 () >= 'A') && (mCharValue.u32 () <= 'F'))) ;
   }
@@ -181,129 +181,129 @@ GGS_bool GGS_char::getter_isxdigit (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_char::getter_isUnicodeLetter (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+GGS_Bool GGS_Char::getter_isUnicodeLetter (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
   if (isValid ()) {
-    result = GGS_bool (mCharValue.isLetter ()) ;
+    result = GGS_Bool (mCharValue.isLetter ()) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_char::getter_isUnicodeMark (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+GGS_Bool GGS_Char::getter_isUnicodeMark (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
   if (isValid ()) {
-    result = GGS_bool (mCharValue.isMark ()) ;
+    result = GGS_Bool (mCharValue.isMark ()) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_char::getter_isUnicodeSymbol (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+GGS_Bool GGS_Char::getter_isUnicodeSymbol (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
   if (isValid ()) {
-    result = GGS_bool (mCharValue.isSymbol ()) ;
+    result = GGS_Bool (mCharValue.isSymbol ()) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_char::getter_isUnicodeCommand (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+GGS_Bool GGS_Char::getter_isUnicodeCommand (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
   if (isValid ()) {
-    result = GGS_bool (mCharValue.isCommand ()) ;
+    result = GGS_Bool (mCharValue.isCommand ()) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_char::getter_isUnicodeSeparator (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+GGS_Bool GGS_Char::getter_isUnicodeSeparator (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
   if (isValid ()) {
-    result = GGS_bool (mCharValue.isSeparator ()) ;
+    result = GGS_Bool (mCharValue.isSeparator ()) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_char::getter_isUnicodePunctuation (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+GGS_Bool GGS_Char::getter_isUnicodePunctuation (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
   if (isValid ()) {
-    result = GGS_bool (mCharValue.isPunctuation ()) ;
+    result = GGS_Bool (mCharValue.isPunctuation ()) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_char::getter_isUnicodeNumber (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+GGS_Bool GGS_Char::getter_isUnicodeNumber (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
   if (isValid ()) {
-    result = GGS_bool (mCharValue.isNumber ()) ;
+    result = GGS_Bool (mCharValue.isNumber ()) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_char::getter_unicodeName (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+GGS_String GGS_Char::getter_unicodeName (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
   if (isValid ()) {
-    result = GGS_string (mCharValue.unicodeName ()) ;
+    result = GGS_String (mCharValue.unicodeName ()) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_char GGS_char::getter_unicodeToLower (UNUSED_LOCATION_ARGS) const {
-  GGS_char result ;
+GGS_Char GGS_Char::getter_unicodeToLower (UNUSED_LOCATION_ARGS) const {
+  GGS_Char result ;
   if (isValid ()) {
-    result = GGS_char (mCharValue.toLower ()) ;
+    result = GGS_Char (mCharValue.toLower ()) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_char GGS_char::getter_unicodeToUpper (UNUSED_LOCATION_ARGS) const {
-  GGS_char result ;
+GGS_Char GGS_Char::getter_unicodeToUpper (UNUSED_LOCATION_ARGS) const {
+  GGS_Char result ;
   if (isValid ()) {
-    result = GGS_char (mCharValue.toUpper ()) ;
+    result = GGS_Char (mCharValue.toUpper ()) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_char::getter_utf_38_Length (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS_Char::getter_utf_38_Length (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (mCharValue.utf8Length ()) ;
+    result = GGS_U_33__32_ (mCharValue.utf8Length ()) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_char GGS_char::class_func_unicodeCharacterWithUnsigned (const GGS_u_33__32_ & inValue
+GGS_Char GGS_Char::class_func_unicodeCharacterWithUnsigned (const GGS_U_33__32_ & inValue
                                                                    COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_char result ;
+  GGS_Char result ;
   if (inValue.isValid ()) {
-    result = GGS_char (utf32 (inValue.u32 ())) ;
+    result = GGS_Char (utf32 (inValue.u32 ())) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_char GGS_char::class_func_replacementCharacter (UNUSED_LOCATION_ARGS) {
-  return GGS_char (UNICODE_REPLACEMENT_CHARACTER) ;
+GGS_Char GGS_Char::class_func_replacementCharacter (UNUSED_LOCATION_ARGS) {
+  return GGS_Char (UNICODE_REPLACEMENT_CHARACTER) ;
 }
 
 //--------------------------------------------------------------------------------------------------

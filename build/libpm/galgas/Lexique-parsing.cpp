@@ -595,8 +595,8 @@ bool Lexique::performTopDownParsing (const int32_t * inProductionArray,
     if (produceSyntaxTree) {
       syntaxTreeDescriptionString.appendCString ("}\n") ;
       const String dotFilePath = sourceFilePath ().deletingPathExtension () + String (".dot") ;
-      GGS_bool fileWritten ;
-      GGS_string (syntaxTreeDescriptionString).method_writeToFileWhenDifferentContents (GGS_string (dotFilePath), fileWritten, this COMMA_HERE) ;
+      GGS_Bool fileWritten ;
+      GGS_String (syntaxTreeDescriptionString).method_writeToFileWhenDifferentContents (GGS_String (dotFilePath), fileWritten, this COMMA_HERE) ;
     }
   //--- Set current read location to 0
     listForSecondPassParsing.copyTo (mArrayForSecondPassParsing) ;
@@ -917,8 +917,8 @@ bool Lexique::performBottomUpParsing (const int32_t * inActionTableArray,
     if (produceSyntaxTree) {
       syntaxTreeDescriptionString.appendCString ("}\n") ;
       const String dotFilePath = sourceFilePath ().deletingPathExtension () + ".dot" ;
-      GGS_bool fileWritten ;
-      GGS_string (syntaxTreeDescriptionString).method_writeToFileWhenDifferentContents (GGS_string (dotFilePath), fileWritten, this COMMA_HERE) ;
+      GGS_Bool fileWritten ;
+      GGS_String (syntaxTreeDescriptionString).method_writeToFileWhenDifferentContents (GGS_String (dotFilePath), fileWritten, this COMMA_HERE) ;
     }
     if (executionModeIsSyntaxAnalysisOnly ()) {
       gCout.appendCString ("*** END OF PARSING (success: ") ;

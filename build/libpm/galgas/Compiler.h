@@ -22,9 +22,9 @@
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_location ;
-class GGS_string ;
-class GGS_lstring ;
+class GGS_Location ;
+class GGS_String ;
+class GGS_LocatedString ;
 
 //--------------------------------------------------------------------------------------------------
 //                 Compiler class
@@ -52,7 +52,7 @@ class Compiler : public SharedObject {
 //--- Sent string
   private: String mSentString ;
   private: bool mSentStringIsValid ;
-  public: GGS_string sentString (void) const ;
+  public: GGS_String sentString (void) const ;
 
 //--- Handling current character and its location
   private: SourceTextInString mSourceText ;
@@ -68,15 +68,15 @@ class Compiler : public SharedObject {
 //--- Handle 'here' in GALGAS
   protected: LocationInSource mStartLocationForHere ; // Set by lexique
   protected: LocationInSource mEndLocationForHere ; // Set by lexique
-  public: GGS_location here (void) const ;
+  public: GGS_Location here (void) const ;
 
 //--- Handle 'separator' in GALGAS
-  public: GGS_location separator (void) const ;
+  public: GGS_Location separator (void) const ;
 
 //--- Handle 'next' in GALGAS
   protected: LocationInSource mStartLocationForNext ; // Set by lexique
   protected: LocationInSource mEndLocationForNext ; // Set by lexique
-  public: GGS_location next (void) const ;
+  public: GGS_Location next (void) const ;
 
 //--- Source file name
   public: String sourceFilePath (void) const ;
@@ -108,19 +108,19 @@ class Compiler : public SharedObject {
   public: void resetAndLoadSourceFromText (const SourceTextInString & inSourceText) ;
 
 //--- Print a message
-  public: void printMessageNoLn (const GGS_string & inMessage COMMA_LOCATION_ARGS) ;
+  public: void printMessageNoLn (const GGS_String & inMessage COMMA_LOCATION_ARGS) ;
   public: void printMessageNoLn (const String & inMessage COMMA_LOCATION_ARGS) ;
-  public: void printMessageLn (const GGS_string & inMessage COMMA_LOCATION_ARGS) ;
+  public: void printMessageLn (const GGS_String & inMessage COMMA_LOCATION_ARGS) ;
   public: void printMessageLn (const String & inMessage COMMA_LOCATION_ARGS) ;
 
 //--- Print semantic error
-  public: void semanticErrorAtLocation (const GGS_location & inErrorLocation,
+  public: void semanticErrorAtLocation (const GGS_Location & inErrorLocation,
                                         const String & inErrorMessage,
                                         const GenericArray <FixItDescription> & inFixItArray
                                         COMMA_LOCATION_ARGS) ;
 
 //--- Print semantic warning
-  public: void semanticWarningAtLocation (const GGS_location & inErrorLocation,
+  public: void semanticWarningAtLocation (const GGS_Location & inErrorLocation,
                                           const String & inWarningMessage
                                           COMMA_LOCATION_ARGS) ;
 
@@ -134,33 +134,33 @@ class Compiler : public SharedObject {
   public: void onTheFlySemanticWarning (const String & inMessage COMMA_LOCATION_ARGS) ;
 
 //--- Emit a warning
-  public: void emitSemanticWarning (const GGS_location & inWarningLocation,
-                                    const GGS_string & inWarningMessage,
+  public: void emitSemanticWarning (const GGS_Location & inWarningLocation,
+                                    const GGS_String & inWarningMessage,
                                     const GenericArray <FixItDescription> & inFixItArray
                                     COMMA_LOCATION_ARGS) ;
 
 //--- Emit an error
-  public: void emitSemanticError (const GGS_location & inErrorLocation,
-                                  const GGS_string & inErrorMessage,
+  public: void emitSemanticError (const GGS_Location & inErrorLocation,
+                                  const GGS_String & inErrorMessage,
                                   const GenericArray <FixItDescription> & inFixItArray
                                   COMMA_LOCATION_ARGS) ;
 
 //--- Emit an error message with an error message that contains %K espace sequence
-  public: void semanticErrorWith_K_message (const GGS_lstring & inKey,
+  public: void semanticErrorWith_K_message (const GGS_LocatedString & inKey,
                                             GenericUniqueArray <String> & ioNearestKeyArray,
                                             const char * in_K_ErrorMessage
                                             COMMA_LOCATION_ARGS) ;
 
 //--- Emit an error message with an error message that contains %K and %L espace sequences
-  public: void semanticErrorWith_K_L_message (const GGS_lstring & inKey,
+  public: void semanticErrorWith_K_L_message (const GGS_LocatedString & inKey,
                                               const char * in_K_L_ErrorMessage,
-                                              const GGS_location & inExistingKeyLocation
+                                              const GGS_Location & inExistingKeyLocation
                                               COMMA_LOCATION_ARGS) ;
 
 //--- Emit an warning message with an error message that contains %K and %L espace sequences
-  public: void semanticWarningWith_K_L_message (const GGS_lstring & inKey,
+  public: void semanticWarningWith_K_L_message (const GGS_LocatedString & inKey,
                                                 const char * in_K_L_ErrorMessage,
-                                                const GGS_location & inExistingKeyLocation
+                                                const GGS_Location & inExistingKeyLocation
                                                 COMMA_LOCATION_ARGS) ;
 
 //--- Cast error

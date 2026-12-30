@@ -1,0 +1,783 @@
+//--------------------------------------------------------------------------------------------------
+//
+//  Copyright (C) 2005, ..., 2025 Pierre Molinaro.
+//
+//--------------------------------------------------------------------------------------------------
+
+#include "all-predefined-types.h"
+#include "MF_MemoryControl.h"
+
+//--------------------------------------------------------------------------------------------------
+//  GGS_StringSet
+//--------------------------------------------------------------------------------------------------
+
+GGS_StringSet::GGS_StringSet (void) :
+mSharedMap () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_StringSet::GGS_StringSet (const GGS_StringSet & inSource) :
+mSharedMap (inSource.mSharedMap) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_StringSet & GGS_StringSet::operator = (const GGS_StringSet & inSource) {
+  mSharedMap = inSource.mSharedMap ;
+  return * this ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_StringSet::setter_insert (const GGS_String inKey,
+                                   Compiler * /* inCompiler */
+                                   COMMA_UNUSED_LOCATION_ARGS) {
+  if (isValid () && (inKey.isValid ())) {
+    auto newNode = OptionalSharedRef <SharedStringMapNode>::make (inKey.stringValue () COMMA_HERE) ;
+    mSharedMap.insert (newNode COMMA_HERE) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_StringSet::setter_removeKey (GGS_String inKey
+                                      COMMA_LOCATION_ARGS) {
+  if (isValid () && inKey.isValid ()) {
+    OptionalSharedRef <SharedStringMapNode> removedNode ;
+    mSharedMap.removeAndReturnRemovedNode (inKey.stringValue (), removedNode COMMA_THERE) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//    I N T E R S E C T I O N
+//--------------------------------------------------------------------------------------------------
+
+GGS_StringSet GGS_StringSet::operator_and (const GGS_StringSet & inOperand
+                                           COMMA_LOCATION_ARGS) const {
+  GGS_StringSet result ;
+  if (isValid () && inOperand.isValid ()) {
+    result = GGS_StringSet::init (THERE) ;
+    const GenericArray <String> array1 = mSharedMap.sortedKeyArray () ;
+    const GenericArray <String> array2 = inOperand.mSharedMap.sortedKeyArray () ;
+    int32_t idx1 = 0 ;
+    int32_t idx2 = 0 ;
+    while ((idx1 < array1.count ()) && (idx2 < array2.count ())) {
+      const int32_t comparaison = array1 (idx1 COMMA_HERE).compare (array2 (idx2 COMMA_HERE)) ;
+      if (comparaison < 0) {
+        idx1 += 1 ;
+      }else if (comparaison > 0) {
+        idx2 += 1 ;
+      }else{
+        result.plusPlusAssignOperation (GGS_String (array1 (idx1 COMMA_HERE)) COMMA_HERE) ;
+        idx1 += 1 ;
+        idx2 += 1 ;
+      }
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//    U N I O N
+//--------------------------------------------------------------------------------------------------
+
+GGS_StringSet GGS_StringSet::operator_or (const GGS_StringSet & inOperand
+                                          COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_StringSet result ;
+  if (isValid () && inOperand.isValid ()) {
+    result = *this ;
+    const GenericArray <String> array2 = inOperand.mSharedMap.sortedKeyArray () ;
+    int32_t idx2 = 0 ;
+    while (idx2 < array2.count ()) {
+      result.plusPlusAssignOperation (GGS_String (array2 (idx2 COMMA_HERE)) COMMA_HERE) ;
+      idx2 += 1 ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_StringSet::plusAssignOperation (const GGS_StringSet inOperand,
+                                         Compiler *
+                                         COMMA_UNUSED_LOCATION_ARGS) {
+  if (isValid () && inOperand.isValid ()) {
+    const GenericArray <String> array2 = inOperand.mSharedMap.sortedKeyArray () ;
+    int32_t idx2 = 0 ;
+    while (idx2 < array2.count ()) {
+      plusPlusAssignOperation (GGS_String (array2 (idx2 COMMA_HERE)) COMMA_HERE) ;
+      idx2 += 1 ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//    D I F F E R E N C E
+//--------------------------------------------------------------------------------------------------
+
+GGS_StringSet GGS_StringSet::subtract_operation (const GGS_StringSet & inOperand,
+                                                  Compiler * /* inCompiler */
+                                                  COMMA_LOCATION_ARGS) const {
+  GGS_StringSet result ;
+  if (isValid () && inOperand.isValid ()) {
+    result = *this ;
+    const GenericArray <String> array2 = inOperand.mSharedMap.sortedKeyArray () ;
+    for (int32_t i=0 ; i<array2.count () ; i++) {
+      OptionalSharedRef <SharedStringMapNode> removedNode ;
+      result.mSharedMap.removeAndReturnRemovedNode (array2 (i COMMA_HERE), removedNode COMMA_THERE) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_String GGS_StringSet::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s.appendCString ("<not built>") ;
+  }else{
+    const int32_t n = mSharedMap.count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_String (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_String_5D_ GGS_StringSet::getter_array (LOCATION_ARGS) const {
+  GGS__5B_String_5D_ result ;
+  if (isValid ()) {
+    result = GGS__5B_String_5D_::init (THERE) ;
+    const GenericArray <String> array = mSharedMap.sortedKeyArray () ;
+    for (int32_t i=0 ; i<array.count () ; i++) {
+      result.plusPlusAssignOperation (GGS_String (array (i COMMA_HERE)) COMMA_HERE) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_Bool GGS_StringSet::getter_contains (const GGS_String & inKey
+                                         COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
+  if (isValid () && inKey.isValid ()) {
+    result = GGS_Bool (mSharedMap.contains (inKey.stringValue ())) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_U_33__32_ GGS_StringSet::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
+  if (isValid ()) {
+    result = GGS_U_33__32_ (uint32_t (mSharedMap.count ())) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_String GGS_StringSet::getter_any (Compiler * inCompiler
+                                      COMMA_LOCATION_ARGS) const {
+  GGS_String result ;
+  if (isValid ()) {
+    if (mSharedMap.count () == 0) {
+      String message = "@stringset anyString: receiver is empty" ;
+      inCompiler->onTheFlySemanticError(message COMMA_THERE) ;
+    }else{
+      result = GGS_String (mSharedMap.rootNodeKey ()) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//    C O M P A R I S O N
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_StringSet::objectCompare (const GGS_StringSet & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const GenericArray <String> array1 = mSharedMap.sortedKeyArray () ;
+    const GenericArray <String> array2 = inOperand.mSharedMap.sortedKeyArray () ;
+    if (array1.count () < array2.count ()) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (array1.count () > array2.count ()) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+      int32_t idx = 0 ;
+      while ((idx < array1.count ()) && (result == ComparisonResult::operandEqual)) {
+        const int32_t comp = array1 (idx COMMA_HERE).compare (array2 (idx COMMA_HERE)) ;
+        if (comp < 0) {
+          result = ComparisonResult::firstOperandLowerThanSecond ;
+        }else if (comp > 0) {
+          result = ComparisonResult::firstOperandGreaterThanSecond ;
+        }
+        idx += 1 ;
+      }
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//MARK: Constructors
+//--------------------------------------------------------------------------------------------------
+
+GGS_StringSet GGS_StringSet::init (LOCATION_ARGS) {
+  GGS_StringSet result ;
+  result.mSharedMap = SharedStringMap::build (THERE) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_StringSet GGS_StringSet::init_21_string (const GGS_String & inString
+                                             COMMA_LOCATION_ARGS) {
+  GGS_StringSet result ;
+  result.mSharedMap = SharedStringMap::build (THERE) ;
+  result.plusPlusAssignOperation (inString COMMA_HERE) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_StringSet GGS_StringSet::init_21_array (const GGS__5B_String_5D_ & inStringArray
+                                            COMMA_LOCATION_ARGS) {
+  GGS_StringSet result ;
+  result.mSharedMap = SharedStringMap::build (THERE) ;
+  UpEnumerator__5B_String_5D_ iterator (inStringArray) ;
+  while (iterator.hasCurrentObject ()) {
+    result.plusPlusAssignOperation (iterator.current (HERE) COMMA_HERE) ;
+    iterator.gotoNextObject () ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_StringSet::plusPlusAssignOperation (const GGS_String & inValue
+                                             COMMA_LOCATION_ARGS) {
+  if (isValid () && (inValue.isValid ())) {
+    auto newNode = OptionalSharedRef <SharedStringMapNode>::make (inValue.stringValue () COMMA_HERE) ;
+    mSharedMap.insert (newNode COMMA_THERE) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+UpEnumerator_StringSet::UpEnumerator_StringSet (const GGS_StringSet & inOperand) :
+mStringArray (inOperand.mSharedMap.sortedKeyArray ()),
+mIndex (0) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_String UpEnumerator_StringSet::current_key (UNUSED_LOCATION_ARGS) const {
+  return GGS_String (mStringArray (mIndex COMMA_HERE)) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_String UpEnumerator_StringSet::current (UNUSED_LOCATION_ARGS) const {
+  return GGS_String (mStringArray (mIndex COMMA_HERE)) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+DownEnumerator_StringSet::DownEnumerator_StringSet (const GGS_StringSet & inOperand) :
+mStringArray (inOperand.mSharedMap.sortedKeyArray ()),
+mIndex (0) {
+  mIndex = mStringArray.count () - 1 ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_String DownEnumerator_StringSet::current_key (UNUSED_LOCATION_ARGS) const {
+  return GGS_String (mStringArray (mIndex COMMA_HERE)) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_String DownEnumerator_StringSet::current (UNUSED_LOCATION_ARGS) const {
+  return GGS_String (mStringArray (mIndex COMMA_HERE)) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//MARK:  SharedStringMapNode
+//--------------------------------------------------------------------------------------------------
+
+SharedStringMapNode::SharedStringMapNode (const String & inKey COMMA_LOCATION_ARGS) :
+SharedObject (THERE),
+mInfPtr (),
+mSupPtr (),
+mBalance (0),
+mKey (inKey) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+SharedStringMapNode::SharedStringMapNode (const OptionalSharedRef <SharedStringMapNode> & inNodePtr
+                                          COMMA_LOCATION_ARGS) :
+SharedObject (THERE),
+mInfPtr (),
+mSupPtr (),
+mBalance (inNodePtr->mBalance),
+mKey (inNodePtr->mKey) {
+  if (inNodePtr->mInfPtr.isNotNil ()) {
+    mInfPtr = OptionalSharedRef <SharedStringMapNode>::make (inNodePtr->mInfPtr COMMA_THERE) ;
+  }
+  if (inNodePtr->mSupPtr.isNotNil ()) {
+    mSupPtr = OptionalSharedRef <SharedStringMapNode>::make (inNodePtr->mSupPtr COMMA_THERE) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void SharedStringMapNode::populateStringArray (const OptionalSharedRef <SharedStringMapNode> & inNode,
+                                               GenericArray <String> & ioStringArray) {
+  if (inNode.isNotNil ()) {
+    populateStringArray (inNode->mInfPtr, ioStringArray) ;
+    ioStringArray.appendObject (inNode->mKey) ;
+    populateStringArray (inNode->mSupPtr, ioStringArray) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//MARK:  SharedStringMapRoot
+//--------------------------------------------------------------------------------------------------
+
+class SharedStringMapRoot final : public SharedObject {
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  // Private members
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  private: OptionalSharedRef <SharedStringMapNode> mRootNode ;
+  private: int32_t mCount ;
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  // Default constructor
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  public: SharedStringMapRoot (LOCATION_ARGS) :
+  SharedObject (THERE),
+  mRootNode (),
+  mCount (0) {
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  // Destructor
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  public: virtual ~ SharedStringMapRoot (void) {
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  // No copy
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  private: SharedStringMapRoot (const SharedStringMapRoot &) = delete ;
+  private: SharedStringMapRoot & operator = (const SharedStringMapRoot &) = delete ;
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  public: void duplicateTo (OptionalSharedRef <SharedStringMapRoot> & inNewRoot
+                            COMMA_UNUSED_LOCATION_ARGS) {
+    if (mRootNode.isNotNil ()) {
+      inNewRoot->mRootNode = OptionalSharedRef <SharedStringMapNode>::make (mRootNode COMMA_HERE) ;
+      inNewRoot->mCount = mCount ;
+    }
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  // Accessors
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  public: inline int32_t count (void) const { return mCount ; }
+  public: inline String rootNodeKey (void) const { return mRootNode->mKey ; }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  // Get sorted key array
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  public: GenericArray <String> sortedKeyArray (void) const {
+    GenericArray <String> array ;
+    SharedStringMapNode::populateStringArray (mRootNode, array) ;
+    return array ;
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  // Insertion
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  public: void insertObject (const String & inKey,
+                             OptionalSharedRef <SharedStringMapNode> & ioObject
+                             COMMA_LOCATION_ARGS) {
+    macroUniqueSharedObjectThere (this) ;
+    internalRecursiveInsert (mRootNode, inKey, ioObject) ;
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  private: static void rotateLeft (OptionalSharedRef <SharedStringMapNode> & ioRootPtr) {
+    if (ioRootPtr->mSupPtr->mBalance >= 0) {
+      ioRootPtr->mBalance += 1 ;
+    }else{
+      ioRootPtr->mBalance += 1 - ioRootPtr->mSupPtr->mBalance ;
+    }
+
+    if (ioRootPtr->mBalance > 0) {
+      ioRootPtr->mSupPtr->mBalance += ioRootPtr->mBalance + 1 ;
+    }else{
+      ioRootPtr->mSupPtr->mBalance += 1 ;
+    }
+
+    ioRootPtr.rotateOwnershipLeft (ioRootPtr->mSupPtr, ioRootPtr->mSupPtr->mInfPtr) ;
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  private: static void rotateRight (OptionalSharedRef <SharedStringMapNode> & ioRootPtr) {
+    if (ioRootPtr->mInfPtr->mBalance > 0) {
+      ioRootPtr->mBalance -= ioRootPtr->mInfPtr->mBalance + 1 ;
+    }else{
+      ioRootPtr->mBalance -= 1 ;
+    }
+    if (ioRootPtr->mBalance >= 0) {
+      ioRootPtr->mInfPtr->mBalance -= 1 ;
+    }else{
+      ioRootPtr->mInfPtr->mBalance += ioRootPtr->mBalance - 1 ;
+    }
+    ioRootPtr.rotateOwnershipLeft (ioRootPtr->mInfPtr, ioRootPtr->mInfPtr->mSupPtr) ;
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  private: bool internalRecursiveInsert (OptionalSharedRef <SharedStringMapNode> & ioRootPtr,
+                                         const String & inKey,
+                                         OptionalSharedRef <SharedStringMapNode> & ioObjectToInsert) {
+    bool extension = false ;
+    if (ioRootPtr.isNil ()) {
+      ioRootPtr.swap (ioObjectToInsert) ;
+      ioRootPtr->mInfPtr.setToNil () ;
+      ioRootPtr->mSupPtr.setToNil () ;
+      ioRootPtr->mBalance = 0 ;
+      mCount += 1 ;
+      extension = true ;
+    }else{
+      const int32_t comparaison = ioRootPtr->mKey.compare (inKey) ;
+      if (comparaison > 0) {
+        extension = internalRecursiveInsert (ioRootPtr->mInfPtr, inKey, ioObjectToInsert) ;
+        if (extension) {
+          ioRootPtr->mBalance += 1 ;
+          if (ioRootPtr->mBalance == 0) {
+            extension = false ;
+          }else if (ioRootPtr->mBalance > 1) {
+            if (ioRootPtr->mInfPtr->mBalance < 0) {
+              rotateLeft (ioRootPtr->mInfPtr) ;
+            }
+            rotateRight (ioRootPtr) ;
+            extension = false ;
+          }
+        }
+      }else if (comparaison < 0) {
+        extension = internalRecursiveInsert (ioRootPtr->mSupPtr, inKey, ioObjectToInsert) ;
+        if (extension) {
+          ioRootPtr->mBalance -= 1 ;
+          if (ioRootPtr->mBalance == 0) {
+            extension = false ;
+          }else if (ioRootPtr->mBalance < -1) {
+            if (ioRootPtr->mSupPtr->mBalance > 0) {
+              rotateRight (ioRootPtr->mSupPtr) ;
+            }
+            rotateLeft (ioRootPtr) ;
+            extension = false ;
+          }
+        }
+      }else{
+        extension = false ; // Found : perform replacement
+      }
+    }
+    return extension ;
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  // Removing: return removed object, or nullptr
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  public: void removeObject (const String & inKey,
+                             OptionalSharedRef <SharedStringMapNode> & outRemovedNode) {
+    macroUniqueSharedObject (this) ;
+    bool ioBranchHasBeenRemoved ;
+    internalRemoveEntry (inKey, mRootNode, outRemovedNode, ioBranchHasBeenRemoved) ;
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  private: static inline void supBranchDecreased (OptionalSharedRef <SharedStringMapNode> & ioRoot,
+                                           bool & ioBranchHasBeenRemoved) {
+    ioRoot->mBalance += 1 ;
+    switch (ioRoot->mBalance) {
+    case 0:
+      break;
+    case 1:
+      ioBranchHasBeenRemoved = false;
+      break;
+    case 2:
+      switch (ioRoot->mInfPtr->mBalance) {
+      case -1:
+        rotateLeft (ioRoot->mInfPtr) ;
+        rotateRight (ioRoot) ;
+        break;
+      case 0:
+        rotateRight (ioRoot) ;
+        ioBranchHasBeenRemoved = false;
+        break;
+      case 1:
+        rotateRight (ioRoot) ;
+        break;
+      }
+      break;
+    }
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  private: static inline void infBranchDecreased (OptionalSharedRef <SharedStringMapNode> & ioRoot,
+                                           bool & ioBranchHasBeenRemoved) {
+    ioRoot->mBalance -= 1 ;
+    switch (ioRoot->mBalance) {
+    case 0:
+      break;
+    case -1:
+      ioBranchHasBeenRemoved = false ;
+      break;
+    case -2:
+      switch (ioRoot->mSupPtr->mBalance) {
+      case 1:
+        rotateRight (ioRoot->mSupPtr) ;
+        rotateLeft (ioRoot) ;
+        break;
+      case 0:
+        rotateLeft (ioRoot) ;
+        ioBranchHasBeenRemoved = false;
+        break;
+      case -1:
+        rotateLeft (ioRoot) ;
+        break;
+      }
+      break;
+    }
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  private: static void getPreviousElement (OptionalSharedRef <SharedStringMapNode> & ioRoot,
+                                           OptionalSharedRef <SharedStringMapNode> & ioElement,
+                                           bool & ioBranchHasBeenRemoved) {
+    if (ioRoot->mSupPtr.isNil ()) {
+      ioElement = ioRoot ;
+      ioRoot = ioRoot->mInfPtr ;
+      ioBranchHasBeenRemoved = true ;
+    }else{
+      getPreviousElement (ioRoot->mSupPtr, ioElement, ioBranchHasBeenRemoved) ;
+      if (ioBranchHasBeenRemoved) {
+        supBranchDecreased (ioRoot, ioBranchHasBeenRemoved) ;
+      }
+    }
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  private: void internalRemoveEntry (const String & inKeyToRemove,
+                                     OptionalSharedRef <SharedStringMapNode> & ioRoot,
+                                     OptionalSharedRef <SharedStringMapNode> & outRemovedNode,
+                                     bool & ioBranchHasBeenRemoved) {
+    if (ioRoot.isNotNil ()) {
+      const int32_t comparaison = ioRoot->mKey.compare (inKeyToRemove) ;
+      if (comparaison > 0) {
+        internalRemoveEntry (inKeyToRemove, ioRoot->mInfPtr, outRemovedNode, ioBranchHasBeenRemoved);
+        if (ioBranchHasBeenRemoved) {
+          infBranchDecreased (ioRoot, ioBranchHasBeenRemoved) ;
+        }
+      }else if (comparaison < 0) {
+        internalRemoveEntry (inKeyToRemove, ioRoot->mSupPtr, outRemovedNode, ioBranchHasBeenRemoved);
+        if (ioBranchHasBeenRemoved) {
+          supBranchDecreased (ioRoot, ioBranchHasBeenRemoved);
+        }
+      }else{ // Found
+        mCount -= 1 ;
+        outRemovedNode.setToNil () ;
+        if (ioRoot->mInfPtr.isNil ()) {
+          outRemovedNode.rotateOwnershipLeft (ioRoot, ioRoot->mSupPtr) ;
+          ioBranchHasBeenRemoved = true ;
+        }else if (ioRoot->mSupPtr.isNil ()) {
+          outRemovedNode.rotateOwnershipLeft (ioRoot, ioRoot->mInfPtr) ;
+          ioBranchHasBeenRemoved = true ;
+        }else{
+          outRemovedNode = ioRoot ;
+          OptionalSharedRef <SharedStringMapNode> p = ioRoot ;
+          getPreviousElement (p->mInfPtr, ioRoot, ioBranchHasBeenRemoved) ;
+          ioRoot->mSupPtr = p->mSupPtr;
+          p->mSupPtr.setToNil () ;
+          ioRoot->mInfPtr = p->mInfPtr;
+          p->mInfPtr.setToNil () ;
+
+          ioRoot->mBalance = p->mBalance;
+          if (ioBranchHasBeenRemoved) {
+            infBranchDecreased (ioRoot, ioBranchHasBeenRemoved) ;
+          }
+        }
+      }
+    }
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  public: bool contains (const String & inKey) const {
+    return recursiveSearch (mRootNode, inKey) ;
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  public: bool recursiveSearch (const OptionalSharedRef <SharedStringMapNode> & inNodePtr,
+                                const String & inKey) const {
+    bool result = false ;
+    if (inNodePtr.isNotNil ()) {
+      const int32_t comparaison = inNodePtr->mKey.compare (inKey) ;
+      if (comparaison > 0) {
+        result = recursiveSearch (inNodePtr->mInfPtr, inKey) ;
+      }else if (comparaison < 0) {
+        result = recursiveSearch (inNodePtr->mSupPtr, inKey) ;
+      }else{ // Found
+        result = true ;
+      }
+    }
+    return result ;
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+//MARK:  SharedStringMap
+//--------------------------------------------------------------------------------------------------
+
+SharedStringMap::SharedStringMap (void) :
+mSharedRoot () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void SharedStringMap::drop (void) {
+  mSharedRoot.setToNil () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+SharedStringMap::~SharedStringMap (void) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+SharedStringMap::SharedStringMap (const SharedStringMap & inSource) :
+mSharedRoot (inSource.mSharedRoot) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+SharedStringMap & SharedStringMap::operator = (const SharedStringMap & inSource) {
+  mSharedRoot =  inSource.mSharedRoot ;
+  return * this ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+SharedStringMap SharedStringMap::build (LOCATION_ARGS) {
+  SharedStringMap result ;
+  result.mSharedRoot = OptionalSharedRef <SharedStringMapRoot>::make (THERE) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// Insulate
+//--------------------------------------------------------------------------------------------------
+
+void SharedStringMap::insulate (LOCATION_ARGS) {
+  if (mSharedRoot.isNotNil () && !mSharedRoot->isUniquelyReferenced ()) {
+    auto p = OptionalSharedRef <SharedStringMapRoot>::make (THERE) ;
+    mSharedRoot->duplicateTo (p COMMA_THERE) ;
+    mSharedRoot = p ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GenericArray <String> SharedStringMap::sortedKeyArray (void) const {
+  if (mSharedRoot.isNotNil ()) {
+    return mSharedRoot->sortedKeyArray () ;
+  }else{
+    return GenericArray <String> () ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void SharedStringMap::insert (OptionalSharedRef <SharedStringMapNode> & ioObject
+                              COMMA_LOCATION_ARGS) {
+  if (mSharedRoot.isNotNil () && ioObject.isNotNil ()) {
+    insulate (THERE) ;
+    const String key = ioObject->mKey ;
+    mSharedRoot->insertObject (key, ioObject COMMA_THERE) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void SharedStringMap::removeAndReturnRemovedNode (const String & inKey,
+                                         OptionalSharedRef <SharedStringMapNode> & outRemovedNode
+                                         COMMA_LOCATION_ARGS) {
+  if (mSharedRoot.isNotNil ()) {
+    insulate (THERE) ;
+    mSharedRoot->removeObject (inKey, outRemovedNode) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+String SharedStringMap::rootNodeKey (void) const {
+  return mSharedRoot->rootNodeKey () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool SharedStringMap::contains (const String & inKey) const {
+  bool result = false ;
+  if (mSharedRoot.isNotNil ()) {
+    result = mSharedRoot->contains (inKey) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+int32_t SharedStringMap::count (void) const {
+  if (mSharedRoot.isNil ()) {
+    return 0 ;
+  }else{
+    return mSharedRoot->count () ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------

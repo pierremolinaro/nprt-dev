@@ -26,11 +26,11 @@ class DownEnumerator_M_5F_processor final {
 
   public: inline void gotoNextObject (void) { mIndex -= 1 ; }
 
-  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
+  public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
 
-  public: class GGS_u_33__32_ current_mIndex (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ current_mIndex (LOCATION_ARGS) const ;
 
-  public: class GGS_lu_33__32_ current_mStep (LOCATION_ARGS) const ;
+  public: class GGS_LocatedU_33__32_ current_mStep (LOCATION_ARGS) const ;
 
   public: class GGS_M_5F_processor_2D_element current (LOCATION_ARGS) const ;
 
@@ -54,9 +54,9 @@ class UpEnumerator_M_5F_processor final {
 
   public: inline void rewind (void) { mIndex = 0 ; }
 
-  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
-  public: class GGS_u_33__32_ current_mIndex (LOCATION_ARGS) const ;
-  public: class GGS_lu_33__32_ current_mStep (LOCATION_ARGS) const ;
+  public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ current_mIndex (LOCATION_ARGS) const ;
+  public: class GGS_LocatedU_33__32_ current_mStep (LOCATION_ARGS) const ;
   public: class GGS_M_5F_processor_2D_element current (LOCATION_ARGS) const ;
 
   private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_processor_2D_element>> mInfoArray ;
@@ -120,54 +120,54 @@ class GGS_M_5F_processor final {
   public: static GGS_M_5F_processor init (LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
-  public: GGS_string getter_description (LOCATION_ARGS) const ;
+  public: GGS_String getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
-  public: void setter_insertKey (class GGS_lstring constinArgument0,
-                                 class GGS_u_33__32_ constinArgument1,
-                                 class GGS_lu_33__32_ constinArgument2,
+  public: void setter_insertKey (class GGS_LocatedString constinArgument0,
+                                 class GGS_U_33__32_ constinArgument1,
+                                 class GGS_LocatedU_33__32_ constinArgument2,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMIndexForKey (class GGS_u_33__32_ constinArgument0,
-                                       class GGS_string constinArgument1,
+  public: void setter_setMIndexForKey (class GGS_U_33__32_ constinArgument0,
+                                       class GGS_String constinArgument1,
                                        Compiler * inCompiler
                                        COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMStepForKey (class GGS_lu_33__32_ constinArgument0,
-                                      class GGS_string constinArgument1,
+  public: void setter_setMStepForKey (class GGS_LocatedU_33__32_ constinArgument0,
+                                      class GGS_String constinArgument1,
                                       Compiler * inCompiler
                                       COMMA_LOCATION_ARGS) ;
 
 
 //--------------------------------- Instance Methods
-  public: void method_searchKey (class GGS_lstring constinArgument0,
-                                 class GGS_u_33__32_ & outArgument1,
-                                 class GGS_lu_33__32_ & outArgument2,
+  public: void method_searchKey (class GGS_LocatedString constinArgument0,
+                                 class GGS_U_33__32_ & outArgument1,
+                                 class GGS_LocatedU_33__32_ & outArgument2,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_bool getter_contains (const class GGS_string & constinOperand0
+  public: class GGS_Bool getter_contains (const class GGS_String & constinOperand0
                                           COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
-  public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
+  public: class GGS__5B_LocatedString_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
+  public: class GGS_Location getter_locationForKey (const class GGS_String & constinOperand0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_M_5F_processor_2D_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
+  public: class GGS_M_5F_processor_2D_element_3F_ readSubscript__3F_ (const class GGS_String & in0,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) const ;
 
@@ -186,18 +186,18 @@ class GGS_M_5F_processor final {
 
 class GGS_M_5F_processor_2D_element final {
 //--------------------------------- Properties
-  public: GGS_lstring mProperty_lkey ;
-  public: inline GGS_lstring readProperty_lkey (void) const {
+  public: GGS_LocatedString mProperty_lkey ;
+  public: inline GGS_LocatedString readProperty_lkey (void) const {
     return mProperty_lkey ;
   }
 
-  public: GGS_u_33__32_ mProperty_mIndex ;
-  public: inline GGS_u_33__32_ readProperty_mIndex (void) const {
+  public: GGS_U_33__32_ mProperty_mIndex ;
+  public: inline GGS_U_33__32_ readProperty_mIndex (void) const {
     return mProperty_mIndex ;
   }
 
-  public: GGS_lu_33__32_ mProperty_mStep ;
-  public: inline GGS_lu_33__32_ readProperty_mStep (void) const {
+  public: GGS_LocatedU_33__32_ mProperty_mStep ;
+  public: inline GGS_LocatedU_33__32_ readProperty_mStep (void) const {
     return mProperty_mStep ;
   }
 
@@ -209,15 +209,15 @@ class GGS_M_5F_processor_2D_element final {
   public: GGS_M_5F_processor_2D_element (void) ;
 
 //--------------------------------- Property setters
-  public: inline void setter_setLkey (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setLkey (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_lkey = inValue ;
   }
 
-  public: inline void setter_setMIndex (const GGS_u_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMIndex (const GGS_U_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mIndex = inValue ;
   }
 
-  public: inline void setter_setMStep (const GGS_lu_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMStep (const GGS_LocatedU_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mStep = inValue ;
   }
 
@@ -225,9 +225,9 @@ class GGS_M_5F_processor_2D_element final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_M_5F_processor_2D_element (const GGS_lstring & in_lkey,
-                                         const GGS_u_33__32_ & in_mIndex,
-                                         const GGS_lu_33__32_ & in_mStep) ;
+  public: GGS_M_5F_processor_2D_element (const GGS_LocatedString & in_lkey,
+                                         const GGS_U_33__32_ & in_mIndex,
+                                         const GGS_LocatedU_33__32_ & in_mStep) ;
 
 //--------------------------------- Copy constructor
   public: GGS_M_5F_processor_2D_element (const GGS_M_5F_processor_2D_element & inSource) ;
@@ -238,14 +238,14 @@ class GGS_M_5F_processor_2D_element final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_M_5F_processor_2D_element init_21__21__21_ (const class GGS_lstring & inOperand0,
-                                                                 const class GGS_u_33__32_ & inOperand1,
-                                                                 const class GGS_lu_33__32_ & inOperand2,
+  public: static GGS_M_5F_processor_2D_element init_21__21__21_ (const class GGS_LocatedString & inOperand0,
+                                                                 const class GGS_U_33__32_ & inOperand1,
+                                                                 const class GGS_LocatedU_33__32_ & inOperand2,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
-  public: GGS_string getter_description (LOCATION_ARGS) const ;
+  public: GGS_String getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -288,12 +288,12 @@ class GGS_M_5F_processor_2D_element_3F_ {
   }
 
 //--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
+  public: inline GGS_Bool readProperty_isNil (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
   }
 
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
+  public: inline GGS_Bool readProperty_isSome (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
   }
 
   
@@ -306,7 +306,7 @@ class GGS_M_5F_processor_2D_element_3F_ {
 
 //--------------------------------- Initializers
 //--------------------------------- 'description' getter
-  public: GGS_string getter_description (LOCATION_ARGS) const ;
+  public: GGS_String getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -341,13 +341,13 @@ class DownEnumerator_M_5F_network final {
 
   public: inline void gotoNextObject (void) { mIndex -= 1 ; }
 
-  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
+  public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
 
-  public: class GGS_u_33__32_ current_mIndex (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ current_mIndex (LOCATION_ARGS) const ;
 
-  public: class GGS_bool current_mCANnetwork (LOCATION_ARGS) const ;
+  public: class GGS_Bool current_mCANnetwork (LOCATION_ARGS) const ;
 
-  public: class GGS_lu_33__32_ current_mScalingFactor (LOCATION_ARGS) const ;
+  public: class GGS_LocatedU_33__32_ current_mScalingFactor (LOCATION_ARGS) const ;
 
   public: class GGS_M_5F_network_2D_element current (LOCATION_ARGS) const ;
 
@@ -371,10 +371,10 @@ class UpEnumerator_M_5F_network final {
 
   public: inline void rewind (void) { mIndex = 0 ; }
 
-  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
-  public: class GGS_u_33__32_ current_mIndex (LOCATION_ARGS) const ;
-  public: class GGS_bool current_mCANnetwork (LOCATION_ARGS) const ;
-  public: class GGS_lu_33__32_ current_mScalingFactor (LOCATION_ARGS) const ;
+  public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ current_mIndex (LOCATION_ARGS) const ;
+  public: class GGS_Bool current_mCANnetwork (LOCATION_ARGS) const ;
+  public: class GGS_LocatedU_33__32_ current_mScalingFactor (LOCATION_ARGS) const ;
   public: class GGS_M_5F_network_2D_element current (LOCATION_ARGS) const ;
 
   private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_network_2D_element>> mInfoArray ;
@@ -438,61 +438,61 @@ class GGS_M_5F_network final {
   public: static GGS_M_5F_network init (LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
-  public: GGS_string getter_description (LOCATION_ARGS) const ;
+  public: GGS_String getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
-  public: void setter_insertKey (class GGS_lstring constinArgument0,
-                                 class GGS_u_33__32_ constinArgument1,
-                                 class GGS_bool constinArgument2,
-                                 class GGS_lu_33__32_ constinArgument3,
+  public: void setter_insertKey (class GGS_LocatedString constinArgument0,
+                                 class GGS_U_33__32_ constinArgument1,
+                                 class GGS_Bool constinArgument2,
+                                 class GGS_LocatedU_33__32_ constinArgument3,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMCANnetworkForKey (class GGS_bool constinArgument0,
-                                            class GGS_string constinArgument1,
+  public: void setter_setMCANnetworkForKey (class GGS_Bool constinArgument0,
+                                            class GGS_String constinArgument1,
                                             Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMIndexForKey (class GGS_u_33__32_ constinArgument0,
-                                       class GGS_string constinArgument1,
+  public: void setter_setMIndexForKey (class GGS_U_33__32_ constinArgument0,
+                                       class GGS_String constinArgument1,
                                        Compiler * inCompiler
                                        COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMScalingFactorForKey (class GGS_lu_33__32_ constinArgument0,
-                                               class GGS_string constinArgument1,
+  public: void setter_setMScalingFactorForKey (class GGS_LocatedU_33__32_ constinArgument0,
+                                               class GGS_String constinArgument1,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) ;
 
 
 //--------------------------------- Instance Methods
-  public: void method_searchKey (class GGS_lstring constinArgument0,
-                                 class GGS_u_33__32_ & outArgument1,
-                                 class GGS_bool & outArgument2,
-                                 class GGS_lu_33__32_ & outArgument3,
+  public: void method_searchKey (class GGS_LocatedString constinArgument0,
+                                 class GGS_U_33__32_ & outArgument1,
+                                 class GGS_Bool & outArgument2,
+                                 class GGS_LocatedU_33__32_ & outArgument3,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_bool getter_contains (const class GGS_string & constinOperand0
+  public: class GGS_Bool getter_contains (const class GGS_String & constinOperand0
                                           COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
-  public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
+  public: class GGS__5B_LocatedString_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
+  public: class GGS_Location getter_locationForKey (const class GGS_String & constinOperand0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_M_5F_network_2D_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
+  public: class GGS_M_5F_network_2D_element_3F_ readSubscript__3F_ (const class GGS_String & in0,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) const ;
 
@@ -511,23 +511,23 @@ class GGS_M_5F_network final {
 
 class GGS_M_5F_network_2D_element final {
 //--------------------------------- Properties
-  public: GGS_lstring mProperty_lkey ;
-  public: inline GGS_lstring readProperty_lkey (void) const {
+  public: GGS_LocatedString mProperty_lkey ;
+  public: inline GGS_LocatedString readProperty_lkey (void) const {
     return mProperty_lkey ;
   }
 
-  public: GGS_u_33__32_ mProperty_mIndex ;
-  public: inline GGS_u_33__32_ readProperty_mIndex (void) const {
+  public: GGS_U_33__32_ mProperty_mIndex ;
+  public: inline GGS_U_33__32_ readProperty_mIndex (void) const {
     return mProperty_mIndex ;
   }
 
-  public: GGS_bool mProperty_mCANnetwork ;
-  public: inline GGS_bool readProperty_mCANnetwork (void) const {
+  public: GGS_Bool mProperty_mCANnetwork ;
+  public: inline GGS_Bool readProperty_mCANnetwork (void) const {
     return mProperty_mCANnetwork ;
   }
 
-  public: GGS_lu_33__32_ mProperty_mScalingFactor ;
-  public: inline GGS_lu_33__32_ readProperty_mScalingFactor (void) const {
+  public: GGS_LocatedU_33__32_ mProperty_mScalingFactor ;
+  public: inline GGS_LocatedU_33__32_ readProperty_mScalingFactor (void) const {
     return mProperty_mScalingFactor ;
   }
 
@@ -539,19 +539,19 @@ class GGS_M_5F_network_2D_element final {
   public: GGS_M_5F_network_2D_element (void) ;
 
 //--------------------------------- Property setters
-  public: inline void setter_setLkey (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setLkey (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_lkey = inValue ;
   }
 
-  public: inline void setter_setMIndex (const GGS_u_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMIndex (const GGS_U_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mIndex = inValue ;
   }
 
-  public: inline void setter_setMCANnetwork (const GGS_bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMCANnetwork (const GGS_Bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mCANnetwork = inValue ;
   }
 
-  public: inline void setter_setMScalingFactor (const GGS_lu_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMScalingFactor (const GGS_LocatedU_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mScalingFactor = inValue ;
   }
 
@@ -559,10 +559,10 @@ class GGS_M_5F_network_2D_element final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_M_5F_network_2D_element (const GGS_lstring & in_lkey,
-                                       const GGS_u_33__32_ & in_mIndex,
-                                       const GGS_bool & in_mCANnetwork,
-                                       const GGS_lu_33__32_ & in_mScalingFactor) ;
+  public: GGS_M_5F_network_2D_element (const GGS_LocatedString & in_lkey,
+                                       const GGS_U_33__32_ & in_mIndex,
+                                       const GGS_Bool & in_mCANnetwork,
+                                       const GGS_LocatedU_33__32_ & in_mScalingFactor) ;
 
 //--------------------------------- Copy constructor
   public: GGS_M_5F_network_2D_element (const GGS_M_5F_network_2D_element & inSource) ;
@@ -573,15 +573,15 @@ class GGS_M_5F_network_2D_element final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_M_5F_network_2D_element init_21__21__21__21_ (const class GGS_lstring & inOperand0,
-                                                                   const class GGS_u_33__32_ & inOperand1,
-                                                                   const class GGS_bool & inOperand2,
-                                                                   const class GGS_lu_33__32_ & inOperand3,
+  public: static GGS_M_5F_network_2D_element init_21__21__21__21_ (const class GGS_LocatedString & inOperand0,
+                                                                   const class GGS_U_33__32_ & inOperand1,
+                                                                   const class GGS_Bool & inOperand2,
+                                                                   const class GGS_LocatedU_33__32_ & inOperand3,
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
-  public: GGS_string getter_description (LOCATION_ARGS) const ;
+  public: GGS_String getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -624,12 +624,12 @@ class GGS_M_5F_network_2D_element_3F_ {
   }
 
 //--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
+  public: inline GGS_Bool readProperty_isNil (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
   }
 
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
+  public: inline GGS_Bool readProperty_isSome (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
   }
 
   
@@ -642,7 +642,7 @@ class GGS_M_5F_network_2D_element_3F_ {
 
 //--------------------------------- Initializers
 //--------------------------------- 'description' getter
-  public: GGS_string getter_description (LOCATION_ARGS) const ;
+  public: GGS_String getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -749,15 +749,15 @@ class GGS_C_5F_canMessageFromMessage : public GGS_AC_5F_canMessage {
   public: GGS_C_5F_canMessageFromMessage (const class cPtr_C_5F_canMessageFromMessage * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_u_33__32_ readProperty_mMessageIndex (void) const ;
-  public: void setProperty_mMessageIndex (const GGS_u_33__32_ & inValue) ;
+  public: class GGS_U_33__32_ readProperty_mMessageIndex (void) const ;
+  public: void setProperty_mMessageIndex (const GGS_U_33__32_ & inValue) ;
 
 
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_C_5F_canMessageFromMessage init_21_ (const class GGS_u_33__32_ & inOperand0,
+  public: static GGS_C_5F_canMessageFromMessage init_21_ (const class GGS_U_33__32_ & inOperand0,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
 
@@ -792,15 +792,15 @@ class GGS_C_5F_canMessageFromTask : public GGS_AC_5F_canMessage {
   public: GGS_C_5F_canMessageFromTask (const class cPtr_C_5F_canMessageFromTask * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_u_33__32_ readProperty_mTaskIndex (void) const ;
-  public: void setProperty_mTaskIndex (const GGS_u_33__32_ & inValue) ;
+  public: class GGS_U_33__32_ readProperty_mTaskIndex (void) const ;
+  public: void setProperty_mTaskIndex (const GGS_U_33__32_ & inValue) ;
 
 
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_C_5F_canMessageFromTask init_21_ (const class GGS_u_33__32_ & inOperand0,
+  public: static GGS_C_5F_canMessageFromTask init_21_ (const class GGS_U_33__32_ & inOperand0,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) ;
 
@@ -841,23 +841,23 @@ class DownEnumerator_M_5F_messages final {
 
   public: inline void gotoNextObject (void) { mIndex -= 1 ; }
 
-  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
+  public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
 
-  public: class GGS_u_33__32_ current_mIndex (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ current_mIndex (LOCATION_ARGS) const ;
 
-  public: class GGS_lu_33__32_ current_mClass (LOCATION_ARGS) const ;
+  public: class GGS_LocatedU_33__32_ current_mClass (LOCATION_ARGS) const ;
 
-  public: class GGS_u_33__32_ current_mNetworkIndex (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ current_mNetworkIndex (LOCATION_ARGS) const ;
 
-  public: class GGS_lu_33__32_ current_mBytesCount (LOCATION_ARGS) const ;
+  public: class GGS_LocatedU_33__32_ current_mBytesCount (LOCATION_ARGS) const ;
 
-  public: class GGS_lu_33__32_ current_mPriority (LOCATION_ARGS) const ;
+  public: class GGS_LocatedU_33__32_ current_mPriority (LOCATION_ARGS) const ;
 
-  public: class GGS_lu_33__32_ current_mOffset (LOCATION_ARGS) const ;
+  public: class GGS_LocatedU_33__32_ current_mOffset (LOCATION_ARGS) const ;
 
-  public: class GGS_lu_33__32_ current_mDeadline (LOCATION_ARGS) const ;
+  public: class GGS_LocatedU_33__32_ current_mDeadline (LOCATION_ARGS) const ;
 
-  public: class GGS_lu_33__32_ current_mPeriod (LOCATION_ARGS) const ;
+  public: class GGS_LocatedU_33__32_ current_mPeriod (LOCATION_ARGS) const ;
 
   public: class GGS_AC_5F_canMessage current_mMessageKind (LOCATION_ARGS) const ;
 
@@ -883,15 +883,15 @@ class UpEnumerator_M_5F_messages final {
 
   public: inline void rewind (void) { mIndex = 0 ; }
 
-  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
-  public: class GGS_u_33__32_ current_mIndex (LOCATION_ARGS) const ;
-  public: class GGS_lu_33__32_ current_mClass (LOCATION_ARGS) const ;
-  public: class GGS_u_33__32_ current_mNetworkIndex (LOCATION_ARGS) const ;
-  public: class GGS_lu_33__32_ current_mBytesCount (LOCATION_ARGS) const ;
-  public: class GGS_lu_33__32_ current_mPriority (LOCATION_ARGS) const ;
-  public: class GGS_lu_33__32_ current_mOffset (LOCATION_ARGS) const ;
-  public: class GGS_lu_33__32_ current_mDeadline (LOCATION_ARGS) const ;
-  public: class GGS_lu_33__32_ current_mPeriod (LOCATION_ARGS) const ;
+  public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ current_mIndex (LOCATION_ARGS) const ;
+  public: class GGS_LocatedU_33__32_ current_mClass (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ current_mNetworkIndex (LOCATION_ARGS) const ;
+  public: class GGS_LocatedU_33__32_ current_mBytesCount (LOCATION_ARGS) const ;
+  public: class GGS_LocatedU_33__32_ current_mPriority (LOCATION_ARGS) const ;
+  public: class GGS_LocatedU_33__32_ current_mOffset (LOCATION_ARGS) const ;
+  public: class GGS_LocatedU_33__32_ current_mDeadline (LOCATION_ARGS) const ;
+  public: class GGS_LocatedU_33__32_ current_mPeriod (LOCATION_ARGS) const ;
   public: class GGS_AC_5F_canMessage current_mMessageKind (LOCATION_ARGS) const ;
   public: class GGS_M_5F_messages_2D_element current (LOCATION_ARGS) const ;
 
@@ -956,79 +956,79 @@ class GGS_M_5F_messages final {
   public: static GGS_M_5F_messages init (LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
-  public: GGS_string getter_description (LOCATION_ARGS) const ;
+  public: GGS_String getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
-  public: void setter_insertKey (class GGS_lstring constinArgument0,
-                                 class GGS_u_33__32_ constinArgument1,
-                                 class GGS_lu_33__32_ constinArgument2,
-                                 class GGS_u_33__32_ constinArgument3,
-                                 class GGS_lu_33__32_ constinArgument4,
-                                 class GGS_lu_33__32_ constinArgument5,
-                                 class GGS_lu_33__32_ constinArgument6,
-                                 class GGS_lu_33__32_ constinArgument7,
-                                 class GGS_lu_33__32_ constinArgument8,
+  public: void setter_insertKey (class GGS_LocatedString constinArgument0,
+                                 class GGS_U_33__32_ constinArgument1,
+                                 class GGS_LocatedU_33__32_ constinArgument2,
+                                 class GGS_U_33__32_ constinArgument3,
+                                 class GGS_LocatedU_33__32_ constinArgument4,
+                                 class GGS_LocatedU_33__32_ constinArgument5,
+                                 class GGS_LocatedU_33__32_ constinArgument6,
+                                 class GGS_LocatedU_33__32_ constinArgument7,
+                                 class GGS_LocatedU_33__32_ constinArgument8,
                                  class GGS_AC_5F_canMessage constinArgument9,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMBytesCountForKey (class GGS_lu_33__32_ constinArgument0,
-                                            class GGS_string constinArgument1,
+  public: void setter_setMBytesCountForKey (class GGS_LocatedU_33__32_ constinArgument0,
+                                            class GGS_String constinArgument1,
                                             Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMClassForKey (class GGS_lu_33__32_ constinArgument0,
-                                       class GGS_string constinArgument1,
+  public: void setter_setMClassForKey (class GGS_LocatedU_33__32_ constinArgument0,
+                                       class GGS_String constinArgument1,
                                        Compiler * inCompiler
                                        COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMDeadlineForKey (class GGS_lu_33__32_ constinArgument0,
-                                          class GGS_string constinArgument1,
+  public: void setter_setMDeadlineForKey (class GGS_LocatedU_33__32_ constinArgument0,
+                                          class GGS_String constinArgument1,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMIndexForKey (class GGS_u_33__32_ constinArgument0,
-                                       class GGS_string constinArgument1,
+  public: void setter_setMIndexForKey (class GGS_U_33__32_ constinArgument0,
+                                       class GGS_String constinArgument1,
                                        Compiler * inCompiler
                                        COMMA_LOCATION_ARGS) ;
 
   public: void setter_setMMessageKindForKey (class GGS_AC_5F_canMessage constinArgument0,
-                                             class GGS_string constinArgument1,
+                                             class GGS_String constinArgument1,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMNetworkIndexForKey (class GGS_u_33__32_ constinArgument0,
-                                              class GGS_string constinArgument1,
+  public: void setter_setMNetworkIndexForKey (class GGS_U_33__32_ constinArgument0,
+                                              class GGS_String constinArgument1,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMOffsetForKey (class GGS_lu_33__32_ constinArgument0,
-                                        class GGS_string constinArgument1,
+  public: void setter_setMOffsetForKey (class GGS_LocatedU_33__32_ constinArgument0,
+                                        class GGS_String constinArgument1,
                                         Compiler * inCompiler
                                         COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMPeriodForKey (class GGS_lu_33__32_ constinArgument0,
-                                        class GGS_string constinArgument1,
+  public: void setter_setMPeriodForKey (class GGS_LocatedU_33__32_ constinArgument0,
+                                        class GGS_String constinArgument1,
                                         Compiler * inCompiler
                                         COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMPriorityForKey (class GGS_lu_33__32_ constinArgument0,
-                                          class GGS_string constinArgument1,
+  public: void setter_setMPriorityForKey (class GGS_LocatedU_33__32_ constinArgument0,
+                                          class GGS_String constinArgument1,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) ;
 
 
 //--------------------------------- Instance Methods
-  public: void method_searchKey (class GGS_lstring constinArgument0,
-                                 class GGS_u_33__32_ & outArgument1,
-                                 class GGS_lu_33__32_ & outArgument2,
-                                 class GGS_u_33__32_ & outArgument3,
-                                 class GGS_lu_33__32_ & outArgument4,
-                                 class GGS_lu_33__32_ & outArgument5,
-                                 class GGS_lu_33__32_ & outArgument6,
-                                 class GGS_lu_33__32_ & outArgument7,
-                                 class GGS_lu_33__32_ & outArgument8,
+  public: void method_searchKey (class GGS_LocatedString constinArgument0,
+                                 class GGS_U_33__32_ & outArgument1,
+                                 class GGS_LocatedU_33__32_ & outArgument2,
+                                 class GGS_U_33__32_ & outArgument3,
+                                 class GGS_LocatedU_33__32_ & outArgument4,
+                                 class GGS_LocatedU_33__32_ & outArgument5,
+                                 class GGS_LocatedU_33__32_ & outArgument6,
+                                 class GGS_LocatedU_33__32_ & outArgument7,
+                                 class GGS_LocatedU_33__32_ & outArgument8,
                                  class GGS_AC_5F_canMessage & outArgument9,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) const ;
@@ -1036,23 +1036,23 @@ class GGS_M_5F_messages final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_bool getter_contains (const class GGS_string & constinOperand0
+  public: class GGS_Bool getter_contains (const class GGS_String & constinOperand0
                                           COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
-  public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
+  public: class GGS__5B_LocatedString_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
+  public: class GGS_Location getter_locationForKey (const class GGS_String & constinOperand0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_M_5F_messages_2D_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
+  public: class GGS_M_5F_messages_2D_element_3F_ readSubscript__3F_ (const class GGS_String & in0,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) const ;
 
@@ -1071,48 +1071,48 @@ class GGS_M_5F_messages final {
 
 class GGS_M_5F_messages_2D_element final {
 //--------------------------------- Properties
-  public: GGS_lstring mProperty_lkey ;
-  public: inline GGS_lstring readProperty_lkey (void) const {
+  public: GGS_LocatedString mProperty_lkey ;
+  public: inline GGS_LocatedString readProperty_lkey (void) const {
     return mProperty_lkey ;
   }
 
-  public: GGS_u_33__32_ mProperty_mIndex ;
-  public: inline GGS_u_33__32_ readProperty_mIndex (void) const {
+  public: GGS_U_33__32_ mProperty_mIndex ;
+  public: inline GGS_U_33__32_ readProperty_mIndex (void) const {
     return mProperty_mIndex ;
   }
 
-  public: GGS_lu_33__32_ mProperty_mClass ;
-  public: inline GGS_lu_33__32_ readProperty_mClass (void) const {
+  public: GGS_LocatedU_33__32_ mProperty_mClass ;
+  public: inline GGS_LocatedU_33__32_ readProperty_mClass (void) const {
     return mProperty_mClass ;
   }
 
-  public: GGS_u_33__32_ mProperty_mNetworkIndex ;
-  public: inline GGS_u_33__32_ readProperty_mNetworkIndex (void) const {
+  public: GGS_U_33__32_ mProperty_mNetworkIndex ;
+  public: inline GGS_U_33__32_ readProperty_mNetworkIndex (void) const {
     return mProperty_mNetworkIndex ;
   }
 
-  public: GGS_lu_33__32_ mProperty_mBytesCount ;
-  public: inline GGS_lu_33__32_ readProperty_mBytesCount (void) const {
+  public: GGS_LocatedU_33__32_ mProperty_mBytesCount ;
+  public: inline GGS_LocatedU_33__32_ readProperty_mBytesCount (void) const {
     return mProperty_mBytesCount ;
   }
 
-  public: GGS_lu_33__32_ mProperty_mPriority ;
-  public: inline GGS_lu_33__32_ readProperty_mPriority (void) const {
+  public: GGS_LocatedU_33__32_ mProperty_mPriority ;
+  public: inline GGS_LocatedU_33__32_ readProperty_mPriority (void) const {
     return mProperty_mPriority ;
   }
 
-  public: GGS_lu_33__32_ mProperty_mOffset ;
-  public: inline GGS_lu_33__32_ readProperty_mOffset (void) const {
+  public: GGS_LocatedU_33__32_ mProperty_mOffset ;
+  public: inline GGS_LocatedU_33__32_ readProperty_mOffset (void) const {
     return mProperty_mOffset ;
   }
 
-  public: GGS_lu_33__32_ mProperty_mDeadline ;
-  public: inline GGS_lu_33__32_ readProperty_mDeadline (void) const {
+  public: GGS_LocatedU_33__32_ mProperty_mDeadline ;
+  public: inline GGS_LocatedU_33__32_ readProperty_mDeadline (void) const {
     return mProperty_mDeadline ;
   }
 
-  public: GGS_lu_33__32_ mProperty_mPeriod ;
-  public: inline GGS_lu_33__32_ readProperty_mPeriod (void) const {
+  public: GGS_LocatedU_33__32_ mProperty_mPeriod ;
+  public: inline GGS_LocatedU_33__32_ readProperty_mPeriod (void) const {
     return mProperty_mPeriod ;
   }
 
@@ -1129,39 +1129,39 @@ class GGS_M_5F_messages_2D_element final {
   public: GGS_M_5F_messages_2D_element (void) ;
 
 //--------------------------------- Property setters
-  public: inline void setter_setLkey (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setLkey (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_lkey = inValue ;
   }
 
-  public: inline void setter_setMIndex (const GGS_u_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMIndex (const GGS_U_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mIndex = inValue ;
   }
 
-  public: inline void setter_setMClass (const GGS_lu_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMClass (const GGS_LocatedU_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mClass = inValue ;
   }
 
-  public: inline void setter_setMNetworkIndex (const GGS_u_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMNetworkIndex (const GGS_U_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mNetworkIndex = inValue ;
   }
 
-  public: inline void setter_setMBytesCount (const GGS_lu_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMBytesCount (const GGS_LocatedU_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mBytesCount = inValue ;
   }
 
-  public: inline void setter_setMPriority (const GGS_lu_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMPriority (const GGS_LocatedU_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mPriority = inValue ;
   }
 
-  public: inline void setter_setMOffset (const GGS_lu_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMOffset (const GGS_LocatedU_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mOffset = inValue ;
   }
 
-  public: inline void setter_setMDeadline (const GGS_lu_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMDeadline (const GGS_LocatedU_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mDeadline = inValue ;
   }
 
-  public: inline void setter_setMPeriod (const GGS_lu_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMPeriod (const GGS_LocatedU_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mPeriod = inValue ;
   }
 
@@ -1173,15 +1173,15 @@ class GGS_M_5F_messages_2D_element final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_M_5F_messages_2D_element (const GGS_lstring & in_lkey,
-                                        const GGS_u_33__32_ & in_mIndex,
-                                        const GGS_lu_33__32_ & in_mClass,
-                                        const GGS_u_33__32_ & in_mNetworkIndex,
-                                        const GGS_lu_33__32_ & in_mBytesCount,
-                                        const GGS_lu_33__32_ & in_mPriority,
-                                        const GGS_lu_33__32_ & in_mOffset,
-                                        const GGS_lu_33__32_ & in_mDeadline,
-                                        const GGS_lu_33__32_ & in_mPeriod,
+  public: GGS_M_5F_messages_2D_element (const GGS_LocatedString & in_lkey,
+                                        const GGS_U_33__32_ & in_mIndex,
+                                        const GGS_LocatedU_33__32_ & in_mClass,
+                                        const GGS_U_33__32_ & in_mNetworkIndex,
+                                        const GGS_LocatedU_33__32_ & in_mBytesCount,
+                                        const GGS_LocatedU_33__32_ & in_mPriority,
+                                        const GGS_LocatedU_33__32_ & in_mOffset,
+                                        const GGS_LocatedU_33__32_ & in_mDeadline,
+                                        const GGS_LocatedU_33__32_ & in_mPeriod,
                                         const GGS_AC_5F_canMessage & in_mMessageKind) ;
 
 //--------------------------------- Copy constructor
@@ -1193,21 +1193,21 @@ class GGS_M_5F_messages_2D_element final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_M_5F_messages_2D_element init_21__21__21__21__21__21__21__21__21__21_ (const class GGS_lstring & inOperand0,
-                                                                                            const class GGS_u_33__32_ & inOperand1,
-                                                                                            const class GGS_lu_33__32_ & inOperand2,
-                                                                                            const class GGS_u_33__32_ & inOperand3,
-                                                                                            const class GGS_lu_33__32_ & inOperand4,
-                                                                                            const class GGS_lu_33__32_ & inOperand5,
-                                                                                            const class GGS_lu_33__32_ & inOperand6,
-                                                                                            const class GGS_lu_33__32_ & inOperand7,
-                                                                                            const class GGS_lu_33__32_ & inOperand8,
+  public: static GGS_M_5F_messages_2D_element init_21__21__21__21__21__21__21__21__21__21_ (const class GGS_LocatedString & inOperand0,
+                                                                                            const class GGS_U_33__32_ & inOperand1,
+                                                                                            const class GGS_LocatedU_33__32_ & inOperand2,
+                                                                                            const class GGS_U_33__32_ & inOperand3,
+                                                                                            const class GGS_LocatedU_33__32_ & inOperand4,
+                                                                                            const class GGS_LocatedU_33__32_ & inOperand5,
+                                                                                            const class GGS_LocatedU_33__32_ & inOperand6,
+                                                                                            const class GGS_LocatedU_33__32_ & inOperand7,
+                                                                                            const class GGS_LocatedU_33__32_ & inOperand8,
                                                                                             const class GGS_AC_5F_canMessage & inOperand9,
                                                                                             Compiler * inCompiler
                                                                                             COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
-  public: GGS_string getter_description (LOCATION_ARGS) const ;
+  public: GGS_String getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -1250,12 +1250,12 @@ class GGS_M_5F_messages_2D_element_3F_ {
   }
 
 //--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
+  public: inline GGS_Bool readProperty_isNil (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
   }
 
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
+  public: inline GGS_Bool readProperty_isSome (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
   }
 
   
@@ -1268,7 +1268,7 @@ class GGS_M_5F_messages_2D_element_3F_ {
 
 //--------------------------------- Initializers
 //--------------------------------- 'description' getter
-  public: GGS_string getter_description (LOCATION_ARGS) const ;
+  public: GGS_String getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -1375,19 +1375,19 @@ class GGS_C_5F_taskDependsFromTask : public GGS_AC_5F_task {
   public: GGS_C_5F_taskDependsFromTask (const class cPtr_C_5F_taskDependsFromTask * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_u_33__32_ readProperty_mTask (void) const ;
-  public: void setProperty_mTask (const GGS_u_33__32_ & inValue) ;
+  public: class GGS_U_33__32_ readProperty_mTask (void) const ;
+  public: void setProperty_mTask (const GGS_U_33__32_ & inValue) ;
 
-  public: class GGS_lu_33__32_ readProperty_mEvery (void) const ;
-  public: void setProperty_mEvery (const GGS_lu_33__32_ & inValue) ;
+  public: class GGS_LocatedU_33__32_ readProperty_mEvery (void) const ;
+  public: void setProperty_mEvery (const GGS_LocatedU_33__32_ & inValue) ;
 
 
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_C_5F_taskDependsFromTask init_21__21_ (const class GGS_u_33__32_ & inOperand0,
-                                                            const class GGS_lu_33__32_ & inOperand1,
+  public: static GGS_C_5F_taskDependsFromTask init_21__21_ (const class GGS_U_33__32_ & inOperand0,
+                                                            const class GGS_LocatedU_33__32_ & inOperand1,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) ;
 
@@ -1422,19 +1422,19 @@ class GGS_C_5F_taskDependsFromMessage : public GGS_AC_5F_task {
   public: GGS_C_5F_taskDependsFromMessage (const class cPtr_C_5F_taskDependsFromMessage * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_u_33__32_ readProperty_mMessage (void) const ;
-  public: void setProperty_mMessage (const GGS_u_33__32_ & inValue) ;
+  public: class GGS_U_33__32_ readProperty_mMessage (void) const ;
+  public: void setProperty_mMessage (const GGS_U_33__32_ & inValue) ;
 
-  public: class GGS_lu_33__32_ readProperty_mEvery (void) const ;
-  public: void setProperty_mEvery (const GGS_lu_33__32_ & inValue) ;
+  public: class GGS_LocatedU_33__32_ readProperty_mEvery (void) const ;
+  public: void setProperty_mEvery (const GGS_LocatedU_33__32_ & inValue) ;
 
 
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_C_5F_taskDependsFromMessage init_21__21_ (const class GGS_u_33__32_ & inOperand0,
-                                                               const class GGS_lu_33__32_ & inOperand1,
+  public: static GGS_C_5F_taskDependsFromMessage init_21__21_ (const class GGS_U_33__32_ & inOperand0,
+                                                               const class GGS_LocatedU_33__32_ & inOperand1,
                                                                Compiler * inCompiler
                                                                COMMA_LOCATION_ARGS) ;
 
@@ -1475,23 +1475,23 @@ class DownEnumerator_M_5F_tasks final {
 
   public: inline void gotoNextObject (void) { mIndex -= 1 ; }
 
-  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
+  public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
 
-  public: class GGS_u_33__32_ current_mIndex (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ current_mIndex (LOCATION_ARGS) const ;
 
-  public: class GGS_lu_33__32_ current_mPriority (LOCATION_ARGS) const ;
+  public: class GGS_LocatedU_33__32_ current_mPriority (LOCATION_ARGS) const ;
 
-  public: class GGS_lu_33__32_ current_mOffset (LOCATION_ARGS) const ;
+  public: class GGS_LocatedU_33__32_ current_mOffset (LOCATION_ARGS) const ;
 
-  public: class GGS_lu_33__32_ current_mDeadline (LOCATION_ARGS) const ;
+  public: class GGS_LocatedU_33__32_ current_mDeadline (LOCATION_ARGS) const ;
 
-  public: class GGS_lu_33__32_ current_mDurationMin (LOCATION_ARGS) const ;
+  public: class GGS_LocatedU_33__32_ current_mDurationMin (LOCATION_ARGS) const ;
 
-  public: class GGS_lu_33__32_ current_mDurationMax (LOCATION_ARGS) const ;
+  public: class GGS_LocatedU_33__32_ current_mDurationMax (LOCATION_ARGS) const ;
 
-  public: class GGS_u_33__32_ current_mProcessor (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ current_mProcessor (LOCATION_ARGS) const ;
 
-  public: class GGS_lu_33__32_ current_mPeriod (LOCATION_ARGS) const ;
+  public: class GGS_LocatedU_33__32_ current_mPeriod (LOCATION_ARGS) const ;
 
   public: class GGS_AC_5F_task current_mTaskKind (LOCATION_ARGS) const ;
 
@@ -1517,15 +1517,15 @@ class UpEnumerator_M_5F_tasks final {
 
   public: inline void rewind (void) { mIndex = 0 ; }
 
-  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
-  public: class GGS_u_33__32_ current_mIndex (LOCATION_ARGS) const ;
-  public: class GGS_lu_33__32_ current_mPriority (LOCATION_ARGS) const ;
-  public: class GGS_lu_33__32_ current_mOffset (LOCATION_ARGS) const ;
-  public: class GGS_lu_33__32_ current_mDeadline (LOCATION_ARGS) const ;
-  public: class GGS_lu_33__32_ current_mDurationMin (LOCATION_ARGS) const ;
-  public: class GGS_lu_33__32_ current_mDurationMax (LOCATION_ARGS) const ;
-  public: class GGS_u_33__32_ current_mProcessor (LOCATION_ARGS) const ;
-  public: class GGS_lu_33__32_ current_mPeriod (LOCATION_ARGS) const ;
+  public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ current_mIndex (LOCATION_ARGS) const ;
+  public: class GGS_LocatedU_33__32_ current_mPriority (LOCATION_ARGS) const ;
+  public: class GGS_LocatedU_33__32_ current_mOffset (LOCATION_ARGS) const ;
+  public: class GGS_LocatedU_33__32_ current_mDeadline (LOCATION_ARGS) const ;
+  public: class GGS_LocatedU_33__32_ current_mDurationMin (LOCATION_ARGS) const ;
+  public: class GGS_LocatedU_33__32_ current_mDurationMax (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ current_mProcessor (LOCATION_ARGS) const ;
+  public: class GGS_LocatedU_33__32_ current_mPeriod (LOCATION_ARGS) const ;
   public: class GGS_AC_5F_task current_mTaskKind (LOCATION_ARGS) const ;
   public: class GGS_M_5F_tasks_2D_element current (LOCATION_ARGS) const ;
 
@@ -1590,79 +1590,79 @@ class GGS_M_5F_tasks final {
   public: static GGS_M_5F_tasks init (LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
-  public: GGS_string getter_description (LOCATION_ARGS) const ;
+  public: GGS_String getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
-  public: void setter_insertKey (class GGS_lstring constinArgument0,
-                                 class GGS_u_33__32_ constinArgument1,
-                                 class GGS_lu_33__32_ constinArgument2,
-                                 class GGS_lu_33__32_ constinArgument3,
-                                 class GGS_lu_33__32_ constinArgument4,
-                                 class GGS_lu_33__32_ constinArgument5,
-                                 class GGS_lu_33__32_ constinArgument6,
-                                 class GGS_u_33__32_ constinArgument7,
-                                 class GGS_lu_33__32_ constinArgument8,
+  public: void setter_insertKey (class GGS_LocatedString constinArgument0,
+                                 class GGS_U_33__32_ constinArgument1,
+                                 class GGS_LocatedU_33__32_ constinArgument2,
+                                 class GGS_LocatedU_33__32_ constinArgument3,
+                                 class GGS_LocatedU_33__32_ constinArgument4,
+                                 class GGS_LocatedU_33__32_ constinArgument5,
+                                 class GGS_LocatedU_33__32_ constinArgument6,
+                                 class GGS_U_33__32_ constinArgument7,
+                                 class GGS_LocatedU_33__32_ constinArgument8,
                                  class GGS_AC_5F_task constinArgument9,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMDeadlineForKey (class GGS_lu_33__32_ constinArgument0,
-                                          class GGS_string constinArgument1,
+  public: void setter_setMDeadlineForKey (class GGS_LocatedU_33__32_ constinArgument0,
+                                          class GGS_String constinArgument1,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMDurationMaxForKey (class GGS_lu_33__32_ constinArgument0,
-                                             class GGS_string constinArgument1,
+  public: void setter_setMDurationMaxForKey (class GGS_LocatedU_33__32_ constinArgument0,
+                                             class GGS_String constinArgument1,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMDurationMinForKey (class GGS_lu_33__32_ constinArgument0,
-                                             class GGS_string constinArgument1,
+  public: void setter_setMDurationMinForKey (class GGS_LocatedU_33__32_ constinArgument0,
+                                             class GGS_String constinArgument1,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMIndexForKey (class GGS_u_33__32_ constinArgument0,
-                                       class GGS_string constinArgument1,
+  public: void setter_setMIndexForKey (class GGS_U_33__32_ constinArgument0,
+                                       class GGS_String constinArgument1,
                                        Compiler * inCompiler
                                        COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMOffsetForKey (class GGS_lu_33__32_ constinArgument0,
-                                        class GGS_string constinArgument1,
+  public: void setter_setMOffsetForKey (class GGS_LocatedU_33__32_ constinArgument0,
+                                        class GGS_String constinArgument1,
                                         Compiler * inCompiler
                                         COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMPeriodForKey (class GGS_lu_33__32_ constinArgument0,
-                                        class GGS_string constinArgument1,
+  public: void setter_setMPeriodForKey (class GGS_LocatedU_33__32_ constinArgument0,
+                                        class GGS_String constinArgument1,
                                         Compiler * inCompiler
                                         COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMPriorityForKey (class GGS_lu_33__32_ constinArgument0,
-                                          class GGS_string constinArgument1,
+  public: void setter_setMPriorityForKey (class GGS_LocatedU_33__32_ constinArgument0,
+                                          class GGS_String constinArgument1,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMProcessorForKey (class GGS_u_33__32_ constinArgument0,
-                                           class GGS_string constinArgument1,
+  public: void setter_setMProcessorForKey (class GGS_U_33__32_ constinArgument0,
+                                           class GGS_String constinArgument1,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) ;
 
   public: void setter_setMTaskKindForKey (class GGS_AC_5F_task constinArgument0,
-                                          class GGS_string constinArgument1,
+                                          class GGS_String constinArgument1,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) ;
 
 
 //--------------------------------- Instance Methods
-  public: void method_searchKey (class GGS_lstring constinArgument0,
-                                 class GGS_u_33__32_ & outArgument1,
-                                 class GGS_lu_33__32_ & outArgument2,
-                                 class GGS_lu_33__32_ & outArgument3,
-                                 class GGS_lu_33__32_ & outArgument4,
-                                 class GGS_lu_33__32_ & outArgument5,
-                                 class GGS_lu_33__32_ & outArgument6,
-                                 class GGS_u_33__32_ & outArgument7,
-                                 class GGS_lu_33__32_ & outArgument8,
+  public: void method_searchKey (class GGS_LocatedString constinArgument0,
+                                 class GGS_U_33__32_ & outArgument1,
+                                 class GGS_LocatedU_33__32_ & outArgument2,
+                                 class GGS_LocatedU_33__32_ & outArgument3,
+                                 class GGS_LocatedU_33__32_ & outArgument4,
+                                 class GGS_LocatedU_33__32_ & outArgument5,
+                                 class GGS_LocatedU_33__32_ & outArgument6,
+                                 class GGS_U_33__32_ & outArgument7,
+                                 class GGS_LocatedU_33__32_ & outArgument8,
                                  class GGS_AC_5F_task & outArgument9,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) const ;
@@ -1670,23 +1670,23 @@ class GGS_M_5F_tasks final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_bool getter_contains (const class GGS_string & constinOperand0
+  public: class GGS_Bool getter_contains (const class GGS_String & constinOperand0
                                           COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
-  public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
+  public: class GGS__5B_LocatedString_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
+  public: class GGS_Location getter_locationForKey (const class GGS_String & constinOperand0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_M_5F_tasks_2D_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
+  public: class GGS_M_5F_tasks_2D_element_3F_ readSubscript__3F_ (const class GGS_String & in0,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) const ;
 
@@ -1705,48 +1705,48 @@ class GGS_M_5F_tasks final {
 
 class GGS_M_5F_tasks_2D_element final {
 //--------------------------------- Properties
-  public: GGS_lstring mProperty_lkey ;
-  public: inline GGS_lstring readProperty_lkey (void) const {
+  public: GGS_LocatedString mProperty_lkey ;
+  public: inline GGS_LocatedString readProperty_lkey (void) const {
     return mProperty_lkey ;
   }
 
-  public: GGS_u_33__32_ mProperty_mIndex ;
-  public: inline GGS_u_33__32_ readProperty_mIndex (void) const {
+  public: GGS_U_33__32_ mProperty_mIndex ;
+  public: inline GGS_U_33__32_ readProperty_mIndex (void) const {
     return mProperty_mIndex ;
   }
 
-  public: GGS_lu_33__32_ mProperty_mPriority ;
-  public: inline GGS_lu_33__32_ readProperty_mPriority (void) const {
+  public: GGS_LocatedU_33__32_ mProperty_mPriority ;
+  public: inline GGS_LocatedU_33__32_ readProperty_mPriority (void) const {
     return mProperty_mPriority ;
   }
 
-  public: GGS_lu_33__32_ mProperty_mOffset ;
-  public: inline GGS_lu_33__32_ readProperty_mOffset (void) const {
+  public: GGS_LocatedU_33__32_ mProperty_mOffset ;
+  public: inline GGS_LocatedU_33__32_ readProperty_mOffset (void) const {
     return mProperty_mOffset ;
   }
 
-  public: GGS_lu_33__32_ mProperty_mDeadline ;
-  public: inline GGS_lu_33__32_ readProperty_mDeadline (void) const {
+  public: GGS_LocatedU_33__32_ mProperty_mDeadline ;
+  public: inline GGS_LocatedU_33__32_ readProperty_mDeadline (void) const {
     return mProperty_mDeadline ;
   }
 
-  public: GGS_lu_33__32_ mProperty_mDurationMin ;
-  public: inline GGS_lu_33__32_ readProperty_mDurationMin (void) const {
+  public: GGS_LocatedU_33__32_ mProperty_mDurationMin ;
+  public: inline GGS_LocatedU_33__32_ readProperty_mDurationMin (void) const {
     return mProperty_mDurationMin ;
   }
 
-  public: GGS_lu_33__32_ mProperty_mDurationMax ;
-  public: inline GGS_lu_33__32_ readProperty_mDurationMax (void) const {
+  public: GGS_LocatedU_33__32_ mProperty_mDurationMax ;
+  public: inline GGS_LocatedU_33__32_ readProperty_mDurationMax (void) const {
     return mProperty_mDurationMax ;
   }
 
-  public: GGS_u_33__32_ mProperty_mProcessor ;
-  public: inline GGS_u_33__32_ readProperty_mProcessor (void) const {
+  public: GGS_U_33__32_ mProperty_mProcessor ;
+  public: inline GGS_U_33__32_ readProperty_mProcessor (void) const {
     return mProperty_mProcessor ;
   }
 
-  public: GGS_lu_33__32_ mProperty_mPeriod ;
-  public: inline GGS_lu_33__32_ readProperty_mPeriod (void) const {
+  public: GGS_LocatedU_33__32_ mProperty_mPeriod ;
+  public: inline GGS_LocatedU_33__32_ readProperty_mPeriod (void) const {
     return mProperty_mPeriod ;
   }
 
@@ -1763,39 +1763,39 @@ class GGS_M_5F_tasks_2D_element final {
   public: GGS_M_5F_tasks_2D_element (void) ;
 
 //--------------------------------- Property setters
-  public: inline void setter_setLkey (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setLkey (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_lkey = inValue ;
   }
 
-  public: inline void setter_setMIndex (const GGS_u_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMIndex (const GGS_U_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mIndex = inValue ;
   }
 
-  public: inline void setter_setMPriority (const GGS_lu_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMPriority (const GGS_LocatedU_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mPriority = inValue ;
   }
 
-  public: inline void setter_setMOffset (const GGS_lu_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMOffset (const GGS_LocatedU_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mOffset = inValue ;
   }
 
-  public: inline void setter_setMDeadline (const GGS_lu_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMDeadline (const GGS_LocatedU_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mDeadline = inValue ;
   }
 
-  public: inline void setter_setMDurationMin (const GGS_lu_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMDurationMin (const GGS_LocatedU_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mDurationMin = inValue ;
   }
 
-  public: inline void setter_setMDurationMax (const GGS_lu_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMDurationMax (const GGS_LocatedU_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mDurationMax = inValue ;
   }
 
-  public: inline void setter_setMProcessor (const GGS_u_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMProcessor (const GGS_U_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mProcessor = inValue ;
   }
 
-  public: inline void setter_setMPeriod (const GGS_lu_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMPeriod (const GGS_LocatedU_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mPeriod = inValue ;
   }
 
@@ -1807,15 +1807,15 @@ class GGS_M_5F_tasks_2D_element final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_M_5F_tasks_2D_element (const GGS_lstring & in_lkey,
-                                     const GGS_u_33__32_ & in_mIndex,
-                                     const GGS_lu_33__32_ & in_mPriority,
-                                     const GGS_lu_33__32_ & in_mOffset,
-                                     const GGS_lu_33__32_ & in_mDeadline,
-                                     const GGS_lu_33__32_ & in_mDurationMin,
-                                     const GGS_lu_33__32_ & in_mDurationMax,
-                                     const GGS_u_33__32_ & in_mProcessor,
-                                     const GGS_lu_33__32_ & in_mPeriod,
+  public: GGS_M_5F_tasks_2D_element (const GGS_LocatedString & in_lkey,
+                                     const GGS_U_33__32_ & in_mIndex,
+                                     const GGS_LocatedU_33__32_ & in_mPriority,
+                                     const GGS_LocatedU_33__32_ & in_mOffset,
+                                     const GGS_LocatedU_33__32_ & in_mDeadline,
+                                     const GGS_LocatedU_33__32_ & in_mDurationMin,
+                                     const GGS_LocatedU_33__32_ & in_mDurationMax,
+                                     const GGS_U_33__32_ & in_mProcessor,
+                                     const GGS_LocatedU_33__32_ & in_mPeriod,
                                      const GGS_AC_5F_task & in_mTaskKind) ;
 
 //--------------------------------- Copy constructor
@@ -1827,21 +1827,21 @@ class GGS_M_5F_tasks_2D_element final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_M_5F_tasks_2D_element init_21__21__21__21__21__21__21__21__21__21_ (const class GGS_lstring & inOperand0,
-                                                                                         const class GGS_u_33__32_ & inOperand1,
-                                                                                         const class GGS_lu_33__32_ & inOperand2,
-                                                                                         const class GGS_lu_33__32_ & inOperand3,
-                                                                                         const class GGS_lu_33__32_ & inOperand4,
-                                                                                         const class GGS_lu_33__32_ & inOperand5,
-                                                                                         const class GGS_lu_33__32_ & inOperand6,
-                                                                                         const class GGS_u_33__32_ & inOperand7,
-                                                                                         const class GGS_lu_33__32_ & inOperand8,
+  public: static GGS_M_5F_tasks_2D_element init_21__21__21__21__21__21__21__21__21__21_ (const class GGS_LocatedString & inOperand0,
+                                                                                         const class GGS_U_33__32_ & inOperand1,
+                                                                                         const class GGS_LocatedU_33__32_ & inOperand2,
+                                                                                         const class GGS_LocatedU_33__32_ & inOperand3,
+                                                                                         const class GGS_LocatedU_33__32_ & inOperand4,
+                                                                                         const class GGS_LocatedU_33__32_ & inOperand5,
+                                                                                         const class GGS_LocatedU_33__32_ & inOperand6,
+                                                                                         const class GGS_U_33__32_ & inOperand7,
+                                                                                         const class GGS_LocatedU_33__32_ & inOperand8,
                                                                                          const class GGS_AC_5F_task & inOperand9,
                                                                                          Compiler * inCompiler
                                                                                          COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
-  public: GGS_string getter_description (LOCATION_ARGS) const ;
+  public: GGS_String getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -1884,12 +1884,12 @@ class GGS_M_5F_tasks_2D_element_3F_ {
   }
 
 //--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
+  public: inline GGS_Bool readProperty_isNil (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
   }
 
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
+  public: inline GGS_Bool readProperty_isSome (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
   }
 
   
@@ -1902,7 +1902,7 @@ class GGS_M_5F_tasks_2D_element_3F_ {
 
 //--------------------------------- Initializers
 //--------------------------------- 'description' getter
-  public: GGS_string getter_description (LOCATION_ARGS) const ;
+  public: GGS_String getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -1949,7 +1949,7 @@ class Lexique_oa_5F_scanner : public Lexique {
                                  COMMA_LOCATION_ARGS) ;
 
 //--- Instrospection
-  public: static GGS__5B_string_5D_ symbols (LOCATION_ARGS) ;
+  public: static GGS__5B_String_5D_ symbols (LOCATION_ARGS) ;
 
 //--- Declaring a protected virtual destructor enables the compiler to raise
 //    an error if a direct delete is performed; only the static proc
@@ -1997,8 +1997,8 @@ class Lexique_oa_5F_scanner : public Lexique {
 
 
 //--- Assign from attribute
-  public: GGS_lstring synthetizedAttribute_identifierString (void) const ;
-  public: GGS_lu_33__32_ synthetizedAttribute_ulongValue (void) const ;
+  public: GGS_LocatedString synthetizedAttribute_identifierString (void) const ;
+  public: GGS_LocatedU_33__32_ synthetizedAttribute_ulongValue (void) const ;
 
 
 //--- Attribute access
@@ -2110,12 +2110,12 @@ class cGrammar_oa_5F_grammar : public cParser_oa_5F_parser {
 
 //--- Start symbol
   public: static void performSourceFileParsing_ (Compiler * inCompiler,
-                                                 GGS_lstring inFileName
+                                                 GGS_LocatedString inFileName
                                                  COMMA_LOCATION_ARGS) ;
 
   public: static void _performSourceStringParsing_ (Compiler * inCompiler,
-                                                    GGS_string inSourceString,
-                                                    GGS_string inNameString
+                                                    GGS_String inSourceString,
+                                                    GGS_String inNameString
                                                     COMMA_LOCATION_ARGS) ;
 
 //--- Indexing
@@ -2167,7 +2167,7 @@ class cGrammar_oa_5F_grammar : public cParser_oa_5F_parser {
 //   Routine println?
 //--------------------------------------------------------------------------------------------------
 
-void routine_println_3F_ (const class GGS_string constinArgument0,
+void routine_println_3F_ (const class GGS_String constinArgument0,
                           Compiler * inCompiler
                           COMMA_LOCATION_ARGS) ;
 
@@ -2175,7 +2175,7 @@ void routine_println_3F_ (const class GGS_string constinArgument0,
 //   Routine print?
 //--------------------------------------------------------------------------------------------------
 
-void routine_print_3F_ (const class GGS_string constinArgument0,
+void routine_print_3F_ (const class GGS_String constinArgument0,
                         Compiler * inCompiler
                         COMMA_LOCATION_ARGS) ;
 
@@ -2183,7 +2183,7 @@ void routine_print_3F_ (const class GGS_string constinArgument0,
 //   Routine buildProject?sourceFilePath
 //--------------------------------------------------------------------------------------------------
 
-void routine_buildProject_3F_sourceFilePath (const class GGS_string constinArgument0,
+void routine_buildProject_3F_sourceFilePath (const class GGS_String constinArgument0,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) ;
 

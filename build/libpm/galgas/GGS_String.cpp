@@ -1,0 +1,1006 @@
+//--------------------------------------------------------------------------------------------------
+//
+//  Copyright (C) 1996, ..., 2026 Pierre Molinaro.
+//
+//--------------------------------------------------------------------------------------------------
+
+#include "all-predefined-types.h"
+#include "galgas-input-output.h"
+#include "FileManager.h"
+#include "BinaryFileWrite.h"
+
+//--------------------------------------------------------------------------------------------------
+
+#include <math.h>
+#include <dirent.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+#include <iostream>
+#include <sys/types.h>
+
+//--------------------------------------------------------------------------------------------------
+
+#ifndef COMPILE_FOR_WINDOWS
+  #error COMPILE_FOR_WINDOWS is undefined
+#endif
+
+#if COMPILE_FOR_WINDOWS == 0
+  #include <pwd.h>
+#endif
+
+#if COMPILE_FOR_WINDOWS == 1
+//  #include <Windows.h>
+//  #include <ShellApi.h>
+//  #include <ComDef.h>
+  #include <Shlobj.h>
+#endif
+
+//--------------------------------------------------------------------------------------------------
+//     C++ Management
+//--------------------------------------------------------------------------------------------------
+
+#ifdef PRAGMA_MARK_ALLOWED
+  #pragma mark C++ Management
+#endif
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_String::GGS_String (void) :
+mIsValid (false),
+mString () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_String::GGS_String (const String & inString) :
+mIsValid (true),
+mString (inString) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_String::drop (void) {
+  mIsValid = false ;
+  mString.removeAll () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_String GGS_String::makeEmptyString (void) {
+  GGS_String result ;
+  result.mIsValid = true ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_String::objectCompare (const GGS_String & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const int32_t r = mString.compare (inOperand.mString) ;
+    if (r < 0) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (r > 0) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_String::appendCString (const char * inCString) {
+  mString.appendCString (inCString) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+uint32_t GGS_String::currentColumn (void) const {
+  return mString.currentColumn () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_String::appendSpacesUntilColumn (const uint32_t inColumn) {
+  mString.appendSpacesUntilColumn (inColumn) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_String::incIndentation (const int32_t inIndendation) {
+  mString.incIndentation (inIndendation) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//     Initializers
+//--------------------------------------------------------------------------------------------------
+
+#ifdef PRAGMA_MARK_ALLOWED
+  #pragma mark Initializers
+#endif
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_String GGS_String::init_21_repeating_21_count (const GGS_String & inString,
+                                                   const GGS_U_33__32_ & inCount
+                                                   COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_String result ;
+  if (inString.isValid () && inCount.isValid ()) {
+    String s ;
+    for (uint32_t i=0 ; i<inCount.u32 () ; i++) {
+      s.appendString (inString.stringValue ()) ;
+    }
+    result = GGS_String (s) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//     Constructors
+//--------------------------------------------------------------------------------------------------
+
+#ifdef PRAGMA_MARK_ALLOWED
+  #pragma mark Constructors
+#endif
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_String GGS_String::class_func_newWithStdIn (UNUSED_LOCATION_ARGS) {
+  return GGS_String (String::newWithStdIn ()) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_String GGS_String::class_func_CppChar (const GGS_Char & inCharacter
+                                                 COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_String result ;
+  if (inCharacter.isValid ()) {
+    String s ;
+    s.appendStringAsCLiteralCharConstant (inCharacter.charValue ()) ;
+    result = GGS_String (s) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_String GGS_String::class_func_CppLineComment (UNUSED_LOCATION_ARGS) {
+  String s ; s.appendCppHyphenLineComment () ;
+  return GGS_String (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_String GGS_String::class_func_CppTitleComment (const GGS_String & inTitle
+                                                         COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_String result ;
+  if (inTitle.isValid ()) {
+    String s ;
+    s.appendCppTitleComment (inTitle.mString) ;
+    result = GGS_String (s) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_String GGS_String::class_func_CppSpaceComment (UNUSED_LOCATION_ARGS) {
+  String s ; s.appendCppSpaceLineComment () ;
+  return GGS_String (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_String GGS_String::class_func_CppString (const GGS_String & inString
+                                             COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_String result ;
+  if (inString.isValid ()) {
+    String s ;
+    s.appendStringAsCLiteralStringConstant (inString.mString) ;
+    result = GGS_String (s) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+#if COMPILE_FOR_WINDOWS == 0
+  GGS_String GGS_String::class_func_homeDirectory (UNUSED_LOCATION_ARGS) {
+    return GGS_String (getpwuid (getuid ())->pw_dir) ;
+  }
+#endif
+
+#if COMPILE_FOR_WINDOWS == 1
+  GGS_String GGS_String::class_func_homeDirectory (UNUSED_LOCATION_ARGS) {
+    char path [MAX_PATH] ;
+    SHGetFolderPath (nullptr, CSIDL_PROFILE, nullptr, 0, path) ;
+    return GGS_String (path).getter_unixPathWithNativePath (HERE) ;
+  }
+#endif
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_String GGS_String::class_func_stringWithSequenceOfCharacters (const GGS_Char & inCharacter,
+                                                                        const GGS_U_33__32_ & inCount
+                                                                        COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_String result ;
+  if ((inCount.isValid ()) && (inCharacter.isValid ())) {
+    const utf32 character = inCharacter.charValue () ;
+    String s ;
+    for (uint32_t i=0 ; i<inCount.u32 () ; i++) {
+      s.appendChar (character) ;
+    }
+    result = GGS_String (s) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_String GGS_String::class_func_stringWithSourceFilePath (Compiler * inCompiler
+                                                                  COMMA_UNUSED_LOCATION_ARGS) {
+  return GGS_String (inCompiler->sourceFilePath ()) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_String GGS_String::class_func_stringWithContentsOfFile (const GGS_String & inFilePath,
+                                                                  Compiler * inCompiler
+                                                                  COMMA_LOCATION_ARGS) {
+  GGS_String result ;
+  if (inFilePath.isValid ()) {
+    inCompiler->logFileRead (inFilePath.mString) ;
+    if (FileManager::fileExistsAtPath (inFilePath.mString)) {
+      result = GGS_String (FileManager::stringWithContentOfFile (inFilePath.mString)) ;
+    }else{
+      String message = "cannot read '" ;
+      message.appendString (inFilePath.mString) ;
+      message.appendCString ("' file (does not exist)") ;
+      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_String GGS_String::class_func_stringWithCurrentDirectory (UNUSED_LOCATION_ARGS) {
+  return GGS_String (FileManager::currentDirectory ()) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_String GGS_String::class_func_stringWithEnvironmentVariable (const GGS_String & inEnvironmentVariableName,
+                                                                       Compiler * inCompiler
+                                                                       COMMA_LOCATION_ARGS) {
+  GGS_String result ;
+  if (inEnvironmentVariableName.isValid ()) {
+    const char * value = ::getenv (inEnvironmentVariableName.mString.cString ()) ;
+    if (value == nullptr) {
+      String message = "the '" ;
+      message.appendString (inEnvironmentVariableName.mString) ;
+      message.appendCString ("' environment variable does not exist") ;
+      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;
+    }else{
+      result = GGS_String (value) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_String GGS_String::class_func_stringWithEnvironmentVariableOrEmpty (const GGS_String & inEnvironmentVariableName
+                                                                              COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_String result ;
+  if (inEnvironmentVariableName.isValid ()) {
+    const char * value = ::getenv (inEnvironmentVariableName.mString.cString ()) ;
+    result = GGS_String (value) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_String GGS_String::class_func_componentsJoinedByString (const GGS__5B_String_5D_ & inComponents,
+                                                            const GGS_String & inSeparator
+                                                            COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_String result ;
+  if ((inComponents.isValid ()) && (inSeparator.isValid ())) {
+    bool first = true ;
+    String s ;
+    UpEnumerator__5B_String_5D_ current (inComponents) ;
+    while (current.hasCurrentObject ()) {
+      if (first) {
+        first = false ;
+      }else{
+        s.appendString (inSeparator.mString) ;
+      }
+      s.appendString (current.current (HERE).mString) ;
+      current.gotoNextObject () ;
+    }
+    result = GGS_String (s) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_String GGS_String::class_func_stringWithCurrentDateTime (UNUSED_LOCATION_ARGS) {
+  time_t currentTime = ::time (nullptr) ;
+  struct tm currentTimeTM ;
+  #if COMPILE_FOR_WINDOWS == 0
+   ::localtime_r (&currentTime, &currentTimeTM) ; // Mac, Linux
+  #else
+   ::localtime_s (&currentTimeTM, &currentTime) ; // Windows
+  #endif
+  char timeString [128] ;
+  bool ok = currentTime >= 0 ;
+  if (ok) {
+    ::strftime (timeString, sizeof (timeString), "Www Mmm dd hh:mm:ss yyyy", & currentTimeTM) ;
+  }
+  return GGS_String (ok ? timeString : "") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_String GGS_String::class_func_separatorString (Compiler * inCompiler
+                                                         COMMA_UNUSED_LOCATION_ARGS) {
+  return inCompiler->separatorString () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_String GGS_String::class_func_stringWithSymbolicLinkContents (const GGS_String & inSymbolicLink,
+                                                                        Compiler * inCompiler
+                                                                        COMMA_LOCATION_ARGS) {
+  GGS_String result ;
+  if (inSymbolicLink.isValid ()) {
+    bool ok = false ;
+    const String r = FileManager::stringWithSymbolicLinkContents (inSymbolicLink.mString, ok) ;
+    if (ok) {
+      result = GGS_String (r) ;
+    }else{
+      String s = "'@string stringWithSymbolicLinkContents' error; receiver's value '" ;
+      s.appendString (inSymbolicLink.mString) ;
+      s.appendCString ("' is not a symbolic link") ;
+      inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//     Operators
+//--------------------------------------------------------------------------------------------------
+
+#ifdef PRAGMA_MARK_ALLOWED
+  #pragma mark Operators
+#endif
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_String GGS_String::add_operation (const GGS_String & inOperand,
+                                            Compiler * /* inCompiler */
+                                            COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
+  if (isValid () && inOperand.isValid ()) {
+    result = GGS_String (mString + inOperand.mString) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_String::plusAssignOperation (GGS_String inOperand,
+                                      Compiler * /* inCompiler */
+                                      COMMA_UNUSED_LOCATION_ARGS) {
+  if (isValid () && inOperand.isValid ()) {
+    mString.appendString (inOperand.mString) ;
+  }else{
+    drop () ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//     Methods
+//--------------------------------------------------------------------------------------------------
+
+#ifdef PRAGMA_MARK_ALLOWED
+  #pragma mark Methods
+#endif
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_String::method_makeDirectory (Compiler * inCompiler
+                                          COMMA_LOCATION_ARGS) const {
+  const bool ok = FileManager::makeDirectoryIfDoesNotExist (mString) ;
+  if (! ok) {
+    String message = "cannot create '" ;
+    message.appendString (mString) ;
+    message.appendCString ("' directory") ;
+    inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_String::method_makeDirectoryAndWriteToFile (GGS_String inFilePath,
+                                                        Compiler * inCompiler
+                                                        COMMA_LOCATION_ARGS) const {
+  if (isValid () && inFilePath.isValid ()) {
+  //--- Make directory
+    const String directory = inFilePath.mString.deletingLastPathComponent () ;
+    bool ok = FileManager::makeDirectoryIfDoesNotExist (directory) ;
+    if (! ok) {
+      String message = "cannot create '" ;
+      message.appendString (directory) ;
+      message.appendCString ("' directory") ;
+      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;
+    }else{
+      method_writeToFile (inFilePath, inCompiler COMMA_THERE) ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_String::method_makeDirectoryAndWriteToExecutableFile (GGS_String inFilePath,
+                                                                  Compiler * inCompiler
+                                                                  COMMA_LOCATION_ARGS) const {
+  if (isValid () && inFilePath.isValid ()) {
+  //--- Make directory
+    const String directory = inFilePath.mString.deletingLastPathComponent () ;
+    bool ok = FileManager::makeDirectoryIfDoesNotExist (directory) ;
+    if (! ok) {
+      String message = "cannot create '" ;
+      message.appendString (directory) ;
+      message.appendCString ("' directory") ;
+      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;
+    }else{
+      method_writeToExecutableFile (inFilePath, inCompiler COMMA_THERE) ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_String::method_writeToFile (GGS_String inFilePath,
+                                        Compiler * inCompiler
+                                        COMMA_LOCATION_ARGS) const {
+  if (isValid () && inFilePath.isValid ()) {
+    if (Compiler::performGeneration ()) {
+      const bool fileAlreadyExists = FileManager::fileExistsAtPath (inFilePath.mString) ;
+      const bool verboseOptionOn = !gBuildOption_quiet.mValue ;
+      const bool ok = FileManager::writeStringToFile (mString, inFilePath.mString) ;
+      if (ok && verboseOptionOn && fileAlreadyExists) {
+        ggs_printFileOperationSuccess (String ("Replaced '") + inFilePath.mString + "'.\n") ;
+      }else if (ok && verboseOptionOn && ! fileAlreadyExists) {
+        ggs_printFileCreationSuccess (String ("Created '") + inFilePath.mString + "'.\n") ;
+      }else if (! ok) {
+        String message = "cannot write '" ;
+        message.appendString (inFilePath.mString) ;
+        message.appendCString ("' file") ;
+        inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;
+      }
+    }else{
+      ggs_printWarning (inCompiler, SourceTextInString (), IssueWithFixIt (), String ("Need to write '") + inFilePath.mString + "'." COMMA_THERE) ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_String::method_writeToFileWhenDifferentContents (GGS_String inFilePath,
+                                                             GGS_Bool & outFileWritten,
+                                                             Compiler * inCompiler
+                                                             COMMA_LOCATION_ARGS) const {
+  if (isValid () && inFilePath.isValid ()) {
+    bool needToWrite = true ;
+    const bool fileAlreadyExists = FileManager::fileExistsAtPath (inFilePath.mString) ;
+    if (fileAlreadyExists) {
+      inCompiler->logFileRead (inFilePath.mString) ;
+      const String readContents = FileManager::stringWithContentOfFile (inFilePath.mString) ;
+      needToWrite = mString.compare (readContents) != 0 ;
+    }
+    outFileWritten = GGS_Bool (needToWrite) ;
+    if (needToWrite) {
+      if (Compiler::performGeneration ()) {
+        const bool verboseOptionOn = true ;
+        bool ok = FileManager::makeDirectoryIfDoesNotExist (inFilePath.mString.deletingLastPathComponent ()) ;
+        if (! ok) {
+          String message = "cannot create '" ;
+          message.appendString (inFilePath.mString) ;
+          message.appendCString ("' directory") ;
+          inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;
+          outFileWritten.drop () ;
+        }else{
+          ok = FileManager::writeStringToFile (mString, inFilePath.mString) ;
+          if (ok && verboseOptionOn && fileAlreadyExists) {
+            ggs_printFileOperationSuccess (String ("Replaced '") + inFilePath.mString + "'.\n") ;
+          }else if (ok && verboseOptionOn && ! fileAlreadyExists) {
+            ggs_printFileCreationSuccess (String ("Created '") + inFilePath.mString + "'.\n") ;
+          }else if (! ok) {
+            String message = "cannot write '" ;
+            message.appendString (inFilePath.mString) ;
+            message.appendCString ("' file") ;
+            inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;
+            outFileWritten.drop () ;
+          }
+        }
+      }else{
+        ggs_printWarning (inCompiler, SourceTextInString (), IssueWithFixIt (), String ("Need to write '") + inFilePath.mString + "'." COMMA_THERE) ;
+      }
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_String::method_writeToExecutableFile (GGS_String inFilePath,
+                                                  Compiler * inCompiler
+                                                  COMMA_LOCATION_ARGS) const {
+  if (isValid () && inFilePath.isValid ()) {
+    const bool fileAlreadyExists = FileManager::fileExistsAtPath (inFilePath.mString) ;
+    if (Compiler::performGeneration ()) {
+      const bool verboseOptionOn = true ;
+      const bool ok = FileManager::writeStringToExecutableFile (mString, inFilePath.mString) ;
+      if (ok && verboseOptionOn && fileAlreadyExists) {
+        ggs_printFileOperationSuccess (String ("Replaced '") + inFilePath.mString + "'.\n") ;
+      }else if (ok && verboseOptionOn && ! fileAlreadyExists) {
+        ggs_printFileCreationSuccess (String ("Created '") + inFilePath.mString + "'.\n") ;
+      }else if (! ok) {
+        String message = "cannot write '" ;
+        message.appendString (inFilePath.mString) ;
+        message.appendCString ("' file") ;
+        inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;
+      }
+    }else{
+      ggs_printWarning (inCompiler, SourceTextInString (), IssueWithFixIt (), String ("Need to write '") + inFilePath.mString + "'." COMMA_THERE) ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_String::method_writeToExecutableFileWhenDifferentContents (GGS_String inFilePath,
+                                                                       GGS_Bool & outFileWritten,
+                                                                       Compiler * inCompiler
+                                                                       COMMA_LOCATION_ARGS) const {
+  if (isValid () && inFilePath.isValid ()) {
+    bool needToWrite = true ;
+    const bool fileAlreadyExists = FileManager::fileExistsAtPath (inFilePath.mString) ;
+    if (fileAlreadyExists) {
+      inCompiler->logFileRead (inFilePath.mString) ;
+      const String readContents = FileManager::stringWithContentOfFile (inFilePath.mString) ;
+      needToWrite = mString.compare (readContents) != 0 ;
+    }
+    outFileWritten = GGS_Bool (needToWrite) ;
+    if (needToWrite) {
+      if (Compiler::performGeneration ()) {
+        const bool verboseOptionOn = true ;
+        bool ok = FileManager::makeDirectoryIfDoesNotExist (inFilePath.mString.deletingLastPathComponent ()) ;
+        if (! ok) {
+          String message = "cannot create '" ;
+          message.appendString (inFilePath.mString) ;
+          message.appendCString ("' directory") ;
+          inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;
+          outFileWritten.drop () ;
+        }else{
+          ok = FileManager::writeStringToExecutableFile (mString, inFilePath.mString) ;
+          if (ok && verboseOptionOn && fileAlreadyExists) {
+            ggs_printFileOperationSuccess (String ("Replaced '") + inFilePath.mString + "'.\n") ;
+          }else if (ok && verboseOptionOn && ! fileAlreadyExists) {
+            ggs_printFileCreationSuccess (String ("Created '") + inFilePath.mString + "'.\n") ;
+          }else if (! ok) {
+            String message = "cannot write '" ;
+            message.appendString (inFilePath.mString) ;
+            message.appendCString ("' file") ;
+            inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;
+            outFileWritten.drop () ;
+          }
+        }
+      }else{
+        ggs_printWarning (inCompiler, SourceTextInString (), IssueWithFixIt (), String ("Need to write '") + inFilePath.mString + "'." COMMA_THERE) ;
+      }
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_String::method_makeSymbolicLinkWithPath (GGS_String inPath,
+                                                     Compiler * inCompiler
+                                                     COMMA_LOCATION_ARGS) const {
+  if (isValid () && inPath.isValid ()) {
+    const bool ok = FileManager::makeSymbolicLinkWithPath (inPath.mString, mString) ;
+    if (! ok) {
+        String s = "'@string makeSymbolicLinkWithPath' error; cannot make a symbolic link with receiver's value '" ;
+        s.appendString (mString) ;
+        s.appendCString ("' and path given '") ;
+        s.appendString (inPath.mString) ;
+        s.appendCString ("' by argument's value") ;
+        inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//     Setters
+//--------------------------------------------------------------------------------------------------
+
+#ifdef PRAGMA_MARK_ALLOWED
+  #pragma mark Setters
+#endif
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_String::setter_appendSpacesUntilColumn (GGS_U_33__32_ inColumnIndex,
+                                                    Compiler * /* inCompiler */
+                                                    COMMA_UNUSED_LOCATION_ARGS) {
+  if (isValid () && inColumnIndex.isValid ()) {
+    mString.appendSpacesUntilColumn (inColumnIndex.u32 ()) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_String::setter_setCapacity (GGS_U_33__32_ inNewCapacity,
+                                        Compiler * inCompiler
+                                        COMMA_LOCATION_ARGS) {
+  if (isValid () && inNewCapacity.isValid ()) {
+    if (inNewCapacity.u32 () <= ((uint32_t) INT32_MAX)) {
+      mString.setCapacity (int32_t (inNewCapacity.u32 ())) ;
+    }else{
+      String message = "setCapacity argument value (" ;
+      message.appendUnsigned (inNewCapacity.u32 ()) ;
+      message.appendCString (") too large (should be <= 2**31-1)") ;
+      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_String::setter_incIndentation (GGS_U_33__32_ inIndentation,
+                                           Compiler * /* inCompiler */
+                                           COMMA_UNUSED_LOCATION_ARGS) {
+  if (isValid () && inIndentation.isValid ()) {
+    mString.incIndentation ((int32_t) inIndentation.u32 ()) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_String::setter_decIndentation (GGS_U_33__32_ inIndentation,
+                                           Compiler * /* inCompiler */
+                                           COMMA_UNUSED_LOCATION_ARGS) {
+  if (isValid () && inIndentation.isValid ()) {
+    mString.incIndentation (- ((int32_t) inIndentation.u32 ())) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_String::setter_setCharacterAtIndex (GGS_Char inCharacter,
+                                                GGS_U_33__32_ inIndex,
+                                                Compiler * inCompiler
+                                                COMMA_LOCATION_ARGS) {
+  if (isValid () && (inCharacter.isValid ()) && (inIndex.isValid ())) {
+    const int32_t idx = (int32_t) inIndex.u32 () ;
+    const int32_t stringLength = mString.length () ;
+    if (idx >= stringLength) {
+      String message = "string index (" ;
+      message.appendSigned (idx) ;
+      message.appendCString (") too large (string length: ") ;
+      message.appendSigned (stringLength) ;
+      message.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;
+    }else{
+      mString.setCharAtIndex (inCharacter.charValue (), idx COMMA_THERE) ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_String::setter_insertCharacterAtIndex (GGS_Char inCharacter,
+                                                   GGS_U_33__32_ inIndex,
+                                                   Compiler * inCompiler
+                                                   COMMA_LOCATION_ARGS) {
+  if (isValid () && (inCharacter.isValid ()) && (inIndex.isValid ())) {
+    const int32_t idx = int32_t (inIndex.u32 ()) ;
+    const int32_t stringLength = mString.length () ;
+    if (idx > stringLength) {
+      String message = "string index (" ;
+      message.appendSigned (idx) ;
+      message.appendCString (") too large (string length: ") ;
+      message.appendSigned (stringLength) ;
+      message.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;
+    }else{
+      mString.insertCharacterAtIndex (inCharacter.charValue (), idx COMMA_THERE) ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_String::setter_removeCharacterAtIndex (GGS_Char & outChar,
+                                                   GGS_U_33__32_ inIndex,
+                                                   Compiler * inCompiler
+                                                   COMMA_LOCATION_ARGS) {
+  outChar.drop () ;
+  if (isValid () && (inIndex.isValid ())) {
+    const int32_t idx = int32_t (inIndex.u32 ()) ;
+    const int32_t stringLength = mString.length () ;
+    if (idx >= stringLength) {
+      String message = "string index (" ;
+      message.appendSigned (idx) ;
+      message.appendCString (") too large (string length: ") ;
+      message.appendSigned (stringLength) ;
+      message.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;
+    }else{
+      outChar = GGS_Char (mString.charAtIndex (idx COMMA_HERE)) ;
+      mString.removeCountFromIndex (1, idx COMMA_THERE) ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//     Type methods
+//--------------------------------------------------------------------------------------------------
+
+#ifdef PRAGMA_MARK_ALLOWED
+  #pragma mark Type methods
+#endif
+
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_String::class_method_deleteFile (GGS_String inFilePath,
+                                             Compiler * inCompiler
+                                             COMMA_LOCATION_ARGS) {
+  if (inFilePath.isValid ()) {
+    if (! Compiler::performGeneration ()) {
+      ggs_printWarning (inCompiler, SourceTextInString (), IssueWithFixIt (), String ("Need to delete '") + inFilePath.mString + "'.\n" COMMA_THERE) ;
+    }else if (inFilePath.mString.length () == 0) {
+      inCompiler->onTheFlyRunTimeError ("cannot perform file delete: file name is an empty string" COMMA_THERE) ;
+    }else{
+      const String errorMessage = FileManager::deleteFile (inFilePath.mString) ;
+      if (errorMessage.length () == 0) {
+        ggs_printFileDeletionSuccess (String ("Deleted '") + inFilePath.mString + "'.\n") ;
+      }else{
+        String message = "cannot perform delete '" ;
+        message.appendString (inFilePath.mString) ;
+        message.appendCString ("' file: ") ;
+        message.appendString (errorMessage) ;
+        inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;
+      }
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_String::class_method_deleteFileIfExists (GGS_String inFilePath,
+                                                     Compiler * inCompiler
+                                                     COMMA_LOCATION_ARGS) {
+  if ((inFilePath.isValid ()) && FileManager::fileExistsAtPath (inFilePath.mString)) {
+    class_method_deleteFile (inFilePath, inCompiler COMMA_THERE) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_String::class_method_removeEmptyDirectory (GGS_String inDirectoryPath,
+                                                       Compiler * inCompiler
+                                                       COMMA_LOCATION_ARGS) {
+  if (inDirectoryPath.isValid ()) {
+    if (! Compiler::performGeneration ()) {
+      ggs_printWarning (inCompiler, SourceTextInString (), IssueWithFixIt (), String ("Need to remove directory '") + inDirectoryPath.mString + "'.\n" COMMA_THERE) ;
+    }else if (inDirectoryPath.mString.length () == 0) {
+      inCompiler->onTheFlyRunTimeError ("cannot perform directory removing: directory path is an empty string" COMMA_THERE) ;
+    }else{
+      const String errorMessage = FileManager::removeDirectory (inDirectoryPath.mString) ;
+      if (errorMessage.length () > 0) {
+        String message = "cannot perform directory removing: " ;
+        message.appendString (errorMessage) ;
+        inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;
+      }
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+static String recursiveRemoveDirectory (const String & inUnixDirectoryPath) {
+  String result ;
+  const String nativeStartPath = FileManager::nativePathWithUnixPath (inUnixDirectoryPath) ;
+  DIR * dir = ::opendir (nativeStartPath.cString ()) ;
+  if (dir != nullptr) {
+    struct dirent  * current = readdir (dir) ;
+    while ((current != nullptr) && (result.length () == 0)) {
+      if ((strcmp (current->d_name, ".") != 0) && (strcmp (current->d_name, "..") != 0)) {
+        String name = nativeStartPath ;
+        name.appendCString ("/") ;
+        name.appendString (current->d_name) ;
+        if (FileManager::directoryExistsWithNativePath (name)) {
+          recursiveRemoveDirectory (name) ;
+        }else if (FileManager::fileExistsAtPath (name)) {
+          result = FileManager::deleteFile (name) ;
+        }
+      }
+      current = readdir (dir) ;
+    }
+    closedir (dir) ;
+  }
+  if (result.length () == 0) {
+    result = FileManager::removeDirectory (inUnixDirectoryPath) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_String::class_method_removeDirectoryRecursively (GGS_String inDirectoryPath,
+                                                             Compiler * inCompiler
+                                                             COMMA_LOCATION_ARGS) {
+  if (inDirectoryPath.isValid ()) {
+    if (! Compiler::performGeneration ()) {
+      ggs_printWarning (inCompiler, SourceTextInString (), IssueWithFixIt (), String ("Need to remove directory '") + inDirectoryPath.mString + "'.\n" COMMA_THERE) ;
+    }else if (inDirectoryPath.mString.length () == 0) {
+      inCompiler->onTheFlyRunTimeError ("cannot perform directory removing: directory path is an empty string" COMMA_THERE) ;
+    }else{
+      String errorMessage = recursiveRemoveDirectory (inDirectoryPath.mString) ;
+      if (errorMessage.length () > 0) {
+        String message = "cannot perform directory removing: " ;
+        message.appendString (errorMessage) ;
+        inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;
+      }
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+static bool writeFile (const String & inMessage,
+                       const String & inFullPathName,
+                       const U8Data & inCurrentData,
+                       Compiler * inCompiler) {
+  bool ok = true ;
+  if (inCompiler->performGeneration ()) {
+    const bool verboseOptionOn = true ;
+    const String directory = inFullPathName.deletingLastPathComponent () ;
+    FileManager::makeDirectoryIfDoesNotExist (directory) ;
+    BinaryFileWrite binaryFile (inFullPathName) ;
+    ok = binaryFile.isOpened () ;
+    if (! ok) {
+      String message = "Cannot open '" ;
+      message.appendString (inFullPathName) ;
+      message.appendCString ("' file in write mode.") ;
+      inCompiler->onTheFlySemanticError (message COMMA_HERE) ;
+    }
+    binaryFile.appendData (inCurrentData) ;
+  //--- Close file
+    if (ok) {
+      ok = binaryFile.close () ;
+    }
+    if (ok && verboseOptionOn) {
+      ggs_printFileOperationSuccess (inMessage + " '" + inFullPathName + "'.\n") ;
+    }
+  }else{
+    ggs_printWarning (inCompiler, SourceTextInString(), IssueWithFixIt (), String ("Need to write '") + inFullPathName + "'." COMMA_HERE) ;
+  }
+  return ok ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+static bool updateFile (const String & inFullPathName,
+                        const String & inContents,
+                        Compiler * inCompiler) {
+  U8Data currentData ; currentData.appendString (inContents) ;
+//--- Compare file length
+  const uint64_t fileSize = FileManager::fileSize (inFullPathName) ;
+  bool needsToWriteFile = fileSize != (uint64_t) currentData.count () ;
+  bool ok = true ;
+//--- Read file
+  if (! needsToWriteFile) {
+    U8Data fileData ;
+    ok = FileManager::binaryDataWithContentOfFile (inFullPathName, fileData) ;
+    if (ok) {
+      needsToWriteFile = fileData != currentData ;
+    }
+  }
+//--- File needs to be updated
+  if (ok && needsToWriteFile) {
+    ok = writeFile ("Updated", inFullPathName, currentData, inCompiler) ;
+  }
+  return ok ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+static void generateFile (const String & inStartPath,
+                          const String & inFileName,
+                          const String & inContents,
+                          const bool inMakeExecutable,
+                          Compiler * inCompiler) {
+  bool ok = true ;
+//--- File exists ?
+  const GenericUniqueArray <String> directoriesToExclude ;
+  const String fullPathName = FileManager::findFileInDirectory (inStartPath, inFileName, directoriesToExclude) ;
+  if (fullPathName.length () == 0) { // No, does not exist
+    U8Data currentData ; currentData.appendString (inContents) ;
+    ok = writeFile ("Created", inStartPath + "/" + inFileName, currentData, inCompiler) ;
+  }else{ //--- File exists: read it
+    ok = updateFile (fullPathName, inContents, inCompiler) ;
+  }
+//--- Make file executable
+  if (ok && inMakeExecutable) {
+    #if COMPILE_FOR_WINDOWS == 0
+      struct stat fileStat ;
+      ::stat (fullPathName.cString (), & fileStat) ;
+      ::chmod (fullPathName.cString (), fileStat.st_mode | S_IXUSR | S_IXGRP | S_IXOTH) ;
+    #endif
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_String::class_method_generateFile (GGS_String inStartPath,
+                                               GGS_String inFileName,
+                                               GGS_String inContents,
+                                               Compiler * inCompiler
+                                               COMMA_UNUSED_LOCATION_ARGS) {
+  if (inStartPath.isValid () && inFileName.isValid () && inContents.isValid ()) {
+    generateFile (inStartPath.mString, inFileName.mString, inContents.mString, false, inCompiler) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_String::class_method_generateFileWithPattern (GGS_String inStartPath,
+                                                          GGS_String inFileName,
+                                                          GGS_String inLineCommentPrefix,
+                                                          GGS_String inHeader,
+                                                          GGS_String inDefaultUserZone1,
+                                                          GGS_String inGeneratedZone2,
+                                                          GGS_String inDefaultUserZone2,
+                                                          GGS_String inGeneratedZone3,
+                                                          GGS_Bool inMakeExecutable,
+                                                          Compiler * inCompiler
+                                                          COMMA_UNUSED_LOCATION_ARGS) {
+  const bool built = (inStartPath.isValid ())
+    && (inFileName.isValid ())
+    && (inLineCommentPrefix.isValid ())
+    && (inDefaultUserZone1.isValid ())
+    && (inHeader.isValid ())
+    && (inDefaultUserZone2.isValid ())
+    && (inDefaultUserZone2.isValid ())
+    && (inGeneratedZone3.isValid ())
+    && (inMakeExecutable.isValid ())
+  ;
+  if (built) {
+    GenericUniqueArray <String> directoriesToExclude ;
+    inCompiler->generateFileWithPatternFromPathes (
+      inStartPath.mString,
+      directoriesToExclude,
+      inLineCommentPrefix.mString,
+      inFileName.mString,
+      inHeader.mString,
+      inDefaultUserZone1.mString,
+      inGeneratedZone2.mString,
+      inDefaultUserZone2.mString,
+      inGeneratedZone3.mString,
+      inMakeExecutable.boolValue ()
+    ) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------

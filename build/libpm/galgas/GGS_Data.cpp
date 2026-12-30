@@ -1,0 +1,372 @@
+//--------------------------------------------------------------------------------------------------
+//
+//  Copyright (C) 2009, ..., 2026 Pierre Molinaro.
+//
+//--------------------------------------------------------------------------------------------------
+
+#include "all-predefined-types.h"
+#include "galgas-input-output.h"
+#include "BinaryFileWrite.h"
+
+//--------------------------------------------------------------------------------------------------
+//   GGS_Data
+//--------------------------------------------------------------------------------------------------
+
+GGS_Data::GGS_Data (void) :
+mIsValid (false),
+mData () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_Data::GGS_Data (const U8Data & inData) :
+mIsValid (true),
+mData (inData) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_Data GGS_Data::init (UNUSED_LOCATION_ARGS) {
+  return GGS_Data (U8Data ()) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_Data GGS_Data::init_21_contentsAtPath (const GGS_String & inFilePath,
+                                           Compiler * inCompiler
+                                           COMMA_LOCATION_ARGS) {
+  GGS_Data result ;
+  if (inFilePath.isValid ()) {
+    U8Data binaryData ;
+    const bool ok = FileManager::binaryDataWithContentOfFile (inFilePath.stringValue (), binaryData) ;
+    if (ok) {
+      result = GGS_Data (binaryData) ;
+    }else{
+      String s = "cannot read binary file at path '" ;
+      s.appendString (inFilePath.stringValue ()) ;
+      s.appendCString ("'") ;
+      inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_Data::objectCompare (const GGS_Data & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const int32_t r = mData.compareWithData (inOperand.mData) ;
+    if (r < 0) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (r > 0) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_String GGS_Data::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (isValid ()) {
+    s.appendSigned (mData.count ()) ;
+    s.appendCString (" element") ;
+    if (mData.count () > 1) {
+      s.appendCString ("s") ;
+    }
+  }else{
+    s.appendCString ("<not built>") ;
+  }
+  return GGS_String (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_U_33__32_ GGS_Data::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
+  if (isValid ()) {
+    result = GGS_U_33__32_ (uint32_t (mData.count ())) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_String GGS_Data::getter_cStringRepresentation (UNUSED_LOCATION_ARGS) const {
+  GGS_String result ;
+  if (isValid ()) {
+    String s ;
+    s.appendUnsigned (mData (0 COMMA_HERE)) ;
+    for (int32_t i=1 ; i<mData.count () ; i++) {
+      s.appendCString (", ") ;
+      s.appendUnsigned (mData (i COMMA_HERE)) ;
+      if ((i % 16) == 0) {
+        s.appendCString ("\n") ;
+      }
+    }
+    result = GGS_String (s) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_Data::setter_appendU_38_ (GGS_U_38_ inByte,
+                                   Compiler *
+                                   COMMA_UNUSED_LOCATION_ARGS) {
+  if (isValid () && inByte.isValid ()) {
+    mData.appendByte (inByte.u8 ()) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_Data::setter_appendU_31__36_BE (GGS_U_31__36_ inArgument0,
+                                         Compiler *
+                                         COMMA_UNUSED_LOCATION_ARGS) {
+  if (inArgument0.isValid ()) {
+    const uint16_t value = inArgument0.u16 () ;
+    mData.appendByte (uint8_t ((value >> 8) & UINT8_MAX)) ;
+    mData.appendByte (uint8_t (value & 255)) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_Data::setter_appendU_31__36_LE (GGS_U_31__36_ inArgument0,
+                                         Compiler *
+                                         COMMA_UNUSED_LOCATION_ARGS) {
+  if (inArgument0.isValid ()) {
+    const uint16_t value = inArgument0.u16 () ;
+    mData.appendByte (uint8_t (value & 255)) ;
+    mData.appendByte (uint8_t ((value >> 8) & UINT8_MAX)) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_Data::setter_appendUIntBE (GGS_U_33__32_ inArgument0
+                                    COMMA_UNUSED_LOCATION_ARGS) {
+  if (inArgument0.isValid ()) {
+    const uint32_t value = inArgument0.u32 () ;
+    mData.appendByte (uint8_t (value >> 24)) ;
+    mData.appendByte (uint8_t ((value >> 16) & 255)) ;
+    mData.appendByte (uint8_t ((value >> 8) & 255)) ;
+    mData.appendByte (uint8_t (value & 255)) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_Data::setter_appendUIntLE (GGS_U_33__32_ inArgument0
+                                    COMMA_UNUSED_LOCATION_ARGS) {
+  if (inArgument0.isValid ()) {
+    const uint32_t value = inArgument0.u32 () ;
+    mData.appendByte (uint8_t (value & 255)) ;
+    mData.appendByte (uint8_t ((value >> 8) & 255)) ;
+    mData.appendByte (uint8_t ((value >> 16) & 255)) ;
+    mData.appendByte (uint8_t (value >> 24)) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_Data::setter_appendUTF_38_String (GGS_String inString
+                                           COMMA_UNUSED_LOCATION_ARGS) {
+  if (inString.isValid ()) {
+    const String s = inString.stringValue () ;
+    for (int32_t i=0 ; i<s.length () ; i++) {
+      const utf32 c = s.charAtIndex (i COMMA_HERE) ;
+      char sequence [5] ;
+      const int32_t n = UTF8StringFromUTF32Character (c, sequence) ;
+      for (int32_t j=0 ; j<n ; j++) {
+        mData.appendByte ((uint8_t) sequence [j]) ;
+      }
+    }
+    mData.appendByte (0) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_Data::setter_appendData (GGS_Data inData
+                                  COMMA_UNUSED_LOCATION_ARGS) {
+  if (inData.isValid ()) {
+    mData.appendData (inData.mData) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_Data::method_writeToFileWhenDifferentContents (GGS_String inFilePath,
+                                                        GGS_Bool & outFileWritten,
+                                                        Compiler * inCompiler
+                                                        COMMA_LOCATION_ARGS) const {
+  outFileWritten.drop () ;
+  if (inFilePath.isValid ()) {
+    bool needToWrite = true ;
+    const bool fileAlreadyExists = FileManager::fileExistsAtPath (inFilePath.stringValue ()) ;
+    if (fileAlreadyExists) {
+      inCompiler->logFileRead (inFilePath.stringValue ()) ;
+      U8Data binaryData ;
+      FileManager::binaryDataWithContentOfFile (inFilePath.stringValue (), binaryData) ;
+      needToWrite = mData != binaryData ;
+    }
+    outFileWritten = GGS_Bool (needToWrite) ;
+    if (needToWrite) {
+      if (Compiler::performGeneration ()) {
+        const bool verboseOptionOn = !gBuildOption_quiet.mValue ;
+        bool ok = FileManager::makeDirectoryIfDoesNotExist (inFilePath.stringValue ().deletingLastPathComponent ()) ;
+        if (!ok) {
+          String message ;
+          message.appendCString ("cannot create '") ;
+          message.appendString (inFilePath.stringValue ()) ;
+          message.appendCString ("' directory") ;
+          inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;
+          outFileWritten.drop () ;
+        }else{
+          ok = FileManager::writeBinaryDataToFile (mData, inFilePath.stringValue ()) ;
+          if (ok && verboseOptionOn && fileAlreadyExists) {
+            ggs_printFileOperationSuccess (String ("Replaced '") + inFilePath.stringValue () + "'.\n") ;
+          }else if (ok && verboseOptionOn && ! fileAlreadyExists) {
+            ggs_printFileCreationSuccess (String ("Created '") + inFilePath.stringValue () + "'.\n") ;
+          }else if (! ok) {
+            String message ;
+            message.appendCString ("cannot write '") ;
+            message.appendString (inFilePath.stringValue ()) ;
+            message.appendCString ("' file") ;
+            inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;
+            outFileWritten.drop () ;
+          }
+        }
+      }else{
+        ggs_printWarning (inCompiler, SourceTextInString (), IssueWithFixIt (), String ("Need to write '") + inFilePath.stringValue () + "'." COMMA_HERE) ;
+      }
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_Data::method_writeToFile (GGS_String inFilePath,
+                                   Compiler * inCompiler
+                                   COMMA_LOCATION_ARGS) const {
+  if (inFilePath.isValid ()) {
+    const String filePath = inFilePath.stringValue () ;
+    if (filePath.length () == 0) {
+      inCompiler->onTheFlyRunTimeError ("'@data writeToFile' modifier invoked with empty file path argument" COMMA_THERE) ;
+    }else if (! Compiler::performGeneration ()) {
+      ggs_printWarning (inCompiler, SourceTextInString (), IssueWithFixIt (), String ("Need to write '") + filePath + "'." COMMA_HERE) ;
+    }else{
+      const bool fileAlreadyExists = FileManager::fileExistsAtPath (filePath) ;
+      const bool verboseOptionOn = true ;
+      FileManager::makeDirectoryIfDoesNotExist (filePath.deletingLastPathComponent()) ;
+      BinaryFileWrite binaryFile (filePath) ;
+      if (! binaryFile.isOpened ()) {
+        String s ;
+        s.appendCString ("'@data writeToFile': cannot open '") ;
+        s.appendString (filePath) ;
+        s.appendCString ("' file in write mode") ;
+        inCompiler->onTheFlyRunTimeError (s.cString () COMMA_THERE) ;
+      }else{
+        binaryFile.appendData (mData) ;
+        const bool ok = binaryFile.close () ;
+        if (ok && verboseOptionOn && fileAlreadyExists) {
+          ggs_printFileOperationSuccess (String ("Replaced '") + filePath + "'.\n") ;
+        }else if (ok && verboseOptionOn && ! fileAlreadyExists) {
+          ggs_printFileCreationSuccess (String ("Created '") + filePath + "'.\n") ;
+        }else if (! ok) {
+          String message ;
+          message.appendCString ("cannot write '") ;
+          message.appendString (filePath) ;
+          message.appendCString ("' file") ;
+          inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;
+        }
+      }
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_Data::method_writeToExecutableFile (GGS_String inFilePath,
+                                             Compiler * inCompiler
+                                             COMMA_LOCATION_ARGS) const {
+  if (inFilePath.isValid ()) {
+    const String filePath = inFilePath.stringValue () ;
+    if (filePath.length () == 0) {
+      inCompiler->onTheFlyRunTimeError ("'@data writeToFile' modifier invoked with empty file path argument" COMMA_THERE) ;
+    }else if (! Compiler::performGeneration ()) {
+      ggs_printWarning (inCompiler, SourceTextInString (), IssueWithFixIt (), String ("Need to write '") + filePath + "'." COMMA_HERE) ;
+    }else{
+      const bool fileAlreadyExists = FileManager::fileExistsAtPath (filePath) ;
+      const bool verboseOptionOn = true ;
+      FileManager::makeDirectoryIfDoesNotExist (filePath.deletingLastPathComponent()) ;
+      BinaryFileWrite binaryFile (filePath) ;
+      if (! binaryFile.isOpened ()) {
+        String s ;
+        s.appendCString ("'@data writeToExecutableFile': cannot open '") ;
+        s.appendString (filePath) ;
+        s.appendCString ("' file in write mode") ;
+        inCompiler->onTheFlyRunTimeError (s.cString () COMMA_THERE) ;
+      }else{
+        binaryFile.appendData (mData) ;
+        const bool ok = binaryFile.close () ;
+        FileManager::makeFileExecutable (filePath) ;
+        if (ok && verboseOptionOn && fileAlreadyExists) {
+          ggs_printFileOperationSuccess (String ("Replaced '") + filePath + "'.\n") ;
+        }else if (ok && verboseOptionOn && ! fileAlreadyExists) {
+          ggs_printFileOperationSuccess (String ("Created '") + filePath + "'.\n") ;
+        }else if (! ok) {
+          String message ;
+          message.appendCString ("cannot write '") ;
+          message.appendString (filePath) ;
+          message.appendCString ("' file") ;
+          inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;
+        }
+      }
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//     Enumerator_data class
+//
+//--------------------------------------------------------------------------------------------------
+
+#ifdef PRAGMA_MARK_ALLOWED
+  #pragma mark Enumerator_data
+#endif
+
+//--------------------------------------------------------------------------------------------------
+
+UpEnumerator_Data::UpEnumerator_Data (const GGS_Data & inOperand) :
+mArray (inOperand.isValid () ? inOperand.mData : U8Data ()),
+mIndex (0) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_U_38_ UpEnumerator_Data::current (LOCATION_ARGS) const {
+  return GGS_U_38_ (mArray (mIndex COMMA_THERE)) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+DownEnumerator_Data::DownEnumerator_Data (const GGS_Data & inOperand) :
+mArray (inOperand.isValid () ? inOperand.mData : U8Data ()),
+mIndex (inOperand.isValid () ? (inOperand.mData.count () - 1) : -1) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_U_38_ DownEnumerator_Data::current (LOCATION_ARGS) const {
+  return GGS_U_38_ (mArray (mIndex COMMA_THERE)) ;
+}
+
+//--------------------------------------------------------------------------------------------------

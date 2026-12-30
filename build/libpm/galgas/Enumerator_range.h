@@ -12,25 +12,25 @@
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_range ;
-class GGS_u_33__32_ ;
+class GGS_Range ;
+class GGS_U_33__32_ ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator_range final {
+class UpEnumerator_Range final {
 //--- Constructor
-  public: UpEnumerator_range (const GGS_range & inEnumeratedRange) ;
+  public: UpEnumerator_Range (const GGS_Range & inEnumeratedRange) ;
 
 //--- No copy
-  private: UpEnumerator_range (const UpEnumerator_range &) = delete ;
-  private: UpEnumerator_range & operator = (const UpEnumerator_range &) = delete ;
+  private: UpEnumerator_Range (const UpEnumerator_Range &) = delete ;
+  private: UpEnumerator_Range & operator = (const UpEnumerator_Range &) = delete ;
 
 //--- 
   public: bool hasCurrentObject (void) const ;
   public: void gotoNextObject (void) ;
 
 //--- Current element access
-  public: GGS_u_33__32_ current (LOCATION_ARGS) const ;
+  public: GGS_U_33__32_ current (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const bool mIsValid ;
@@ -41,20 +41,20 @@ class UpEnumerator_range final {
 
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator_range final {
+class DownEnumerator_Range final {
 //--- Constructor
-  public: DownEnumerator_range (const GGS_range & inEnumeratedRange) ;
+  public: DownEnumerator_Range (const GGS_Range & inEnumeratedRange) ;
 
 //--- No copy
-  private: DownEnumerator_range (const DownEnumerator_range &) = delete ;
-  private: DownEnumerator_range & operator = (const DownEnumerator_range &) = delete ;
+  private: DownEnumerator_Range (const DownEnumerator_Range &) = delete ;
+  private: DownEnumerator_Range & operator = (const DownEnumerator_Range &) = delete ;
 
 //--- 
   public: bool hasCurrentObject (void) const ;
   public: void gotoNextObject (void) ;
 
 //--- Current element access
-  public: GGS_u_33__32_ current (LOCATION_ARGS) const ;
+  public: GGS_U_33__32_ current (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const bool mIsValid ;

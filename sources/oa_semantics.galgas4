@@ -5,16 +5,16 @@
 //---------------------------------------------------------------------------*
 
   map @M_processor {
-    public var @u32 mIndex
-    public var @lu32 mStep
+    public var @U32 mIndex
+    public var @LocatedU32 mStep
     #insertSetter insertKey #errorMessage "the processor '%K' has been already declared in %L"
     #searchMethod searchKey #errorMessage "the processor '%K' is not declared"
   }
 
   map @M_network {
-    public var @u32 mIndex
-    public var @bool mCANnetwork
-    public var @lu32 mScalingFactor
+    public var @U32 mIndex
+    public var @Bool mCANnetwork
+    public var @LocatedU32 mScalingFactor
     #insertSetter insertKey #errorMessage "the processor '%K' has been already declared in %L"
     #searchMethod searchKey #errorMessage "the processor '%K' is not declared"
   }
@@ -26,22 +26,22 @@
   }
 
   class @C_canMessageFromMessage : @AC_canMessage {
-    public var @u32 mMessageIndex
+    public var @U32 mMessageIndex
   }
 
   class @C_canMessageFromTask : @AC_canMessage  {
-    public var @u32 mTaskIndex
+    public var @U32 mTaskIndex
   }
 
   map @M_messages {
-    public var @u32 mIndex
-    public var @lu32 mClass // 0 : standard can, 1 : extented can, 2 : van
-    public var @u32 mNetworkIndex
-    public var @lu32 mBytesCount
-    public var @lu32 mPriority
-    public var @lu32 mOffset
-    public var @lu32 mDeadline
-    public var @lu32 mPeriod
+    public var @U32 mIndex
+    public var @LocatedU32 mClass // 0 : standard can, 1 : extented can, 2 : van
+    public var @U32 mNetworkIndex
+    public var @LocatedU32 mBytesCount
+    public var @LocatedU32 mPriority
+    public var @LocatedU32 mOffset
+    public var @LocatedU32 mDeadline
+    public var @LocatedU32 mPeriod
     public var @AC_canMessage mMessageKind
     #insertSetter insertKey #errorMessage "the CAN message '%K' has been already declared in %L"
     #searchMethod searchKey #errorMessage "the CAN message '%K' is not declared"
@@ -54,24 +54,24 @@
   }
 
   class @C_taskDependsFromTask : @AC_task {
-    public var @u32 mTask
-    public var @lu32 mEvery
+    public var @U32 mTask
+    public var @LocatedU32 mEvery
  }
 
   class @C_taskDependsFromMessage : @AC_task {
-    public var @u32 mMessage
-    public var @lu32 mEvery
+    public var @U32 mMessage
+    public var @LocatedU32 mEvery
   }
 
   map @M_tasks {
-    public var @u32 mIndex
-    public var @lu32 mPriority
-    public var @lu32 mOffset
-    public var @lu32 mDeadline
-    public var @lu32 mDurationMin
-    public var @lu32 mDurationMax
-    public var @u32 mProcessor
-    public var @lu32 mPeriod
+    public var @U32 mIndex
+    public var @LocatedU32 mPriority
+    public var @LocatedU32 mOffset
+    public var @LocatedU32 mDeadline
+    public var @LocatedU32 mDurationMin
+    public var @LocatedU32 mDurationMax
+    public var @U32 mProcessor
+    public var @LocatedU32 mPeriod
     public var @AC_task mTaskKind
     #insertSetter insertKey #errorMessage "the task '%K' has been already declared in %L"
     #searchMethod searchKey #errorMessage "the task '%K' is not declared"

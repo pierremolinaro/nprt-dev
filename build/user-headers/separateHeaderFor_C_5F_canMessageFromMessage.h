@@ -9,7 +9,7 @@
 class cPtr_C_5F_canMessageFromMessage : public cPtr_AC_5F_canMessage {
 
 //--------------------------------- Initializers
-  public: void C_5F_canMessageFromMessage_init_21_ (const class GGS_u_33__32_ & inOperand0,
+  public: void C_5F_canMessageFromMessage_init_21_ (const class GGS_U_33__32_ & inOperand0,
                                                     Compiler * inCompiler) ;
 
 
@@ -22,14 +22,14 @@ class cPtr_C_5F_canMessageFromMessage : public cPtr_AC_5F_canMessage {
 
 //--- END OF USER ZONE 2
 //--- Properties
-  public: GGS_u_33__32_ mProperty_mMessageIndex ;
+  public: GGS_U_33__32_ mProperty_mMessageIndex ;
 
 
 //--- Default constructor
   public: cPtr_C_5F_canMessageFromMessage (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_C_5F_canMessageFromMessage (const GGS_u_33__32_ & in_mMessageIndex,
+  public: cPtr_C_5F_canMessageFromMessage (const GGS_U_33__32_ & in_mMessageIndex,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) ;
 
