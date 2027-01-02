@@ -3,7 +3,7 @@
 
 //--- END OF USER ZONE 1
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @C_taskDependsFromMessage class
+// Phase 2: pointer class for C_taskDependsFromMessage class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_C_5F_taskDependsFromMessage : public cPtr_AC_5F_task {
@@ -41,7 +41,7 @@ class cPtr_C_5F_taskDependsFromMessage : public cPtr_AC_5F_task {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@C_taskDependsFromMessage" ; }
+  public: virtual const char * internalDescription (void) const override { return "C_taskDependsFromMessage" ; }
 
 
 

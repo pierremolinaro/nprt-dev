@@ -3,7 +3,7 @@
 
 //--- END OF USER ZONE 1
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @C_canMessageFromMessage class
+// Phase 2: pointer class for C_canMessageFromMessage class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_C_5F_canMessageFromMessage : public cPtr_AC_5F_canMessage {
@@ -37,7 +37,7 @@ class cPtr_C_5F_canMessageFromMessage : public cPtr_AC_5F_canMessage {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@C_canMessageFromMessage" ; }
+  public: virtual const char * internalDescription (void) const override { return "C_canMessageFromMessage" ; }
 
 
 

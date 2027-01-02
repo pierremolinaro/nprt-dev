@@ -1,5 +1,5 @@
 #version : 1.2.0
-#productName : "nprt"
+#productName : nprt
 
 #build-source-with-extension "nprt" #grammar oa_grammar #proc buildProject
 

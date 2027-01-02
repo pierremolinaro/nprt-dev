@@ -149,6 +149,26 @@ GGS_Bool GGS_Char::getter_isdigit (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_Bool GGS_Char::getter_isLowercaseLetter (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
+  if (isValid ()) {
+    result = GGS_Bool (mCharValue.isLowerCaseLetter ()) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_Bool GGS_Char::getter_isUppercaseLetter (UNUSED_LOCATION_ARGS) const {
+  GGS_Bool result ;
+  if (isValid ()) {
+    result = GGS_Bool (mCharValue.isUpperCaseLetter ()) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 GGS_Bool GGS_Char::getter_islower (UNUSED_LOCATION_ARGS) const {
   GGS_Bool result ;
   if (isValid ()) {
@@ -181,7 +201,7 @@ GGS_Bool GGS_Char::getter_isxdigit (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool GGS_Char::getter_isUnicodeLetter (UNUSED_LOCATION_ARGS) const {
+GGS_Bool GGS_Char::getter_isLetter (UNUSED_LOCATION_ARGS) const {
   GGS_Bool result ;
   if (isValid ()) {
     result = GGS_Bool (mCharValue.isLetter ()) ;

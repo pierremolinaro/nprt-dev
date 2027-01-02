@@ -283,19 +283,6 @@ class GGS_String final {
                                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- GALGAS class functions
-  public: static class GGS_String class_func_CppChar (const class GGS_Char & inOperand0
-                                                      COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_String class_func_CppLineComment (LOCATION_ARGS) ;
-
-  public: static class GGS_String class_func_CppSpaceComment (LOCATION_ARGS) ;
-
-  public: static class GGS_String class_func_CppString (const class GGS_String & inOperand0
-                                                        COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_String class_func_CppTitleComment (const class GGS_String & inOperand0
-                                                              COMMA_LOCATION_ARGS) ;
-
   public: static class GGS_String class_func_componentsJoinedByString (const class GGS__5B_String_5D_ & inOperand0,
                                                                        const class GGS_String & inOperand1
                                                                        COMMA_LOCATION_ARGS) ;
@@ -1176,17 +1163,17 @@ class GGS_BigInt final {
 
   public: class GGS__5B_U_36__34__5D_ getter_extract_36__34_ForUnsignedRepresentation (LOCATION_ARGS) const ;
 
-  public: class GGS__5B_U_33__32__5D_ getter_extract_38_ForSignedRepresentation (LOCATION_ARGS) const ;
+  public: class GGS__5B_U_38__5D_ getter_extract_38_ForSignedRepresentation (LOCATION_ARGS) const ;
 
-  public: class GGS__5B_U_33__32__5D_ getter_extract_38_ForUnsignedRepresentation (LOCATION_ARGS) const ;
+  public: class GGS__5B_U_38__5D_ getter_extract_38_ForUnsignedRepresentation (LOCATION_ARGS) const ;
 
-  public: class GGS_Bool getter_fitsInSInt (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_fitsInS_33__32_ (LOCATION_ARGS) const ;
 
-  public: class GGS_Bool getter_fitsInSInt_36__34_ (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_fitsInS_36__34_ (LOCATION_ARGS) const ;
 
-  public: class GGS_Bool getter_fitsInUInt (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_fitsInU_33__32_ (LOCATION_ARGS) const ;
 
-  public: class GGS_Bool getter_fitsInUInt_36__34_ (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_fitsInU_36__34_ (LOCATION_ARGS) const ;
 
   public: class GGS_String getter_hexString (LOCATION_ARGS) const ;
 
@@ -1663,9 +1650,11 @@ class GGS_Char final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_Bool getter_isUnicodeCommand (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_isLetter (LOCATION_ARGS) const ;
 
-  public: class GGS_Bool getter_isUnicodeLetter (LOCATION_ARGS) const ;
+  public: class GGS_Bool getter_isLowercaseLetter (LOCATION_ARGS) const ;
+
+  public: class GGS_Bool getter_isUnicodeCommand (LOCATION_ARGS) const ;
 
   public: class GGS_Bool getter_isUnicodeMark (LOCATION_ARGS) const ;
 
@@ -1676,6 +1665,8 @@ class GGS_Char final {
   public: class GGS_Bool getter_isUnicodeSeparator (LOCATION_ARGS) const ;
 
   public: class GGS_Bool getter_isUnicodeSymbol (LOCATION_ARGS) const ;
+
+  public: class GGS_Bool getter_isUppercaseLetter (LOCATION_ARGS) const ;
 
   public: class GGS_Bool getter_isalnum (LOCATION_ARGS) const ;
 
@@ -1714,7 +1705,7 @@ class GGS_Char final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   Phase 1: @Data enumerator
+//   Phase 1: Data enumerator
 //--------------------------------------------------------------------------------------------------
 
 class UpEnumerator_Data final {
@@ -1759,7 +1750,7 @@ class DownEnumerator_Data final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   @Data type
+//   Data type
 //--------------------------------------------------------------------------------------------------
 
 class GGS_Data final {
@@ -2182,9 +2173,9 @@ class GGS_Location {
   public: class GGS_String getter_startLocationString (Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_Location getter_union (const class GGS_Location & constinOperand0,
-                                           Compiler * inCompiler
-                                           COMMA_LOCATION_ARGS) const ;
+  public: class GGS_Location getter_unioning (const class GGS_Location & constinOperand0,
+                                              Compiler * inCompiler
+                                              COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
@@ -2741,7 +2732,7 @@ class GGS_U_33__32_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @StringSet
+// Phase 1: StringSet
 //--------------------------------------------------------------------------------------------------
 //  SharedStringMapNode
 //--------------------------------------------------------------------------------------------------
@@ -2886,7 +2877,7 @@ class DownEnumerator_StringSet final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   @StringSet type
+//   StringSet type
 //--------------------------------------------------------------------------------------------------
 
 class GGS_StringSet final {
@@ -2980,7 +2971,7 @@ class GGS_StringSet final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   @Timer type
+//   Timer type
 //--------------------------------------------------------------------------------------------------
 
 class GGS_Timer final {
@@ -3031,7 +3022,7 @@ class GGS_Timer final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// @Application package
+// Application package
 //--------------------------------------------------------------------------------------------------
 
 class GGS_Application final {
@@ -3586,7 +3577,7 @@ class GGS__5B_String_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LocatedString struct
+// Phase 1: LocatedString struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LocatedString final {
@@ -4005,7 +3996,180 @@ class GGS__5B_U_33__32__5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LocatedBool struct
+// Phase 1: [U8] array
+//--------------------------------------------------------------------------------------------------
+
+class DownEnumerator__5B_U_38__5D_ final {
+//--- Constructor
+  public: DownEnumerator__5B_U_38__5D_ (const class GGS__5B_U_38__5D_ & inOperand) ;
+
+//--- No copy
+  private: DownEnumerator__5B_U_38__5D_ (const DownEnumerator__5B_U_38__5D_ &) = delete ;
+  private: DownEnumerator__5B_U_38__5D_ & operator = (const DownEnumerator__5B_U_38__5D_ &) = delete ;
+
+//---
+  public: inline bool hasCurrentObject (void) const { return mCurrent >= 0 ; }
+
+//---
+  public: inline void gotoNextObject (void) { mCurrent -= 1 ; }
+  public: inline int32_t index (void) { return mCurrent ; }
+
+//--- Current element access
+  public: class GGS_U_38_ current (LOCATION_ARGS) const ;
+
+//---- Properties
+  private: const GenericArray <GGS_U_38_> mSharedArray ;
+  private: int32_t mCurrent ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class UpEnumerator__5B_U_38__5D_ final {
+//--- Constructor
+  public: UpEnumerator__5B_U_38__5D_ (const class GGS__5B_U_38__5D_ & inOperand) ;
+
+//--- No copy
+  private: UpEnumerator__5B_U_38__5D_ (const UpEnumerator__5B_U_38__5D_ &) = delete ;
+  private: UpEnumerator__5B_U_38__5D_ & operator = (const UpEnumerator__5B_U_38__5D_ &) = delete ;
+
+//---
+  public: inline bool hasCurrentObject (void) const { return mCurrent < mSharedArray.count () ; }
+
+//---
+  public: inline void gotoNextObject (void) { mCurrent += 1 ; }
+
+//---
+  public: inline void rewind (void) { mCurrent = 0 ; }
+  public: inline int32_t index (void) { return mCurrent ; }
+
+//--- Current element access
+  public: class GGS_U_38_ current (LOCATION_ARGS) const ;
+
+//---- Properties
+  private: const GenericArray <GGS_U_38_> mSharedArray ;
+  private: int32_t mCurrent ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class GGS__5B_U_38__5D_ final {
+//--------------------------------- Private property
+  private: GenericArray <GGS_U_38_> mSharedArray ;
+  private: bool mIsValid ;
+
+//--------------------------------- Default constructor
+  public: GGS__5B_U_38__5D_ (void) ;
+
+//--------------------------------- Handle copy
+  public: GGS__5B_U_38__5D_ (const GGS__5B_U_38__5D_ & inSource) ;
+  public: GGS__5B_U_38__5D_ & operator = (const GGS__5B_U_38__5D_ & inSource) ;
+
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_U_38__5D_ ;
+ friend class DownEnumerator__5B_U_38__5D_ ;
+
+//--------------------------------- Direct access
+  public: void removeAll (void) ;
+  public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
+
+//--- Methods that every type should implement
+  public: bool isValid (void) const { return mIsValid ; }
+
+  public: void drop (void) ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS__5B_U_38__5D_ init (LOCATION_ARGS) ;
+
+//--------------------------------- += operator
+  public: void plusAssignOperation (const GGS__5B_U_38__5D_ inOperand,
+                                    Compiler * inCompiler
+                                    COMMA_LOCATION_ARGS) ;
+
+//--------------------------------- ++= operator
+  public: void plusPlusAssignOperation (const GGS_U_38_ & inOperand
+                                        COMMA_LOCATION_ARGS) ;
+//--------------------------------- + operator
+  public: GGS__5B_U_38__5D_ add_operation (const GGS__5B_U_38__5D_ & inOperand,
+                                           Compiler * inCompiler
+                                           COMMA_LOCATION_ARGS) const ;
+
+//--------------------------------- 'description' getter
+  public: GGS_String getter_description (LOCATION_ARGS) const ;
+
+
+//--------------------------------- Setters
+  public: void setter_append (class GGS_U_38_ constinArgument0,
+                              Compiler * inCompiler
+                              COMMA_LOCATION_ARGS) ;
+
+  public: void setter_insert (class GGS_U_38_ constinArgument0,
+                              class GGS_U_33__32_ constinArgument1,
+                              Compiler * inCompiler
+                              COMMA_LOCATION_ARGS) ;
+
+  public: void setter_remove (class GGS_U_38_ & outArgument0,
+                              class GGS_U_33__32_ constinArgument1,
+                              Compiler * inCompiler
+                              COMMA_LOCATION_ARGS) ;
+
+  public: void setter_removeAll (Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) ;
+
+  public: void setter_removeFirst (class GGS_U_38_ & outArgument0,
+                                   Compiler * inCompiler
+                                   COMMA_LOCATION_ARGS) ;
+
+  public: void setter_removeLast (class GGS_U_38_ & outArgument0,
+                                  Compiler * inCompiler
+                                  COMMA_LOCATION_ARGS) ;
+
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+  public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
+
+  public: class GGS_U_38_ getter_first (Compiler * inCompiler
+                                        COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_U_38_ getter_last (Compiler * inCompiler
+                                       COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_U_38__5D_ getter_removingFirst (const class GGS_U_33__32_ & constinOperand0,
+                                                        Compiler * inCompiler
+                                                        COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_U_38__5D_ getter_removingLast (const class GGS_U_33__32_ & constinOperand0,
+                                                       Compiler * inCompiler
+                                                       COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_U_38__5D_ getter_sublist (const class GGS_U_33__32_ & constinOperand0,
+                                                  const class GGS_U_33__32_ & constinOperand1,
+                                                  Compiler * inCompiler
+                                                  COMMA_LOCATION_ARGS) const ;
+
+
+//--------------------------------- Read subcripts
+  public: class GGS_U_38_ readSubscript__3F_ (const class GGS_U_33__32_ & in0,
+                                              Compiler * inCompiler
+                                              COMMA_LOCATION_ARGS) const ;
+
+
+
+//--------------------------------- Write subcripts
+  public: void writeSubscript__3F_ (const class GGS_U_33__32_ in0,
+                                    const class GGS_U_38_ inValue,
+                                    Compiler * inCompiler
+                                    COMMA_LOCATION_ARGS) ;
+
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: LocatedBool struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LocatedBool final {
@@ -4078,7 +4242,7 @@ class GGS_LocatedBool final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LocatedBigInt struct
+// Phase 1: LocatedBigInt struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LocatedBigInt final {
@@ -4151,7 +4315,7 @@ class GGS_LocatedBigInt final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LocatedChar struct
+// Phase 1: LocatedChar struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LocatedChar final {
@@ -4224,7 +4388,7 @@ class GGS_LocatedChar final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LocatedF64 struct
+// Phase 1: LocatedF64 struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LocatedF_36__34_ final {
@@ -4297,7 +4461,7 @@ class GGS_LocatedF_36__34_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LocatedS32 struct
+// Phase 1: LocatedS32 struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LocatedS_33__32_ final {
@@ -4370,7 +4534,7 @@ class GGS_LocatedS_33__32_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LocatedS64 struct
+// Phase 1: LocatedS64 struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LocatedS_36__34_ final {
@@ -4443,7 +4607,7 @@ class GGS_LocatedS_36__34_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LocatedU32 struct
+// Phase 1: LocatedU32 struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LocatedU_33__32_ final {
@@ -4516,7 +4680,7 @@ class GGS_LocatedU_33__32_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LocatedU64 struct
+// Phase 1: LocatedU64 struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LocatedU_36__34_ final {
@@ -4589,7 +4753,7 @@ class GGS_LocatedU_36__34_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @Range struct
+// Phase 1: Range struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_Range final {
@@ -4704,10 +4868,10 @@ extern StringCommandLineOption gBuildOption_outputKeywordList ;
 extern StringCommandLineOption gBuildOption_mode ;
 
 //--------------------------------------------------------------------------------------------------
-//   Package buildOptionValue
+//   Package BuildOptionValue
 //--------------------------------------------------------------------------------------------------
 
-class GGS_buildOptionValue  {
+class GGS_BuildOptionValue  {
 
 //-- Start of package generic part
 
@@ -4747,10 +4911,10 @@ class GGS_buildOptionValue  {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   Package buildOptionInvocationString
+//   Package BuildOptionInvocationString
 //--------------------------------------------------------------------------------------------------
 
-class GGS_buildOptionInvocationString  {
+class GGS_BuildOptionInvocationString  {
 
 //-- Start of package generic part
 
@@ -4853,7 +5017,7 @@ class GGS_BigInt_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @StringString struct
+// Phase 1: StringString struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_StringString final {

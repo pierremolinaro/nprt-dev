@@ -3,7 +3,7 @@
 
 //--- END OF USER ZONE 1
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @AC_canMessage class
+// Phase 2: pointer class for AC_canMessage class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_AC_5F_canMessage : public AbstractStrongPtrClass {

@@ -72,11 +72,12 @@ struct ProjectDocumentView : View {
     }detail: {
       self.detailView
       .toolbar {
-         ToolbarItemGroup (placement: .principal) {
-           if let fileNodeID = self.mRootDirectoryNode.mSelectedFileNodeID {
-             Text (self.mRootDirectoryNode.fileLastPathComponent (forNodeID: fileNodeID)).font (Font (NSFont.titleBarFont(ofSize: 0)))
-             if self.mRootDirectoryNode.isFileEdited (forNodeID: fileNodeID) {
-               Text (" — Edited").font (Font (NSFont.titleBarFont(ofSize: 0)))
+        ToolbarItemGroup (placement: .principal) {
+          self.sidebarViewToolbar ()
+          if let fileNodeID = self.mRootDirectoryNode.mSelectedFileNodeID {
+            Text (self.mRootDirectoryNode.fileLastPathComponent (forNodeID: fileNodeID)).font (Font (NSFont.titleBarFont(ofSize: 0)))
+            if self.mRootDirectoryNode.isFileEdited (forNodeID: fileNodeID) {
+              Text (" — Edited").font (Font (NSFont.titleBarFont(ofSize: 0)))
             }
           }
         }
@@ -165,7 +166,7 @@ struct ProjectDocumentView : View {
       }
     }
 //    .toolbar (removing: .sidebarToggle)
-    .toolbar { self.sidebarViewToolbar () }
+//    .toolbar { self.sidebarViewToolbar () }
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -189,9 +190,10 @@ struct ProjectDocumentView : View {
 
   @ViewBuilder private func sidebarViewToolbar () -> some View {
     if self.mProjectCompiler.isCompilingProject {
-      ProgressView ().progressViewStyle (.circular).controlSize (.small)
+      ProgressView ().progressViewStyle (.circular).controlSize (.small).frame (width: 48)
     }else{
       Button (action: self.compileProject) { Label ("Compile", systemImage: "hammer") }
+      .frame (width: 48)
       .help (LocalizedStringKey ("Compile the project"))
     }
     Button (action: self.mProjectCompiler.cancelCompilation) { Label ("Stop", systemImage: "stop.circle") }

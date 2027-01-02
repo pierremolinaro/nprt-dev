@@ -144,7 +144,7 @@ GGS_U_33__32_ GGS_BigInt::getter_bitCountForUnsignedRepresentation (UNUSED_LOCAT
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool GGS_BigInt::getter_fitsInUInt (UNUSED_LOCATION_ARGS) const {
+GGS_Bool GGS_BigInt::getter_fitsInU_33__32_ (UNUSED_LOCATION_ARGS) const {
   GGS_Bool result ;
   if (isValid ()) {
     result = GGS_Bool (mValue.fitsInUInt32 ()) ;
@@ -154,7 +154,7 @@ GGS_Bool GGS_BigInt::getter_fitsInUInt (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool GGS_BigInt::getter_fitsInSInt (UNUSED_LOCATION_ARGS) const {
+GGS_Bool GGS_BigInt::getter_fitsInS_33__32_ (UNUSED_LOCATION_ARGS) const {
   GGS_Bool result ;
   if (isValid ()) {
     result = GGS_Bool (mValue.fitsInSInt32 ()) ;
@@ -164,7 +164,7 @@ GGS_Bool GGS_BigInt::getter_fitsInSInt (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool GGS_BigInt::getter_fitsInUInt_36__34_ (UNUSED_LOCATION_ARGS) const {
+GGS_Bool GGS_BigInt::getter_fitsInU_36__34_ (UNUSED_LOCATION_ARGS) const {
   GGS_Bool result ;
   if (isValid ()) {
     result = GGS_Bool (mValue.fitsInUInt64 ()) ;
@@ -174,7 +174,7 @@ GGS_Bool GGS_BigInt::getter_fitsInUInt_36__34_ (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool GGS_BigInt::getter_fitsInSInt_36__34_ (UNUSED_LOCATION_ARGS) const {
+GGS_Bool GGS_BigInt::getter_fitsInS_36__34_ (UNUSED_LOCATION_ARGS) const {
   GGS_Bool result ;
   if (isValid ()) {
     result = GGS_Bool (mValue.fitsInSInt64 ()) ;
@@ -204,14 +204,14 @@ GGS_S_33__32_ GGS_BigInt::getter_sign (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_U_33__32__5D_ GGS_BigInt::getter_extract_38_ForUnsignedRepresentation (LOCATION_ARGS) const {
-  GGS__5B_U_33__32__5D_ result ;
+GGS__5B_U_38__5D_ GGS_BigInt::getter_extract_38_ForUnsignedRepresentation (LOCATION_ARGS) const {
+  GGS__5B_U_38__5D_ result ;
   if (isValid ()) {
     GenericUniqueArray <uint8_t> valueArray ;
     mValue.extractBytesForUnsignedRepresentation (valueArray) ;
-    result = GGS__5B_U_33__32__5D_::init (THERE) ;
+    result = GGS__5B_U_38__5D_::init (THERE) ;
     for (int32_t i=0 ; i<valueArray.count () ; i++) {
-      result.plusPlusAssignOperation (GGS_U_33__32_ (valueArray (i COMMA_HERE)) COMMA_HERE) ;
+      result.plusPlusAssignOperation (GGS_U_38_ (valueArray (i COMMA_HERE)) COMMA_HERE) ;
     }
   }
   return result ;
@@ -219,14 +219,14 @@ GGS__5B_U_33__32__5D_ GGS_BigInt::getter_extract_38_ForUnsignedRepresentation (L
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_U_33__32__5D_ GGS_BigInt::getter_extract_38_ForSignedRepresentation (LOCATION_ARGS) const {
-  GGS__5B_U_33__32__5D_ result ;
+GGS__5B_U_38__5D_ GGS_BigInt::getter_extract_38_ForSignedRepresentation (LOCATION_ARGS) const {
+  GGS__5B_U_38__5D_ result ;
   if (isValid ()) {
     GenericUniqueArray <uint8_t> valueArray ;
     mValue.extractBytesForSignedRepresentation (valueArray) ;
-    result = GGS__5B_U_33__32__5D_::init (THERE) ;
+    result = GGS__5B_U_38__5D_::init (THERE) ;
     for (int32_t i=0 ; i<valueArray.count () ; i++) {
-      result.plusPlusAssignOperation (GGS_U_33__32_ (valueArray (i COMMA_HERE)) COMMA_HERE) ;
+      result.plusPlusAssignOperation (GGS_U_38_ (valueArray (i COMMA_HERE)) COMMA_HERE) ;
     }
   }
   return result ;

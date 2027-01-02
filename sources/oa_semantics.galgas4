@@ -4,82 +4,82 @@
 //                                                                           *
 //---------------------------------------------------------------------------*
 
-  map @M_processor {
-    public var @U32 mIndex
-    public var @LocatedU32 mStep
+  map M_processor {
+    public var mIndex : U32
+    public var mStep : LocatedU32
     #insertSetter insertKey #errorMessage "the processor '%K' has been already declared in %L"
-    #searchMethod searchKey #errorMessage "the processor '%K' is not declared"
+    #searchProc searchKey #errorMessage "the processor '%K' is not declared"
   }
 
-  map @M_network {
-    public var @U32 mIndex
-    public var @Bool mCANnetwork
-    public var @LocatedU32 mScalingFactor
+  map M_network {
+    public var mIndex : U32
+    public var mCANnetwork : Bool
+    public var mScalingFactor : LocatedU32
     #insertSetter insertKey #errorMessage "the processor '%K' has been already declared in %L"
-    #searchMethod searchKey #errorMessage "the processor '%K' is not declared"
+    #searchProc searchKey #errorMessage "the processor '%K' is not declared"
   }
 
-  abstract class @AC_canMessage #generatedInSeparateFile {
+  abstract class AC_canMessage #generatedInSeparateFile {
   }
 
-  class @C_canIndependantMessage : @AC_canMessage  {
+  class C_canIndependantMessage : AC_canMessage  {
   }
 
-  class @C_canMessageFromMessage : @AC_canMessage {
-    public var @U32 mMessageIndex
+  class C_canMessageFromMessage : AC_canMessage {
+    public var mMessageIndex : U32
   }
 
-  class @C_canMessageFromTask : @AC_canMessage  {
-    public var @U32 mTaskIndex
+  class C_canMessageFromTask : AC_canMessage  {
+    public var mTaskIndex : U32
   }
 
-  map @M_messages {
-    public var @U32 mIndex
-    public var @LocatedU32 mClass // 0 : standard can, 1 : extented can, 2 : van
-    public var @U32 mNetworkIndex
-    public var @LocatedU32 mBytesCount
-    public var @LocatedU32 mPriority
-    public var @LocatedU32 mOffset
-    public var @LocatedU32 mDeadline
-    public var @LocatedU32 mPeriod
-    public var @AC_canMessage mMessageKind
+  map M_messages {
+    public var mIndex : U32
+    public var mClass : LocatedU32 // 0 : standard can, 1 : extented can, 2 : van
+    public var mNetworkIndex : U32
+    public var mBytesCount : LocatedU32
+    public var mPriority : LocatedU32
+    public var mOffset : LocatedU32
+    public var mDeadline : LocatedU32
+    public var mPeriod : LocatedU32
+    public var mMessageKind : AC_canMessage
     #insertSetter insertKey #errorMessage "the CAN message '%K' has been already declared in %L"
-    #searchMethod searchKey #errorMessage "the CAN message '%K' is not declared"
+    #searchProc searchKey #errorMessage "the CAN message '%K' is not declared"
   }
 
-  abstract class @AC_task #generatedInSeparateFile {
+  abstract class AC_task #generatedInSeparateFile {
   }
 
-  class @C_independantTask : @AC_task  {
+  class C_independantTask : AC_task  {
   }
 
-  class @C_taskDependsFromTask : @AC_task {
-    public var @U32 mTask
-    public var @LocatedU32 mEvery
+  class C_taskDependsFromTask : AC_task {
+    public var mTask : U32
+    public var mEvery : LocatedU32
  }
 
-  class @C_taskDependsFromMessage : @AC_task {
-    public var @U32 mMessage
-    public var @LocatedU32 mEvery
+  class C_taskDependsFromMessage : AC_task {
+    public var mMessage : U32
+    public var mEvery : LocatedU32
   }
 
-  map @M_tasks {
-    public var @U32 mIndex
-    public var @LocatedU32 mPriority
-    public var @LocatedU32 mOffset
-    public var @LocatedU32 mDeadline
-    public var @LocatedU32 mDurationMin
-    public var @LocatedU32 mDurationMax
-    public var @U32 mProcessor
-    public var @LocatedU32 mPeriod
-    public var @AC_task mTaskKind
+  map M_tasks {
+    public var mIndex : U32
+    public var mPriority : LocatedU32
+    public var mOffset : LocatedU32
+    public var mDeadline : LocatedU32
+    public var mDurationMin : LocatedU32
+    public var mDurationMax : LocatedU32
+    public var mProcessor : U32
+    public var mPeriod : LocatedU32
+    public var mTaskKind : AC_task
     #insertSetter insertKey #errorMessage "the task '%K' has been already declared in %L"
-    #searchMethod searchKey #errorMessage "the task '%K' is not declared"
+    #searchProc searchKey #errorMessage "the task '%K' is not declared"
   }
 
 extern proc performComputations
-  (?!@M_processor outProcessorMap,
-  ?!@M_network outNetworkMap,
-  ?!@M_messages outMessagesMap,
-  ?!@M_tasks outTaskMap)
+  (?!outProcessorMap : M_processor,
+  ?!outNetworkMap : M_network,
+  ?!outMessagesMap : M_messages,
+  ?!outTaskMap : M_tasks)
 

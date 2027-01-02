@@ -154,59 +154,6 @@ GGS_String GGS_String::class_func_newWithStdIn (UNUSED_LOCATION_ARGS) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_String::class_func_CppChar (const GGS_Char & inCharacter
-                                                 COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_String result ;
-  if (inCharacter.isValid ()) {
-    String s ;
-    s.appendStringAsCLiteralCharConstant (inCharacter.charValue ()) ;
-    result = GGS_String (s) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_String GGS_String::class_func_CppLineComment (UNUSED_LOCATION_ARGS) {
-  String s ; s.appendCppHyphenLineComment () ;
-  return GGS_String (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_String GGS_String::class_func_CppTitleComment (const GGS_String & inTitle
-                                                         COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_String result ;
-  if (inTitle.isValid ()) {
-    String s ;
-    s.appendCppTitleComment (inTitle.mString) ;
-    result = GGS_String (s) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_String GGS_String::class_func_CppSpaceComment (UNUSED_LOCATION_ARGS) {
-  String s ; s.appendCppSpaceLineComment () ;
-  return GGS_String (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_String GGS_String::class_func_CppString (const GGS_String & inString
-                                             COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_String result ;
-  if (inString.isValid ()) {
-    String s ;
-    s.appendStringAsCLiteralStringConstant (inString.mString) ;
-    result = GGS_String (s) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 #if COMPILE_FOR_WINDOWS == 0
   GGS_String GGS_String::class_func_homeDirectory (UNUSED_LOCATION_ARGS) {
     return GGS_String (getpwuid (getuid ())->pw_dir) ;

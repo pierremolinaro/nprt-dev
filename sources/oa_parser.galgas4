@@ -9,18 +9,18 @@ syntax oa_parser : oa_scanner {
 rule <axiome> ()
 
 rule <axiome> () {
-  var @M_processor outProcessorMap = @M_processor ()
-  var @M_network outNetworkMap = @M_network ()
-  var @M_messages outMessagesMap = @M_messages ()
-  var @M_tasks outTaskMap = @M_tasks ()
+  var outProcessorMap : M_processor = M_processor ()
+  var outNetworkMap : M_network = M_network ()
+  var outMessagesMap : M_messages = M_messages ()
+  var outTaskMap : M_tasks = M_tasks ()
   $system$
   repeat
   while
     $processor$
     $identifier$ (?let processorName)
-    let @LocatedU32 step
+    let step : LocatedU32
     select
-     step = @LocatedU32 ( 1, @Location.here)
+     step = LocatedU32 ( 1, Location.here)
     or
       $scalingfactor$
       $literal_integer$ (? step)
@@ -31,7 +31,7 @@ rule <axiome> () {
     !?outProcessorMap.insertKey (processorName, outProcessorMap.count, step)
     $;$
   while
-    let @Bool network
+    let network : Bool
     select
       $can$
       network = true
@@ -41,9 +41,9 @@ rule <axiome> () {
     end
     $network$
     $identifier$ (?let networkName)
-    let @LocatedU32 factor
+    let factor : LocatedU32
     select
-     factor = @LocatedU32 ( 1, @Location.here)
+     factor = LocatedU32 ( 1, Location.here)
     or
       $scalingfactor$
       $literal_integer$ (? factor)
@@ -62,65 +62,65 @@ rule <axiome> () {
     $literal_integer$ (?let taskDurationMin)
     $..$
     $literal_integer$ (?let taskDurationMax)
-    let @LocatedU32 taskOffset
-    let @Bool explicitOffset
+    let taskOffset : LocatedU32
+    let explicitOffset : Bool
     select
       $offset$
       $literal_integer$ (? taskOffset)
       explicitOffset = true
     or
-      taskOffset = @LocatedU32 ( 0,  @Location.here)
+      taskOffset = LocatedU32 ( 0,  Location.here)
       explicitOffset = false
     end
-    let @LocatedU32 taskDeadline
+    let taskDeadline : LocatedU32
     select
       $deadline$
       $literal_integer$ (? taskDeadline)
     or
-      taskDeadline = @LocatedU32 ( 4294967295, @Location.here)
+      taskDeadline = LocatedU32 ( 4294967295, Location.here)
     end
-    let @AC_task taskKind
-    let @U32 taskProcessorIndex
-    let @LocatedU32 taskPeriod
+    let taskKind : AC_task
+    let taskProcessorIndex : U32
+    let taskPeriod : LocatedU32
     select
       $period$
       $literal_integer$ (? taskPeriod)
       $processor$
       $identifier$ (?let taskProcessorName)
-      outProcessorMap.searchKey (taskProcessorName, ?taskProcessorIndex, ?*)
-      taskKind = @C_independantTask ()
+      outProcessorMap.searchKey (taskProcessorName, ?taskProcessorIndex, ?_)
+      taskKind = C_independantTask ()
     or
       $on$
       if explicitOffset then
-       error @Location.here : "A dependant task cannot have an offset"
+       error Location.here : "A dependant task cannot have an offset"
       end
       select
         $task$
         $identifier$ (?let masterTaskName)
-        let @LocatedU32 every
+        let every : LocatedU32
         select
-          every = @LocatedU32 ( 1, @Location.here)
+          every = LocatedU32 ( 1, Location.here)
         or
           $every$
           $literal_integer$ (? every)
         end
-        outTaskMap.searchKey (masterTaskName, ?let masterTaskIndex, ?*, ?*, ?*, ?*, ?*, ?taskProcessorIndex, ?taskPeriod, ?*)
-        taskKind = @C_taskDependsFromTask ( masterTaskIndex, every)
+        outTaskMap.searchKey (masterTaskName, ?let masterTaskIndex, ?_, ?_, ?_, ?_, ?_, ?taskProcessorIndex, ?taskPeriod, ?_)
+        taskKind = C_taskDependsFromTask ( masterTaskIndex, every)
       or
         $message$
         $identifier$ (?let masterMessageName)
-        outMessagesMap.searchKey (masterMessageName, ?let masterMessageIndex, ?*, ?*, ?*, ?*, ?*, ?*, ?taskPeriod, ?*)
+        outMessagesMap.searchKey (masterMessageName, ?let masterMessageIndex, ?_, ?_, ?_, ?_, ?_, ?_, ?taskPeriod, ?_)
         $processor$
         $identifier$ (?let taskProcessorName)
-        let @LocatedU32 every
+        let every : LocatedU32
         select
-          every = @LocatedU32 ( 1, @Location.here)
+          every = LocatedU32 ( 1, Location.here)
         or
           $every$
           $literal_integer$ (? every)
         end
-        outProcessorMap.searchKey (taskProcessorName, ?taskProcessorIndex, ?*)
-        taskKind = @C_taskDependsFromMessage ( masterMessageIndex, every)
+        outProcessorMap.searchKey (taskProcessorName, ?taskProcessorIndex, ?_)
+        taskKind = C_taskDependsFromMessage ( masterMessageIndex, every)
       end
     end
     !?outTaskMap.insertKey (taskName, outTaskMap.count,
@@ -134,23 +134,23 @@ rule <axiome> () {
                                         taskKind)
     $;$
   while
-    let @LocatedU32 messageClass
+    let messageClass : LocatedU32
     select
       $standard$
-      messageClass = @LocatedU32 ( 0, @Location.here)
+      messageClass = LocatedU32 ( 0, Location.here)
       $message$
     or
       $extended$
-      messageClass = @LocatedU32 ( 1, @Location.here)
+      messageClass = LocatedU32 ( 1, Location.here)
       $message$
     or
       $message$
-      messageClass = @LocatedU32 ( 2, @Location.here)
+      messageClass = LocatedU32 ( 2, Location.here)
     end
     $identifier$ (?let messageName)
     $network$
     $identifier$ (?let networkName)
-    outNetworkMap.searchKey (networkName, ?let networkIndex, ?let cannetwork, ?*)
+    outNetworkMap.searchKey (networkName, ?let networkIndex, ?let cannetwork, ?_)
     if cannetwork & (messageClass.u32 == 2) then
      error messageClass : "a CAN message must be either standard either extended"
     elsif (not cannetwork) & (messageClass.u32 != 2) then
@@ -165,44 +165,44 @@ rule <axiome> () {
     end
     $priority$
     $literal_integer$ (?let priority)
-    let @LocatedU32 offset
-    let @Bool explicitOffset
+    let offset : LocatedU32
+    let explicitOffset : Bool
     select
       $offset$
       $literal_integer$ (? offset)
       explicitOffset = true
     or
-      offset = @LocatedU32 ( 0, @Location.here)
+      offset = LocatedU32 ( 0, Location.here)
       explicitOffset = false
     end
-    let @LocatedU32 deadline
+    let deadline : LocatedU32
     select
       $deadline$
       $literal_integer$ (? deadline)
     or
-      deadline = @LocatedU32 ( 4294967295, @Location.here)
+      deadline = LocatedU32 ( 4294967295, Location.here)
     end
-    let @AC_canMessage messageKind
-    let @LocatedU32 period
+    let messageKind : AC_canMessage
+    let period : LocatedU32
     select
       $period$
       $literal_integer$ (? period)
-      messageKind = @C_canIndependantMessage ()
+      messageKind = C_canIndependantMessage ()
     or
       $on$
       if explicitOffset then
-        error @Location.here : "A dependant task cannot have an offset"
+        error Location.here : "A dependant task cannot have an offset"
       end
       select
         $message$
         $identifier$ (?let name)
-        outMessagesMap.searchKey (name, ?let messageIndex, ?*, ?*, ?*, ?*, ?*, ?*, ?period, ?*)
-        messageKind = @C_canMessageFromMessage ( messageIndex)
+        outMessagesMap.searchKey (name, ?let messageIndex, ?_, ?_, ?_, ?_, ?_, ?_, ?period, ?_)
+        messageKind = C_canMessageFromMessage ( messageIndex)
       or
         $task$
         $identifier$ (?let taskName)
-        outTaskMap.searchKey (taskName, ?let taskIndex, ?*, ?*, ?*, ?*, ?*, ?*, ?period, ?*)
-        messageKind = @C_canMessageFromTask ( taskIndex)
+        outTaskMap.searchKey (taskName, ?let taskIndex, ?_, ?_, ?_, ?_, ?_, ?_, ?period, ?_)
+        messageKind = C_canMessageFromTask ( taskIndex)
       end
     end
     !?outMessagesMap.insertKey (messageName, outMessagesMap.count,

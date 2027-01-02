@@ -9,7 +9,7 @@
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @M_5F_processor map
+// Phase 1: M_5F_processor map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -32,9 +32,9 @@ class DownEnumerator_M_5F_processor final {
 
   public: class GGS_LocatedU_33__32_ current_mStep (LOCATION_ARGS) const ;
 
-  public: class GGS_M_5F_processor_2D_element current (LOCATION_ARGS) const ;
+  public: class GGS_M_5F_processor_5F_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_processor_2D_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_processor_5F_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: DownEnumerator_M_5F_processor (const DownEnumerator_M_5F_processor &) = delete ;
@@ -57,9 +57,9 @@ class UpEnumerator_M_5F_processor final {
   public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
   public: class GGS_U_33__32_ current_mIndex (LOCATION_ARGS) const ;
   public: class GGS_LocatedU_33__32_ current_mStep (LOCATION_ARGS) const ;
-  public: class GGS_M_5F_processor_2D_element current (LOCATION_ARGS) const ;
+  public: class GGS_M_5F_processor_5F_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_processor_2D_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_processor_5F_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: UpEnumerator_M_5F_processor (const UpEnumerator_M_5F_processor &) = delete ;
@@ -71,7 +71,7 @@ class UpEnumerator_M_5F_processor final {
 class GGS_M_5F_processor final {
 
 //--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_M_5F_processor_2D_element>> mSharedRoot ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_M_5F_processor_5F_element>> mSharedRoot ;
 
 //--- Default constructor
   public: GGS_M_5F_processor (void) ;
@@ -95,20 +95,20 @@ class GGS_M_5F_processor final {
 
 
 //--- performInsert
-  protected: void performInsert (const class GGS_M_5F_processor_2D_element & inElement,
+  protected: void performInsert (const class GGS_M_5F_processor_5F_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_M_5F_processor_2D_element> infoForKey (const String & inKey) const ;
+  protected: const SharedGenericPtrWithValueSemantics <GGS_M_5F_processor_5F_element> infoForKey (const String & inKey) const ;
 
 //--- Count
   public: int32_t count (void) const ;
 
 //--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_processor_2D_element>> sortedInfoArray (void) const ;
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_processor_5F_element>> sortedInfoArray (void) const ;
 
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
@@ -167,7 +167,7 @@ class GGS_M_5F_processor final {
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_M_5F_processor_2D_element_3F_ readSubscript__3F_ (const class GGS_String & in0,
+  public: class GGS_M_5F_processor_5F_element_3F_ readSubscript__3F_ (const class GGS_String & in0,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) const ;
 
@@ -181,10 +181,10 @@ class GGS_M_5F_processor final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @M_processor-element struct
+// Phase 1: M_processor_element struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_M_5F_processor_2D_element final {
+class GGS_M_5F_processor_5F_element final {
 //--------------------------------- Properties
   public: GGS_LocatedString mProperty_lkey ;
   public: inline GGS_LocatedString readProperty_lkey (void) const {
@@ -206,7 +206,7 @@ class GGS_M_5F_processor_2D_element final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_M_5F_processor_2D_element (void) ;
+  public: GGS_M_5F_processor_5F_element (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -225,20 +225,20 @@ class GGS_M_5F_processor_2D_element final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_M_5F_processor_2D_element (const GGS_LocatedString & in_lkey,
+  public: GGS_M_5F_processor_5F_element (const GGS_LocatedString & in_lkey,
                                          const GGS_U_33__32_ & in_mIndex,
                                          const GGS_LocatedU_33__32_ & in_mStep) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_M_5F_processor_2D_element (const GGS_M_5F_processor_2D_element & inSource) ;
+  public: GGS_M_5F_processor_5F_element (const GGS_M_5F_processor_5F_element & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_M_5F_processor_2D_element & operator = (const GGS_M_5F_processor_2D_element & inSource) ;
+  public: GGS_M_5F_processor_5F_element & operator = (const GGS_M_5F_processor_5F_element & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_M_5F_processor_2D_element init_21__21__21_ (const class GGS_LocatedString & inOperand0,
+  public: static GGS_M_5F_processor_5F_element init_21__21__21_ (const class GGS_LocatedString & inOperand0,
                                                                  const class GGS_U_33__32_ & inOperand1,
                                                                  const class GGS_LocatedU_33__32_ & inOperand2,
                                                                  Compiler * inCompiler
@@ -263,27 +263,27 @@ class GGS_M_5F_processor_2D_element final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: M_processor-element? optional
+// Phase 1: M_processor_element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_M_5F_processor_2D_element_3F_ {
+class GGS_M_5F_processor_5F_element_3F_ {
 //--------------------------------- Private property
-  private: GGS_M_5F_processor_2D_element mValue ;
+  private: GGS_M_5F_processor_5F_element mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_M_5F_processor_2D_element_3F_ (void) ;
+  public: GGS_M_5F_processor_5F_element_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_M_5F_processor_2D_element_3F_ (const GGS_M_5F_processor_2D_element & inSource) ;
+  public: GGS_M_5F_processor_5F_element_3F_ (const GGS_M_5F_processor_5F_element & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_M_5F_processor_2D_element_3F_ init_nil (void) ;
+  public: static GGS_M_5F_processor_5F_element_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_M_5F_processor_2D_element unwrappedValue (void) const {
+  public: inline GGS_M_5F_processor_5F_element unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -324,7 +324,7 @@ class GGS_M_5F_processor_2D_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @M_5F_network map
+// Phase 1: M_5F_network map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -349,9 +349,9 @@ class DownEnumerator_M_5F_network final {
 
   public: class GGS_LocatedU_33__32_ current_mScalingFactor (LOCATION_ARGS) const ;
 
-  public: class GGS_M_5F_network_2D_element current (LOCATION_ARGS) const ;
+  public: class GGS_M_5F_network_5F_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_network_2D_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_network_5F_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: DownEnumerator_M_5F_network (const DownEnumerator_M_5F_network &) = delete ;
@@ -375,9 +375,9 @@ class UpEnumerator_M_5F_network final {
   public: class GGS_U_33__32_ current_mIndex (LOCATION_ARGS) const ;
   public: class GGS_Bool current_mCANnetwork (LOCATION_ARGS) const ;
   public: class GGS_LocatedU_33__32_ current_mScalingFactor (LOCATION_ARGS) const ;
-  public: class GGS_M_5F_network_2D_element current (LOCATION_ARGS) const ;
+  public: class GGS_M_5F_network_5F_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_network_2D_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_network_5F_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: UpEnumerator_M_5F_network (const UpEnumerator_M_5F_network &) = delete ;
@@ -389,7 +389,7 @@ class UpEnumerator_M_5F_network final {
 class GGS_M_5F_network final {
 
 //--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_M_5F_network_2D_element>> mSharedRoot ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_M_5F_network_5F_element>> mSharedRoot ;
 
 //--- Default constructor
   public: GGS_M_5F_network (void) ;
@@ -413,20 +413,20 @@ class GGS_M_5F_network final {
 
 
 //--- performInsert
-  protected: void performInsert (const class GGS_M_5F_network_2D_element & inElement,
+  protected: void performInsert (const class GGS_M_5F_network_5F_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_M_5F_network_2D_element> infoForKey (const String & inKey) const ;
+  protected: const SharedGenericPtrWithValueSemantics <GGS_M_5F_network_5F_element> infoForKey (const String & inKey) const ;
 
 //--- Count
   public: int32_t count (void) const ;
 
 //--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_network_2D_element>> sortedInfoArray (void) const ;
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_network_5F_element>> sortedInfoArray (void) const ;
 
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
@@ -492,7 +492,7 @@ class GGS_M_5F_network final {
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_M_5F_network_2D_element_3F_ readSubscript__3F_ (const class GGS_String & in0,
+  public: class GGS_M_5F_network_5F_element_3F_ readSubscript__3F_ (const class GGS_String & in0,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) const ;
 
@@ -506,10 +506,10 @@ class GGS_M_5F_network final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @M_network-element struct
+// Phase 1: M_network_element struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_M_5F_network_2D_element final {
+class GGS_M_5F_network_5F_element final {
 //--------------------------------- Properties
   public: GGS_LocatedString mProperty_lkey ;
   public: inline GGS_LocatedString readProperty_lkey (void) const {
@@ -536,7 +536,7 @@ class GGS_M_5F_network_2D_element final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_M_5F_network_2D_element (void) ;
+  public: GGS_M_5F_network_5F_element (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -559,21 +559,21 @@ class GGS_M_5F_network_2D_element final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_M_5F_network_2D_element (const GGS_LocatedString & in_lkey,
+  public: GGS_M_5F_network_5F_element (const GGS_LocatedString & in_lkey,
                                        const GGS_U_33__32_ & in_mIndex,
                                        const GGS_Bool & in_mCANnetwork,
                                        const GGS_LocatedU_33__32_ & in_mScalingFactor) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_M_5F_network_2D_element (const GGS_M_5F_network_2D_element & inSource) ;
+  public: GGS_M_5F_network_5F_element (const GGS_M_5F_network_5F_element & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_M_5F_network_2D_element & operator = (const GGS_M_5F_network_2D_element & inSource) ;
+  public: GGS_M_5F_network_5F_element & operator = (const GGS_M_5F_network_5F_element & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_M_5F_network_2D_element init_21__21__21__21_ (const class GGS_LocatedString & inOperand0,
+  public: static GGS_M_5F_network_5F_element init_21__21__21__21_ (const class GGS_LocatedString & inOperand0,
                                                                    const class GGS_U_33__32_ & inOperand1,
                                                                    const class GGS_Bool & inOperand2,
                                                                    const class GGS_LocatedU_33__32_ & inOperand3,
@@ -599,27 +599,27 @@ class GGS_M_5F_network_2D_element final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: M_network-element? optional
+// Phase 1: M_network_element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_M_5F_network_2D_element_3F_ {
+class GGS_M_5F_network_5F_element_3F_ {
 //--------------------------------- Private property
-  private: GGS_M_5F_network_2D_element mValue ;
+  private: GGS_M_5F_network_5F_element mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_M_5F_network_2D_element_3F_ (void) ;
+  public: GGS_M_5F_network_5F_element_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_M_5F_network_2D_element_3F_ (const GGS_M_5F_network_2D_element & inSource) ;
+  public: GGS_M_5F_network_5F_element_3F_ (const GGS_M_5F_network_5F_element & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_M_5F_network_2D_element_3F_ init_nil (void) ;
+  public: static GGS_M_5F_network_5F_element_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_M_5F_network_2D_element unwrappedValue (void) const {
+  public: inline GGS_M_5F_network_5F_element unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -660,7 +660,7 @@ class GGS_M_5F_network_2D_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AC_5F_canMessage reference class
+// Phase 1: AC_5F_canMessage reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AC_5F_canMessage : public AC_GALGAS_reference_class {
@@ -699,7 +699,7 @@ class GGS_AC_5F_canMessage : public AC_GALGAS_reference_class {
 #include "separateHeaderFor_AC_5F_canMessage.h"
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @C_5F_canIndependantMessage reference class
+// Phase 1: C_5F_canIndependantMessage reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_C_5F_canIndependantMessage : public GGS_AC_5F_canMessage {
@@ -738,7 +738,7 @@ class GGS_C_5F_canIndependantMessage : public GGS_AC_5F_canMessage {
 #include "separateHeaderFor_C_5F_canIndependantMessage.h"
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @C_5F_canMessageFromMessage reference class
+// Phase 1: C_5F_canMessageFromMessage reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_C_5F_canMessageFromMessage : public GGS_AC_5F_canMessage {
@@ -781,7 +781,7 @@ class GGS_C_5F_canMessageFromMessage : public GGS_AC_5F_canMessage {
 #include "separateHeaderFor_C_5F_canMessageFromMessage.h"
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @C_5F_canMessageFromTask reference class
+// Phase 1: C_5F_canMessageFromTask reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_C_5F_canMessageFromTask : public GGS_AC_5F_canMessage {
@@ -824,7 +824,7 @@ class GGS_C_5F_canMessageFromTask : public GGS_AC_5F_canMessage {
 #include "separateHeaderFor_C_5F_canMessageFromTask.h"
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @M_5F_messages map
+// Phase 1: M_5F_messages map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -861,9 +861,9 @@ class DownEnumerator_M_5F_messages final {
 
   public: class GGS_AC_5F_canMessage current_mMessageKind (LOCATION_ARGS) const ;
 
-  public: class GGS_M_5F_messages_2D_element current (LOCATION_ARGS) const ;
+  public: class GGS_M_5F_messages_5F_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_messages_2D_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_messages_5F_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: DownEnumerator_M_5F_messages (const DownEnumerator_M_5F_messages &) = delete ;
@@ -893,9 +893,9 @@ class UpEnumerator_M_5F_messages final {
   public: class GGS_LocatedU_33__32_ current_mDeadline (LOCATION_ARGS) const ;
   public: class GGS_LocatedU_33__32_ current_mPeriod (LOCATION_ARGS) const ;
   public: class GGS_AC_5F_canMessage current_mMessageKind (LOCATION_ARGS) const ;
-  public: class GGS_M_5F_messages_2D_element current (LOCATION_ARGS) const ;
+  public: class GGS_M_5F_messages_5F_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_messages_2D_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_messages_5F_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: UpEnumerator_M_5F_messages (const UpEnumerator_M_5F_messages &) = delete ;
@@ -907,7 +907,7 @@ class UpEnumerator_M_5F_messages final {
 class GGS_M_5F_messages final {
 
 //--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_M_5F_messages_2D_element>> mSharedRoot ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_M_5F_messages_5F_element>> mSharedRoot ;
 
 //--- Default constructor
   public: GGS_M_5F_messages (void) ;
@@ -931,20 +931,20 @@ class GGS_M_5F_messages final {
 
 
 //--- performInsert
-  protected: void performInsert (const class GGS_M_5F_messages_2D_element & inElement,
+  protected: void performInsert (const class GGS_M_5F_messages_5F_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_M_5F_messages_2D_element> infoForKey (const String & inKey) const ;
+  protected: const SharedGenericPtrWithValueSemantics <GGS_M_5F_messages_5F_element> infoForKey (const String & inKey) const ;
 
 //--- Count
   public: int32_t count (void) const ;
 
 //--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_messages_2D_element>> sortedInfoArray (void) const ;
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_messages_5F_element>> sortedInfoArray (void) const ;
 
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
@@ -1052,7 +1052,7 @@ class GGS_M_5F_messages final {
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_M_5F_messages_2D_element_3F_ readSubscript__3F_ (const class GGS_String & in0,
+  public: class GGS_M_5F_messages_5F_element_3F_ readSubscript__3F_ (const class GGS_String & in0,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) const ;
 
@@ -1066,10 +1066,10 @@ class GGS_M_5F_messages final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @M_messages-element struct
+// Phase 1: M_messages_element struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_M_5F_messages_2D_element final {
+class GGS_M_5F_messages_5F_element final {
 //--------------------------------- Properties
   public: GGS_LocatedString mProperty_lkey ;
   public: inline GGS_LocatedString readProperty_lkey (void) const {
@@ -1126,7 +1126,7 @@ class GGS_M_5F_messages_2D_element final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_M_5F_messages_2D_element (void) ;
+  public: GGS_M_5F_messages_5F_element (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -1173,7 +1173,7 @@ class GGS_M_5F_messages_2D_element final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_M_5F_messages_2D_element (const GGS_LocatedString & in_lkey,
+  public: GGS_M_5F_messages_5F_element (const GGS_LocatedString & in_lkey,
                                         const GGS_U_33__32_ & in_mIndex,
                                         const GGS_LocatedU_33__32_ & in_mClass,
                                         const GGS_U_33__32_ & in_mNetworkIndex,
@@ -1185,15 +1185,15 @@ class GGS_M_5F_messages_2D_element final {
                                         const GGS_AC_5F_canMessage & in_mMessageKind) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_M_5F_messages_2D_element (const GGS_M_5F_messages_2D_element & inSource) ;
+  public: GGS_M_5F_messages_5F_element (const GGS_M_5F_messages_5F_element & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_M_5F_messages_2D_element & operator = (const GGS_M_5F_messages_2D_element & inSource) ;
+  public: GGS_M_5F_messages_5F_element & operator = (const GGS_M_5F_messages_5F_element & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_M_5F_messages_2D_element init_21__21__21__21__21__21__21__21__21__21_ (const class GGS_LocatedString & inOperand0,
+  public: static GGS_M_5F_messages_5F_element init_21__21__21__21__21__21__21__21__21__21_ (const class GGS_LocatedString & inOperand0,
                                                                                             const class GGS_U_33__32_ & inOperand1,
                                                                                             const class GGS_LocatedU_33__32_ & inOperand2,
                                                                                             const class GGS_U_33__32_ & inOperand3,
@@ -1225,27 +1225,27 @@ class GGS_M_5F_messages_2D_element final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: M_messages-element? optional
+// Phase 1: M_messages_element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_M_5F_messages_2D_element_3F_ {
+class GGS_M_5F_messages_5F_element_3F_ {
 //--------------------------------- Private property
-  private: GGS_M_5F_messages_2D_element mValue ;
+  private: GGS_M_5F_messages_5F_element mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_M_5F_messages_2D_element_3F_ (void) ;
+  public: GGS_M_5F_messages_5F_element_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_M_5F_messages_2D_element_3F_ (const GGS_M_5F_messages_2D_element & inSource) ;
+  public: GGS_M_5F_messages_5F_element_3F_ (const GGS_M_5F_messages_5F_element & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_M_5F_messages_2D_element_3F_ init_nil (void) ;
+  public: static GGS_M_5F_messages_5F_element_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_M_5F_messages_2D_element unwrappedValue (void) const {
+  public: inline GGS_M_5F_messages_5F_element unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -1286,7 +1286,7 @@ class GGS_M_5F_messages_2D_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AC_5F_task reference class
+// Phase 1: AC_5F_task reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AC_5F_task : public AC_GALGAS_reference_class {
@@ -1325,7 +1325,7 @@ class GGS_AC_5F_task : public AC_GALGAS_reference_class {
 #include "separateHeaderFor_AC_5F_task.h"
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @C_5F_independantTask reference class
+// Phase 1: C_5F_independantTask reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_C_5F_independantTask : public GGS_AC_5F_task {
@@ -1364,7 +1364,7 @@ class GGS_C_5F_independantTask : public GGS_AC_5F_task {
 #include "separateHeaderFor_C_5F_independantTask.h"
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @C_5F_taskDependsFromTask reference class
+// Phase 1: C_5F_taskDependsFromTask reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_C_5F_taskDependsFromTask : public GGS_AC_5F_task {
@@ -1411,7 +1411,7 @@ class GGS_C_5F_taskDependsFromTask : public GGS_AC_5F_task {
 #include "separateHeaderFor_C_5F_taskDependsFromTask.h"
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @C_5F_taskDependsFromMessage reference class
+// Phase 1: C_5F_taskDependsFromMessage reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_C_5F_taskDependsFromMessage : public GGS_AC_5F_task {
@@ -1458,7 +1458,7 @@ class GGS_C_5F_taskDependsFromMessage : public GGS_AC_5F_task {
 #include "separateHeaderFor_C_5F_taskDependsFromMessage.h"
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @M_5F_tasks map
+// Phase 1: M_5F_tasks map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -1495,9 +1495,9 @@ class DownEnumerator_M_5F_tasks final {
 
   public: class GGS_AC_5F_task current_mTaskKind (LOCATION_ARGS) const ;
 
-  public: class GGS_M_5F_tasks_2D_element current (LOCATION_ARGS) const ;
+  public: class GGS_M_5F_tasks_5F_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_tasks_2D_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_tasks_5F_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: DownEnumerator_M_5F_tasks (const DownEnumerator_M_5F_tasks &) = delete ;
@@ -1527,9 +1527,9 @@ class UpEnumerator_M_5F_tasks final {
   public: class GGS_U_33__32_ current_mProcessor (LOCATION_ARGS) const ;
   public: class GGS_LocatedU_33__32_ current_mPeriod (LOCATION_ARGS) const ;
   public: class GGS_AC_5F_task current_mTaskKind (LOCATION_ARGS) const ;
-  public: class GGS_M_5F_tasks_2D_element current (LOCATION_ARGS) const ;
+  public: class GGS_M_5F_tasks_5F_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_tasks_2D_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_tasks_5F_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: UpEnumerator_M_5F_tasks (const UpEnumerator_M_5F_tasks &) = delete ;
@@ -1541,7 +1541,7 @@ class UpEnumerator_M_5F_tasks final {
 class GGS_M_5F_tasks final {
 
 //--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_M_5F_tasks_2D_element>> mSharedRoot ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_M_5F_tasks_5F_element>> mSharedRoot ;
 
 //--- Default constructor
   public: GGS_M_5F_tasks (void) ;
@@ -1565,20 +1565,20 @@ class GGS_M_5F_tasks final {
 
 
 //--- performInsert
-  protected: void performInsert (const class GGS_M_5F_tasks_2D_element & inElement,
+  protected: void performInsert (const class GGS_M_5F_tasks_5F_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_M_5F_tasks_2D_element> infoForKey (const String & inKey) const ;
+  protected: const SharedGenericPtrWithValueSemantics <GGS_M_5F_tasks_5F_element> infoForKey (const String & inKey) const ;
 
 //--- Count
   public: int32_t count (void) const ;
 
 //--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_tasks_2D_element>> sortedInfoArray (void) const ;
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_tasks_5F_element>> sortedInfoArray (void) const ;
 
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
@@ -1686,7 +1686,7 @@ class GGS_M_5F_tasks final {
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_M_5F_tasks_2D_element_3F_ readSubscript__3F_ (const class GGS_String & in0,
+  public: class GGS_M_5F_tasks_5F_element_3F_ readSubscript__3F_ (const class GGS_String & in0,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) const ;
 
@@ -1700,10 +1700,10 @@ class GGS_M_5F_tasks final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @M_tasks-element struct
+// Phase 1: M_tasks_element struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_M_5F_tasks_2D_element final {
+class GGS_M_5F_tasks_5F_element final {
 //--------------------------------- Properties
   public: GGS_LocatedString mProperty_lkey ;
   public: inline GGS_LocatedString readProperty_lkey (void) const {
@@ -1760,7 +1760,7 @@ class GGS_M_5F_tasks_2D_element final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_M_5F_tasks_2D_element (void) ;
+  public: GGS_M_5F_tasks_5F_element (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -1807,7 +1807,7 @@ class GGS_M_5F_tasks_2D_element final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_M_5F_tasks_2D_element (const GGS_LocatedString & in_lkey,
+  public: GGS_M_5F_tasks_5F_element (const GGS_LocatedString & in_lkey,
                                      const GGS_U_33__32_ & in_mIndex,
                                      const GGS_LocatedU_33__32_ & in_mPriority,
                                      const GGS_LocatedU_33__32_ & in_mOffset,
@@ -1819,15 +1819,15 @@ class GGS_M_5F_tasks_2D_element final {
                                      const GGS_AC_5F_task & in_mTaskKind) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_M_5F_tasks_2D_element (const GGS_M_5F_tasks_2D_element & inSource) ;
+  public: GGS_M_5F_tasks_5F_element (const GGS_M_5F_tasks_5F_element & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_M_5F_tasks_2D_element & operator = (const GGS_M_5F_tasks_2D_element & inSource) ;
+  public: GGS_M_5F_tasks_5F_element & operator = (const GGS_M_5F_tasks_5F_element & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_M_5F_tasks_2D_element init_21__21__21__21__21__21__21__21__21__21_ (const class GGS_LocatedString & inOperand0,
+  public: static GGS_M_5F_tasks_5F_element init_21__21__21__21__21__21__21__21__21__21_ (const class GGS_LocatedString & inOperand0,
                                                                                          const class GGS_U_33__32_ & inOperand1,
                                                                                          const class GGS_LocatedU_33__32_ & inOperand2,
                                                                                          const class GGS_LocatedU_33__32_ & inOperand3,
@@ -1859,27 +1859,27 @@ class GGS_M_5F_tasks_2D_element final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: M_tasks-element? optional
+// Phase 1: M_tasks_element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_M_5F_tasks_2D_element_3F_ {
+class GGS_M_5F_tasks_5F_element_3F_ {
 //--------------------------------- Private property
-  private: GGS_M_5F_tasks_2D_element mValue ;
+  private: GGS_M_5F_tasks_5F_element mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_M_5F_tasks_2D_element_3F_ (void) ;
+  public: GGS_M_5F_tasks_5F_element_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_M_5F_tasks_2D_element_3F_ (const GGS_M_5F_tasks_2D_element & inSource) ;
+  public: GGS_M_5F_tasks_5F_element_3F_ (const GGS_M_5F_tasks_5F_element & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_M_5F_tasks_2D_element_3F_ init_nil (void) ;
+  public: static GGS_M_5F_tasks_5F_element_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_M_5F_tasks_2D_element unwrappedValue (void) const {
+  public: inline GGS_M_5F_tasks_5F_element unwrappedValue (void) const {
     return mValue ;
   }
 

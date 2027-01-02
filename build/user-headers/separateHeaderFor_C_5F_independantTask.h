@@ -3,7 +3,7 @@
 
 //--- END OF USER ZONE 1
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @C_independantTask class
+// Phase 2: pointer class for C_independantTask class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_C_5F_independantTask : public cPtr_AC_5F_task {
@@ -33,7 +33,7 @@ class cPtr_C_5F_independantTask : public cPtr_AC_5F_task {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@C_independantTask" ; }
+  public: virtual const char * internalDescription (void) const override { return "C_independantTask" ; }
 
 
 
